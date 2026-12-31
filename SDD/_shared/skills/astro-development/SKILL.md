@@ -1,14 +1,22 @@
 ---
 name: astro-development
-description: Defines how to look up Astro documentation, run the dev server, and verify changes in this portfolio. ALWAYS load before creating, editing, debugging, or answering questions about Astro pages, layouts, components, routing, middleware, content collections, images, styling, Tailwind, i18n, React/Vue/Svelte components, astro.config, tsconfig, or files under src/, and before starting, stopping, or inspecting the Astro dev server.
+description: Defines how to look up Astro documentation, write strictly typed code, run the dev server, and verify changes in this portfolio. ALWAYS load before creating, editing, debugging, or answering questions about Astro pages, layouts, components, routing, middleware, content collections, images, styling, Tailwind, i18n, React/Vue/Svelte components, environment variables, type errors, astro.config, tsconfig, or files under src/, and before starting, stopping, or inspecting the Astro dev server.
 ---
 
 ## Workflow
 
 1. Look up the relevant Astro feature in the documentation. NEVER rely on memory for Astro APIs or config options.
 2. Make the change.
-3. Run `pnpm build`. It MUST pass before the task is done.
+3. Run `pnpm build`, which type-checks and then builds. It MUST pass before the task is done. While iterating, `pnpm astro check` runs only the type check.
 4. For a visible change, check the affected page on the dev server.
+
+## Strict types
+
+`tsconfig.json` extends Astro's `strictest` preset and adds more checks. The ones that most often need different code:
+
+- Indexed access such as `list[0]` can be `undefined`. Handle that case.
+- `enum`, `namespace`, and constructor parameter properties are errors. Use an `as const` object or a union type instead of an `enum`.
+- Declare every environment variable in the `ImportMetaEnv` interface in `src/env.d.ts`, creating the file if needed. An undeclared one is an error with dot access.
 
 ## Documentation
 
@@ -27,7 +35,7 @@ Search with the `search_astro_docs` tool from the `astro-docs` MCP server. If it
 
 ## Dev server
 
-ALWAYS run it in the background, so it does not block the session. Use `pnpm astro`, because `astro` is not installed globally.
+ALWAYS run it in the background, so it does not block the session.
 
 - Check for a running server first: `pnpm astro dev status`
 - Start: `pnpm astro dev --background`
