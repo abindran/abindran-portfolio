@@ -266,7 +266,12 @@ Titles use Source Serif 4, which the site hosts itself. All other text uses the 
 `src/styles/_tokens.scss` sets the motion tokens above, with timings from Ant Design. Use them as CSS variables that hold the duration and the easing, such as `transition: box-shadow var(--motion-state-change)`. NEVER write a duration or an easing by hand.
 
 - Animate only to keep context, explain a change, or give feedback. Nothing moves on its own or loops, except a sign of progress.
-- Animate only `opacity`, `transform`, colors, and `box-shadow`, because other properties can make the page stutter.
+- NEVER animate an action that starts from the keyboard or that visitors repeat constantly. Show its result at once.
+- Animate only `opacity`, `transform`, colors, `box-shadow`, and `visibility`, because other properties can make the page stutter.
+- NEVER grow an element from nothing. Start it at `scale(0.95)` and fade it in.
+- Use transitions, not keyframes, for anything a visitor can trigger again before it ends, because keyframes restart from the beginning.
+- Put movement on hover inside `@media (hover: hover) and (pointer: fine)`, because a tap on a touch screen also triggers hover.
+- Make a closed element that stays in the page `visibility: hidden`, so that nobody can click it or reach it with the keyboard. Transparency alone does not do that. Include `visibility` in the transition, so that the element stays visible until its exit ends.
 - When several elements leave, they leave together.
 - Open a popup, such as a menu, from the control that opened it, and close it back toward that control.
 - Keep the motion of minor parts subtle, such as the arrow of an opening menu, so attention stays on the content.
@@ -355,4 +360,9 @@ The `astro-development` skill describes how to add one.
 
 - Do emphasize at most one primary action in each view, and none when the visitor has to make a careful choice.
 - Don't add a size, color, or spacing step when an existing one works.
+- Don't put a small label above a heading, or number sections for decoration.
+- Don't use gradient text, glows, or glass effects.
+- Don't put a colored stripe along one side of a card, or a card inside another card.
+- Don't build a page from identical cards that each hold an icon, a heading, and a text.
+- Don't open a page with a row of big statistics.
 - Don't make the site look like an admin dashboard. Ant Design was made for those, but this site was not.
