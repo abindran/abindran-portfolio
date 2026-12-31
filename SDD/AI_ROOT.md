@@ -29,9 +29,12 @@ A task is not done until `SDD/` is in sync, without exception.
 
 `SDD/design/DESIGN.md` owns how the site looks, behaves, and sounds. Read it before any change to layout, styles, components, motion, or text that visitors see, and before choosing a color, font, or size.
 
+`SDD/design/pages/<page>.md` owns the approved layout of one page, and `SDD/design/pages/shared.md` that of the parts every page repeats. Read both, where they exist, before changing a page. Change them only through the `sdd-page-design` skill.
+
 ## Skills
 
 - `SDD/_shared/skills/astro-development/SKILL.md`: any Astro work, files under `src/` or `scripts/`, dependencies, the Astro, TypeScript, ESLint, Stylelint, or Prettier config, or the dev server.
 - `SDD/_shared/skills/git/SKILL.md`: any branch, commit, rebase, push, pull request, tag, or release work.
+- `SDD/_shared/skills/sdd-page-design/SKILL.md`: designing, redesigning, or planning the layout of a page or a shared part, such as the header, or building a page that has no page file. The user can also start it with `/sdd-page-design <page>`.
 
-To add a skill, create `SDD/_shared/skills/<skill-name>/SKILL.md` in the [Agent Skills format](https://agentskills.io/specification) and list it above with a one-line trigger. If `SDD/` mentions a path that is only an example, add it to `examplePaths` in `scripts/check-sdd.ts`.
+To add a skill, create `SDD/_shared/skills/<skill-name>/SKILL.md` in the [Agent Skills format](https://agentskills.io/specification) and list it above with a one-line trigger. To let the user start it as a slash command, also link its folder from `.claude/skills/`, and NEVER put a copy there. If `SDD/` mentions a path that is only an example, add it to `examplePaths` in `scripts/check-sdd.ts`.
