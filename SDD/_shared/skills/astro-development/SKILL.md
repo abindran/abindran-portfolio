@@ -27,6 +27,13 @@ ESLint checks a `<script>` in an `.astro` file without type information, so type
 
 - Put component styles in `<style lang="scss">`, global styles in `src/styles/*.scss`, and CSS modules in `*.module.scss`.
 - Keep shared variables and mixins in partials such as `src/styles/_theme.scss`, and load them with `@use`, never `@import`.
+- Take every color, text style, space, page width, corner radius, shadow, and motion from the CSS variables described in `SDD/design/DESIGN.md`. After changing a token, update the design file.
+- ALWAYS generate styles with SCSS features first: maps, `@each`, functions, mixins, and the built-in `sass:` modules. Use TypeScript only when SCSS cannot do the job, such as reading a JavaScript package, and then only for that part.
+- `src/styles/_colors.scss` and `src/styles/_tokens.scss` hold the tokens and write the variables. `src/styles/global.scss` includes both once for every page. NEVER include their `variables` mixins anywhere else, because that repeats every variable.
+- `src/styles/_reset.scss` evens out browser defaults, such as margins and form fonts, and `src/styles/global.scss` loads it before every other rule. Keep only resets there, never the site's own look, and do not repeat them in components. It keeps list bullets and focus outlines on purpose.
+- `src/styles/palettes.ts` only passes the palettes of `@ant-design/colors` to SCSS, as `theme:palettes`. That module exists only at build time, through `astro.config.mjs`.
+- The title font is set in `src/styles/fonts.ts` and comes from the `@fontsource/source-serif-4` package through `fonts` in `astro.config.mjs`, with Latin letters only. When a locale needs other letters, add that subset there.
+- NEVER write vendor prefixes or prefix mixins. The build adds the prefixes, and converts newer syntax such as `light-dark()`, for the oldest browsers listed in `build.cssTarget` in `astro.config.mjs`. Keep that setting, because Astro's default adds nothing. It cannot add a feature that a browser lacks, so check browser support before using a new one.
 - Size fonts in `rem` or `em`, write class names in full kebab-case instead of `&-suffix`, and nest at most 3 levels.
 - Check for unused selectors by hand in a block that loads a relative file with `@use`. ESLint misses them there.
 
@@ -54,6 +61,7 @@ For text that must not be translated, such as a brand name, put a `No I18N` comm
 ## Dependencies
 
 - Keep `sass` on 1.x until the installed Vite lists 2.x in its peer dependencies.
+- Keep `@google/design.md` pinned to an exact version, because its format is still alpha and can change in any release. `scripts/check-sdd.ts` runs it on `SDD/design/DESIGN.md` and fails on its warnings too.
 - Keep `@typescript-eslint/utils` on the same version as `typescript-eslint`.
 - Keep `typescript` on 6.0 until both `@astrojs/check` and `typescript-eslint` list a newer version in theirs.
 - If pnpm reports ignored build scripts, allow or refuse the package in `pnpm-workspace.yaml`. Until then, installs fail, including in CI.
