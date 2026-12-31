@@ -1,0 +1,63 @@
+# Architecture
+
+## Overview
+
+The site is static. Astro turns every page into HTML at build time, so there is no application server or database.
+
+```mermaid
+flowchart LR
+  pages["Pages in src/pages"] --> astro["Astro build"]
+  styles["SCSS"] --> astro
+  public["Files in public"] --> astro
+  astro --> dist["Static site in dist"]
+  dist --> browser["Browser"]
+```
+
+- **Pages:** each `.astro` file in `src/pages/` becomes a route. `src/pages/index.astro` is the home page.
+- **Styles:** Astro compiles SCSS through Vite and limits component styles to their own component.
+- **Static files:** everything in `public/` is copied to the site unchanged.
+- **Deployment:** the repository does not contain a deployment setup yet.
+
+## Repository layout
+
+| Path         | Contents                                         |
+| ------------ | ------------------------------------------------ |
+| `src/pages/` | Site pages                                       |
+| `public/`    | Files served as they are, such as icons          |
+| `scripts/`   | Project scripts, such as the documentation check |
+| `wiki/`      | Source of this wiki                              |
+| `SDD/`       | Rules for AI coding agents                       |
+| `.githooks/` | Git hooks                                        |
+| `.github/`   | Pull request templates and workflows             |
+
+## Quality checks
+
+```mermaid
+flowchart LR
+  commit["git commit"] --> lint["pnpm lint"]
+  lint --> types["pnpm astro check"]
+  types --> saved["Commit is created"]
+  lint -. fails .-> rejected["Commit is rejected"]
+  types -. fails .-> rejected
+```
+
+| Tool                              | Checks                                                                 | Configuration          |
+| --------------------------------- | ---------------------------------------------------------------------- | ---------------------- |
+| TypeScript, through `astro check` | Types in `.astro`, `.ts`, and `.mjs` files                             | `tsconfig.json`        |
+| ESLint                            | Code, accessibility, and SCSS-only styles                              | `eslint.config.ts`     |
+| Stylelint                         | SCSS                                                                   | `.stylelintrc.json`    |
+| Prettier                          | Formatting                                                             | `.prettierrc.json`     |
+| Documentation check               | Commands, paths, and links in `SDD/`. Problems in `wiki/` are warnings | `scripts/check-sdd.ts` |
+
+The pre-commit hook runs these checks locally. The CI workflow in `.github/workflows/ci.yml` runs `pnpm lint` and `pnpm build` on every pull request and on `main`.
+
+## Decisions
+
+| Decision                                                  | Reason                                                              |
+| --------------------------------------------------------- | ------------------------------------------------------------------- |
+| Sass stays on 1.x                                         | The Vite version Astro uses does not list Sass 2 as supported       |
+| TypeScript stays on 6.0                                   | The Astro type checker and `typescript-eslint` do not support 7 yet |
+| `eslint-plugin-jsx-a11y-x` instead of the original plugin | The original does not support ESLint 10                             |
+| Disable comments have no effect in ESLint and Stylelint   | Exceptions belong in the configuration, where they get reviewed     |
+| No line length limit                                      | Lines break only where the code structure needs it                  |
+| The wiki source lives in the repository                   | Documentation is reviewed and checked together with the code        |

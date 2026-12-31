@@ -1,43 +1,24 @@
-# Astro Starter Kit: Minimal
+# Abindran Portfolio
+
+The source code of my portfolio website. It is a static site built with [Astro](https://astro.build), TypeScript, and SCSS.
+
+## Quick start
+
+With the Node.js version in `.node-version` and [pnpm](https://pnpm.io) installed:
 
 ```sh
-npm create astro@latest -- --template minimal
+pnpm install
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Then open <http://localhost:4321>. On a new machine, follow [Getting Started](https://github.com/abindran/abindran-portfolio/wiki/Getting-Started) to install everything first.
 
-## 🚀 Project Structure
+## Documentation
 
-Inside of your Astro project, you'll see the following folders and files:
+The [project wiki](https://github.com/abindran/abindran-portfolio/wiki) has the developer guides and the application architecture:
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- [Getting Started](https://github.com/abindran/abindran-portfolio/wiki/Getting-Started): set up the project and run it
+- [Architecture](https://github.com/abindran/abindran-portfolio/wiki/Architecture): how the site and its checks fit together
+- [Development Guide](https://github.com/abindran/abindran-portfolio/wiki/Development-Guide): add pages, styles, and environment variables
+- [Contributing](https://github.com/abindran/abindran-portfolio/wiki/Contributing): branches, commits, and pull requests
+- [AI Agents](https://github.com/abindran/abindran-portfolio/wiki/AI-Agents): the rules AI coding agents follow

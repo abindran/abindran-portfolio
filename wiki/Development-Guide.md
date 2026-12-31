@@ -1,0 +1,62 @@
+# Development Guide
+
+## Add a page
+
+Create an `.astro` file in `src/pages/`. The file name becomes the route, so `about.astro` is served at `/about`. See the Astro guide to [routing](https://docs.astro.build/en/guides/routing/).
+
+## Add styles
+
+Write SCSS only. Plain `<style>` blocks and project `.css` files fail the lint check.
+
+- **Component styles:** a `<style lang="scss">` block in the component.
+- **Global styles:** a file such as `src/styles/global.scss`, imported in a page or layout.
+- **Shared variables and mixins:** a partial such as `src/styles/_theme.scss`, loaded with `@use`.
+
+```astro
+<style lang="scss">
+  @use '../styles/theme';
+
+  .card {
+    padding: theme.$gap;
+  }
+</style>
+```
+
+Use `rem` or `em` for font sizes, and kebab-case class names. Nest at most three levels deep.
+
+## Add an environment variable
+
+Declare it in `src/env.d.ts` so that TypeScript knows its type:
+
+```ts
+interface ImportMetaEnv {
+  readonly PUBLIC_SITE_NAME: string;
+}
+```
+
+Variables that start with `PUBLIC_` are visible in the browser. Never put a secret in one.
+
+## Write TypeScript that passes
+
+- Handle `undefined` when you read from an array, as in `list[0]`.
+- Compare explicitly: `title !== undefined`, not `title`.
+- Give every function a return type, except inline callbacks.
+- Use an `as const` object or a union type instead of an `enum`.
+- Document exports with TSDoc. Other comments are not used in this project.
+
+## Before you commit
+
+```sh
+pnpm lint:fix
+pnpm build
+```
+
+Both must pass. The pre-commit hook runs the lint and type checks again.
+
+## Update the documentation
+
+`SDD/` must match the code, so update it in the same pull request. `pnpm lint` fails if its commands or paths are wrong.
+
+Updating this wiki is optional but welcome. Its source is the `wiki/` folder. When a change to it reaches `main`, a workflow publishes it here. Edits made directly on the GitHub wiki are overwritten.
+
+Link to another page by its name, without `.md`: `[Architecture](Architecture)`. Add new pages to `wiki/_Sidebar.md`.
