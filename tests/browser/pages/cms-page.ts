@@ -4,6 +4,7 @@ import type { Locator, Page } from '@playwright/test';
 export type Collection = 'Categories' | 'Posts' | 'Series';
 
 const projectFolder = 'project';
+const wholeForm = { width: 1280, height: 2400 };
 
 /** The CMS at `/admin/`, working on a project folder that exists only in the browser. */
 export class CmsPage {
@@ -21,8 +22,9 @@ export class CmsPage {
     this.saveButton = page.getByRole('button', { name: 'Save', exact: true });
   }
 
-  /** Opens the CMS and lets it work on a project folder with these files. Blocks every other website. */
+  /** Opens the CMS and lets it work on a project folder with these files. Blocks every other website. The window is tall enough for the whole form, because the CMS draws a field only once it is on screen. */
   async open(files: Record<string, string>): Promise<void> {
+    await this.page.setViewportSize(wholeForm);
     await this.page.route(/^https?:\/\/(?!127\.0\.0\.1)/, async (route) => route.abort());
     await this.page.goto('/admin/');
     await this.page.evaluate(
