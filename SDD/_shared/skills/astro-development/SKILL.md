@@ -18,6 +18,7 @@ The strict checks that most often need different code:
 - Conditions must be explicit: write `title !== undefined`, not `title`, for an optional string.
 - Every function except an inline callback needs an explicit return type.
 - `enum`, `namespace`, and constructor parameter properties are errors. Use an `as const` object or a union type instead of an `enum`.
+- Types for `astro:` modules come from the generated `.astro/` folder, which Git ignores. `pnpm lint` and `pnpm lint:fix` run `astro sync` first to create it. Keep that step, or lint fails in CI and in fresh clones.
 - Declare every environment variable in the `ImportMetaEnv` interface in `src/env.d.ts`, creating the file if needed.
 
 ESLint checks a `<script>` in an `.astro` file without type information, so type-aware rules do not run there. `astro check` still type-checks it.

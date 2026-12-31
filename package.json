@@ -13,8 +13,8 @@
     "astro": "astro",
     "check:sdd": "node scripts/check-sdd.ts",
     "format": "prettier --write .",
-    "lint": "prettier --check . && eslint . --max-warnings 0 && stylelint \"**/*.{css,scss,astro}\" --max-warnings 0 && pnpm check:sdd",
-    "lint:fix": "prettier --write . && eslint . --fix --max-warnings 0 && stylelint \"**/*.{css,scss,astro}\" --fix --max-warnings 0 && pnpm check:sdd",
+    "lint": "astro sync && prettier --check . && eslint . --max-warnings 0 && stylelint \"**/*.{css,scss,astro}\" --max-warnings 0 && pnpm check:sdd",
+    "lint:fix": "astro sync && prettier --write . && eslint . --fix --max-warnings 0 && stylelint \"**/*.{css,scss,astro}\" --fix --max-warnings 0 && pnpm check:sdd",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
