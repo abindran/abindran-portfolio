@@ -15,14 +15,15 @@ The same applies when you change the code yourself: update `SDD/` in the same pu
 
 ## Files
 
-| File                                            | Purpose                                      |
-| ----------------------------------------------- | -------------------------------------------- |
-| `CLAUDE.md` and `AGENTS.md`                     | Send each agent to the main rules            |
-| `SDD/AI_ROOT.md`                                | Rules for every task, and the list of skills |
-| `SDD/_shared/skills/astro-development/SKILL.md` | Astro, TypeScript, and SCSS work             |
-| `SDD/_shared/skills/git/SKILL.md`               | Branches, commits, and pull requests         |
-| `.mcp.json`                                     | MCP servers for Claude Code                  |
-| `.cursor/mcp.json`                              | MCP servers for Cursor                       |
+| File                                            | Purpose                                                   |
+| ----------------------------------------------- | --------------------------------------------------------- |
+| `CLAUDE.md` and `AGENTS.md`                     | Send each agent to the main rules                         |
+| `SDD/AI_ROOT.md`                                | Rules for every task, and the list of skills              |
+| `SDD/design/DESIGN.md`                          | Design principles for the site's look, behavior, and text |
+| `SDD/_shared/skills/astro-development/SKILL.md` | Astro, TypeScript, and SCSS work                          |
+| `SDD/_shared/skills/git/SKILL.md`               | Branches, commits, and pull requests                      |
+| `.mcp.json`                                     | MCP servers for Claude Code                               |
+| `.cursor/mcp.json`                              | MCP servers for Cursor                                    |
 
 ## Add a skill
 

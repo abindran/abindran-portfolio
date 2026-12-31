@@ -6,10 +6,10 @@ Entry point for AI agents working in this repository. All paths are relative to 
 
 `SDD/` is the source of truth for how this repository is developed, and the code must always match it. Every task follows these steps:
 
-1. **Read:** before acting, and again when the scope changes, read the full `SKILL.md` of every match in [Skills](#skills). Load files it references only when needed.
+1. **Read:** before acting, and again when the scope changes, read the full `SKILL.md` of every match in [Skills](#skills), and the [design file](#design) when it applies. Load files it references only when needed.
 2. **Change:** follow what you read. If the request conflicts with `SDD/`, or `SDD/` and the code already disagree, tell the user and let them decide.
 3. **Sync:** in the same change, update every statement in `SDD/` that is now wrong or incomplete. Record lasting decisions from the user too. State each rule once, in the file that owns it.
-4. **Verify:** run `pnpm lint`. It catches invalid commands, paths, and skill headers in `SDD/`, but not outdated meaning, so review that yourself.
+4. **Verify:** run `pnpm lint`. It catches invalid commands, paths, and skill headers in `SDD/`, and a design file that breaks the DESIGN.md format or does not match the styles, but not outdated meaning, so review that yourself.
 
 A task is not done until `SDD/` is in sync, without exception.
 
@@ -24,6 +24,10 @@ A task is not done until `SDD/` is in sync, without exception.
 - NEVER silence a type or lint error with `any`, a disable comment, or a looser TypeScript, ESLint, or Stylelint config. Fix the cause.
 - ALWAYS add, change, or remove an MCP server in both `.mcp.json` (Claude Code) and `.cursor/mcp.json` (Cursor). NEVER put a secret in either.
 - Updating `wiki/`, the GitHub wiki source written for people, is optional. Write its instructions for macOS only. NEVER treat it as a source of rules.
+
+## Design
+
+`SDD/design/DESIGN.md` owns how the site looks, behaves, and sounds. Read it before any change to layout, styles, components, motion, or text that visitors see, and before choosing a color, font, or size.
 
 ## Skills
 
