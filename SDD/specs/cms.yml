@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../_shared/skills/sdd-feature-spec/assets/spec.schema.json
+feature: CMS
+description: The owner writes posts and organizes them in a form in the browser.
+outOfScope:
+  - previewing a draft on its real page
+useCases:
+  - title: Write a post
+    story:
+      asA: owner
+      iWant: to write and edit posts in a form in my browser
+      soThat: I can focus on the writing instead of on files and code
+    criteria:
+      - id: CMS-1
+        then: the CMS shall let the owner create, edit, and delete posts
+      - id: CMS-2
+        when: the owner saves a valid post, with or without its optional fields
+        then: the build shall accept it
+      - id: CMS-3
+        if: a required field is empty
+        then: the CMS shall not save the post, and shall point out the field
+      - id: CMS-4
+        if: a post has a cover image without alt text
+        then: the CMS shall not save it, and shall point out the missing text
+      - id: CMS-5
+        when: the owner changes the title of a saved post, category, or series
+        then: the CMS shall keep its address
+  - title: Organize posts
+    story:
+      asA: owner
+      iWant: to manage my categories and series in the same place as my posts
+      soThat: readers can find related posts together
+    criteria:
+      - id: CMS-6
+        then: the CMS shall let the owner create, edit, and delete categories and series
+      - id: CMS-7
+        then: the CMS shall let the owner choose a post's category and series only from those that exist
+      - id: CMS-8
+        if: a post uses a category or series
+        then: the CMS shall not delete that group, and shall name the posts that use it
+  - title: Keep the CMS out of visitors' way
+    story:
+      asA: owner
+      iWant: the CMS to stay separate from my public site
+      soThat: visitors and search results only lead to my content
+    criteria:
+      - id: CMS-9
+        then: the site shall not link to the CMS
+      - id: CMS-10
+        then: the CMS page shall ask search engines not to list it

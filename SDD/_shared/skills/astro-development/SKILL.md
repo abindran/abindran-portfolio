@@ -1,6 +1,6 @@
 ---
 name: astro-development
-description: Defines how to look up Astro documentation, write code that passes the strict type and lint checks, run the dev server, and verify changes in this portfolio. ALWAYS load before creating, editing, debugging, or answering questions about Astro pages, layouts, components, routing, middleware, content collections, images, styling, SCSS, Tailwind, i18n, React/Vue/Svelte components, environment variables, type or lint errors, the Astro, TypeScript, ESLint, Stylelint, or Prettier config, dependencies, or files under src/, scripts/, or SDD/_shared/scripts/, and before starting, stopping, or inspecting the Astro dev server.
+description: Defines how to look up Astro documentation, write code that passes the strict type and lint checks, run the dev server, and verify changes in this portfolio. ALWAYS load before creating, editing, debugging, or answering questions about Astro pages, layouts, components, routing, middleware, content collections, images, styling, SCSS, Tailwind, i18n, React/Vue/Svelte components, environment variables, type or lint errors, the Astro, TypeScript, ESLint, Stylelint, or Prettier config, dependencies, or files under src/, cms/, scripts/, or SDD/_shared/scripts/, and before starting, stopping, or inspecting the Astro dev server.
 ---
 
 ## Workflow
@@ -53,7 +53,7 @@ Before adding an illustration, read [references/illustrations.md](references/ill
 
 Before adding or changing a page route, text that visitors see, a locale, or the `i18n-check` rule, read [references/translations.md](references/translations.md). These rules always apply:
 
-- Put every page under `src/pages/[...locale]/` and wrap it in `src/layouts/BaseLayout.astro`, which sets `lang` and the search engine links. NEVER copy a page per locale.
+- Put every page for visitors under `src/pages/[...locale]/` and wrap it in `src/layouts/BaseLayout.astro`, which sets `lang` and the search engine links. NEVER copy a page per locale.
 - Build internal links with `getRelativeLocaleUrl` from `astro:i18n`.
 - NEVER import a dictionary in a browser script, because that sends it to every visitor. Pass the needed strings through `data-` attributes.
 - Format dates, date ranges, numbers, and plurals with `Intl` and the locale of the page. NEVER write their format by hand.
@@ -62,6 +62,10 @@ Before adding or changing a page route, text that visitors see, a locale, or the
 
 Before adding or changing posts, categories, or series, their fields, or code that loads or shows them, read [references/blog-content.md](references/blog-content.md).
 
+## CMS
+
+Before changing a file in `cms/`, or a field of the blog content, read [references/cms.md](references/cms.md).
+
 ## Tests
 
 Before writing or changing a test, read [references/tests.md](references/tests.md). For a browser test, also read [references/browser-tests.md](references/browser-tests.md), which requires the Page Object Model.
@@ -69,13 +73,14 @@ Before writing or changing a test, read [references/tests.md](references/tests.m
 `pnpm test` runs all types once, with coverage for the unit and integration tests, as CI does. `pnpm test:unit`, `pnpm test:integration`, and `pnpm test:browser` run one type without coverage, and `pnpm test:watch` reruns tests while you work.
 
 - Start the title of a test that proves an acceptance criterion with its id, as in `BLOG-7: rejects a cover without alt text`. `pnpm test:watch -t "BLOG-1:"` runs the tests of one criterion.
-- Coverage counts the `.ts` files under `src/` and the scripts listed in `vitest.config.ts`, and `pnpm test` fails below the limits there. NEVER lower a limit or exclude a file to make it pass. The excluded files are configuration, or run only inside Astro, where coverage cannot see them. `.astro` files are left out because their numbers are unreliable.
+- Coverage counts the `.ts` files under `src/` and the other files listed in `vitest.config.ts`, and `pnpm test` fails below the limits there. NEVER lower a limit or exclude a file to make it pass. The excluded files are configuration, or run only inside Astro, where coverage cannot see them. `.astro` files are left out because their numbers are unreliable.
 
 ## Dependencies
 
 - Keep `sass` on 1.x until the installed Vite lists 2.x in its peer dependencies.
 - Keep `@google/design.md` pinned to an exact version, because its format is still alpha and can change in any release. `scripts/check-sdd.ts` runs it on `SDD/design/DESIGN.md` and fails on its warnings too.
 - Keep `@typescript-eslint/utils` on the same version as `typescript-eslint`.
+- Keep `vite` on the version that Astro uses, so that only one is installed. It builds the CMS page.
 - Keep `@vitest/coverage-v8` on the same version as `vitest`.
 - `@playwright/test` is pinned to an exact version, because each version needs its own browser download.
 - Keep `typescript` on 6.0 until both `@astrojs/check` and `typescript-eslint` list a newer version in theirs.
