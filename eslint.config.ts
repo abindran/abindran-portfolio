@@ -1,0 +1,58 @@
+import js from '@eslint/js';
+import prettier from 'eslint-config-prettier/flat';
+import astro from 'eslint-plugin-astro';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import tseslint from 'typescript-eslint';
+
+/** ESLint configuration for the whole project. Formatting is left to Prettier. */
+export default defineConfig(
+  globalIgnores(['dist/', '.astro/']),
+  { linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'error' } },
+  js.configs.recommended,
+  tseslint.configs.strictTypeChecked,
+  tseslint.configs.stylisticTypeChecked,
+  astro.configs.recommended,
+  astro.configs['jsx-a11y-strict'],
+  {
+    languageOptions: { parserOptions: { projectService: true, extraFileExtensions: ['.astro'] } },
+    rules: {
+      'arrow-body-style': 'error',
+      'complexity': ['error', 10],
+      'curly': ['error', 'all'],
+      'default-case-last': 'error',
+      'eqeqeq': 'error',
+      'max-depth': ['error', 3],
+      'no-alert': 'error',
+      'no-console': 'error',
+      'no-else-return': ['error', { allowElseIf: false }],
+      'no-implicit-coercion': 'error',
+      'no-nested-ternary': 'error',
+      'no-param-reassign': ['error', { props: true }],
+      'no-self-compare': 'error',
+      'no-template-curly-in-string': 'error',
+      'no-unneeded-ternary': 'error',
+      'no-useless-rename': 'error',
+      'object-shorthand': 'error',
+      'prefer-template': 'error',
+      '@typescript-eslint/ban-ts-comment': ['error', { 'ts-check': false, 'ts-expect-error': true, 'ts-ignore': true, 'ts-nocheck': true }],
+      '@typescript-eslint/consistent-type-exports': 'error',
+      '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/explicit-function-return-type': ['error', { allowExpressions: true }],
+      '@typescript-eslint/explicit-module-boundary-types': 'error',
+      '@typescript-eslint/no-import-type-side-effects': 'error',
+      '@typescript-eslint/no-shadow': 'error',
+      '@typescript-eslint/no-unsafe-type-assertion': 'error',
+      '@typescript-eslint/promise-function-async': 'error',
+      '@typescript-eslint/require-array-sort-compare': 'error',
+      '@typescript-eslint/strict-boolean-expressions': 'error',
+      '@typescript-eslint/switch-exhaustiveness-check': 'error',
+      'astro/no-omitted-end-tags': 'error',
+      'astro/no-set-html-directive': 'error',
+      'astro/no-unused-css-selector': 'error',
+      'astro/prefer-class-list-directive': 'error',
+      'astro/prefer-object-class-list': 'error',
+    },
+  },
+  { files: ['**/*.astro'], languageOptions: { parserOptions: { projectService: false, project: true } }, rules: { '@typescript-eslint/no-unsafe-return': 'off' } },
+  prettier,
+);

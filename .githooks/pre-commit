@@ -1,2 +1,2 @@
 #!/bin/sh
-pnpm astro check
+pnpm lint && pnpm astro check
