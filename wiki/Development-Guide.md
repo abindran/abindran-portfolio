@@ -4,6 +4,21 @@
 
 Create an `.astro` file in `src/pages/[...locale]/`, following `src/pages/[...locale]/index.astro`. The file name becomes the route, so `about.astro` is served at `/about`. See the Astro guide to [routing](https://docs.astro.build/en/guides/routing/).
 
+## Add an icon
+
+Pick an outlined icon on the [Ant Design icon page](https://ant.design/components/icon), import its SVG file, and show it with the `Icon` component. `GithubOutlined` is the file `github.svg`, and `ArrowRightOutlined` is `arrow-right.svg`.
+
+```astro
+---
+import GithubIcon from '@ant-design/icons-svg/inline-svg/outlined/github.svg';
+import Icon from '../components/Icon.astro';
+---
+
+<Icon icon={GithubIcon} />
+```
+
+The icon takes the size and color of the text around it. Screen readers skip it, so a link or button with only an icon needs an `aria-label`.
+
 ## Add styles
 
 Write SCSS only. Plain `<style>` blocks and project `.css` files fail the lint check.

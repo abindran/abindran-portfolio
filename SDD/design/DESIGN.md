@@ -140,9 +140,9 @@ motion:
 
 # Design
 
-This file owns every design decision for the site, in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md). It adapts the principles and colors of [Ant Design](https://ant.design/docs/spec/introduce). Where the two differ, this file wins.
+This file owns every design decision for the site, in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md). It adapts the principles, colors, and icons of [Ant Design](https://ant.design/docs/spec/introduce). Where the two differ, this file wins.
 
-- NEVER add `antd`, copy an Ant Design component, or add an `@ant-design` package other than `@ant-design/colors`.
+- NEVER add `antd`, copy an Ant Design component, or add an `@ant-design` package other than `@ant-design/colors` and `@ant-design/icons-svg`.
 - Use only the values recorded here. When a task needs one that is missing, ask the user, then record it here before using it. NEVER fall back to Ant Design's values.
 
 ## Overview
@@ -317,14 +317,17 @@ Every component follows these principles:
 
 - Start the label with a verb that says what will happen, such as "Download résumé".
 - Place buttons in the order of importance, with `sm` between them.
-- Use at most one icon in a button. A button with only an icon needs an accessible name and a tooltip.
+- Use at most one icon in a button. A button with only an icon also needs a tooltip.
 - Use a link to open a page and a button to do something, even when they look the same.
 
 ### Icons
 
-- Take every icon from one set, so that line thickness, corners, and detail match. Keep icons flat and simple.
-- Size an icon beside text at `1em`, so it follows the text, and give it the color of that text, unless it shows a status.
-- Hide an icon from screen readers when text beside it already says the same.
+Every icon comes from the outlined set of `@ant-design/icons-svg`, so that line thickness, corners, and detail match. Browse them on the [Ant Design icon page](https://ant.design/components/icon).
+
+- Show an icon only with `src/components/Icon.astro`. It gives the icon the size and color of the text around it, and hides it from screen readers.
+- Set `size` to `sm`, `md`, or `lg` only for an icon that illustrates content.
+- NEVER let an icon carry meaning alone. Put text beside it, or give its button or link an accessible name.
+- When the set has no fitting icon, use text, or ask the user before adding a drawing in the same style. NEVER use the filled or two-tone icons or another set.
 
 ## Do's and Don'ts
 
