@@ -198,6 +198,9 @@ importers:
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
+      '@typescript-eslint/utils':
+        specifier: ^8.79.0
+        version: 8.79.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)

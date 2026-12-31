@@ -15,8 +15,9 @@ A task is not done until `SDD/` is in sync, without exception.
 
 ## Hard rules
 
-- NEVER write code comments, except TSDoc, which is required on every export and allowed nowhere else. Tool directives such as `// @ts-check` are not comments.
+- NEVER write code comments, except TSDoc, which is required on every export except those Astro defines, such as `getStaticPaths`, and allowed nowhere else. Tool directives such as `// @ts-check` are not comments. The only other exception is the `No I18N` comment, which may silence only the `i18n-check` rule.
 - NEVER wrap lines for readability, in code or Markdown. Break a line only where the syntax needs it.
+- NEVER hardcode text that visitors see. Take it from the dictionaries in `src/i18n/`.
 - ALWAYS use `pnpm`. NEVER use `npm`, `npx`, or `yarn`, or commit their lockfiles.
 - ALWAYS write TypeScript. NEVER add JavaScript files; `astro.config.mjs` is the only exception.
 - ALWAYS write SCSS. NEVER add `.css` files or a `<style>` block without `lang="scss"`.

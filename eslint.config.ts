@@ -3,6 +3,7 @@ import prettier from 'eslint-config-prettier/flat';
 import astro from 'eslint-plugin-astro';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
+import { i18nPlugin } from './scripts/i18n-check.ts';
 
 /** ESLint configuration for the whole project. Formatting is left to Prettier. */
 export default defineConfig(
@@ -56,5 +57,7 @@ export default defineConfig(
     },
   },
   { files: ['**/*.astro'], languageOptions: { parserOptions: { projectService: false, project: true } }, rules: { '@typescript-eslint/no-unsafe-return': 'off' } },
+  { files: ['**/*.astro/*.ts'], extends: [tseslint.configs.disableTypeChecked], languageOptions: { parserOptions: { projectService: false, project: false } } },
+  { files: ['src/**/*.{astro,ts}'], ignores: ['src/i18n/**'], plugins: { i18n: i18nPlugin }, rules: { 'i18n/i18n-check': 'error' } },
   prettier,
 );

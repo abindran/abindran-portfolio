@@ -2,7 +2,7 @@
 
 ## Add a page
 
-Create an `.astro` file in `src/pages/`. The file name becomes the route, so `about.astro` is served at `/about`. See the Astro guide to [routing](https://docs.astro.build/en/guides/routing/).
+Create an `.astro` file in `src/pages/[...locale]/`, following `src/pages/[...locale]/index.astro`. The file name becomes the route, so `about.astro` is served at `/about`. See the Astro guide to [routing](https://docs.astro.build/en/guides/routing/).
 
 ## Add styles
 
@@ -24,6 +24,18 @@ Write SCSS only. Plain `<style>` blocks and project `.css` files fail the lint c
 
 Use `rem` or `em` for font sizes, and kebab-case class names. Nest at most three levels deep.
 
+## Add or translate text
+
+Text that visitors see goes in `src/i18n/en.ts`, and pages read it by key: `t['home.title']`. `pnpm lint` reports text written directly in a page.
+
+To add a language:
+
+1. Add it to `locales` in `src/i18n/locales.ts`.
+2. Copy `src/i18n/en.ts` to a file for the new language, give the object the type `Dictionary`, and translate the values.
+3. Add the new object to `dictionaries` in `src/i18n/index.ts`.
+
+If text must stay as it is, such as a brand name, put `// No I18N` on the same line or the line above. In Astro markup, write `{/* No I18N */}`.
+
 ## Add an environment variable
 
 Declare it in `src/env.d.ts` so that TypeScript knows its type:
@@ -42,7 +54,7 @@ Variables that start with `PUBLIC_` are visible in the browser. Never put a secr
 - Compare explicitly: `title !== undefined`, not `title`.
 - Give every function a return type, except inline callbacks.
 - Use an `as const` object or a union type instead of an `enum`.
-- Document exports with TSDoc. Other comments are not used in this project.
+- Document exports with TSDoc. The only other comment allowed is `No I18N`, described above.
 
 ## Before you commit
 
