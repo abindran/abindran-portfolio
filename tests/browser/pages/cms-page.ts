@@ -137,6 +137,7 @@ export class CmsPage {
     await this.page.getByRole('checkbox', { name: new RegExp(`^Add \\W*${label}\\W*$`) }).click();
   }
 
+  /** Uploads an image, and waits until the form has it. Before that, the CMS refuses to save. */
   async chooseImage(file: string): Promise<void> {
     await this.field('Image').getByRole('button', { name: 'Browse' }).click();
 
@@ -146,6 +147,7 @@ export class CmsPage {
     await dialog.getByRole('button', { name: 'Upload' }).click();
     await (await chooser).setFiles(file);
     await dialog.getByRole('button', { name: 'Insert' }).click();
+    await this.field('Image').getByRole('button', { name: 'Replace Image' }).waitFor();
   }
 
   async startDelete(): Promise<void> {
