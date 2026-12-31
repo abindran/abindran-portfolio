@@ -1,0 +1,68 @@
+---
+import { getGroupUrl, getPostUrl, type Post, type PostGroup } from '../blog';
+import type { Locale } from '../i18n/locales';
+import PublishDate from './PublishDate.astro';
+
+interface Props {
+  locale: Locale;
+  posts: Post[];
+  heading: 'h2' | 'h3';
+  categories?: PostGroup<'categories'>[];
+  isNumbered?: boolean;
+}
+
+const { categories = [], heading: Heading, isNumbered = false, locale, posts } = Astro.props;
+const items = posts.map((post) => ({ post, category: categories.find(({ id }) => id === post.data.category.id) }));
+---
+
+<ol class:list={['post-list', { numbered: isNumbered }]}>
+  {items.map(({ category, post }) => (
+    <li>
+      <article class="post">
+        <Heading>
+          <a href={getPostUrl(locale, post.id)}>{post.data.title}</a>
+        </Heading>
+        <p>{post.data.description}</p>
+        <p class="details">
+          <PublishDate date={post.data.publishDate} {locale} />
+          {category !== undefined && <a href={getGroupUrl(locale, 'categories', category.id)}>{category.data.title}</a>}
+        </p>
+      </article>
+    </li>
+  ))}
+</ol>
+
+<style lang="scss">
+  @use '../styles/patterns';
+
+  .post-list {
+    @include patterns.plain-list;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  .numbered {
+    padding-inline-start: var(--spacing-lg);
+    list-style-type: decimal;
+
+    li::marker {
+      font: var(--font-subheading);
+    }
+  }
+
+  .post {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+
+    :global(:is(h2, h3)) {
+      font: var(--font-subheading);
+    }
+  }
+
+  .details {
+    @include patterns.details-row;
+  }
+</style>

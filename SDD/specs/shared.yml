@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../_shared/skills/sdd-feature-spec/assets/spec.schema.json
+feature: Shared
+description: The header and footer that every page repeats.
+outOfScope:
+  - search
+  - a language switch while the site has only English
+useCases:
+  - title: Move around the site
+    story:
+      asA: visitor
+      iWant: to reach the main pages from any page
+      soThat: I can keep exploring even when I arrive from a search or a shared link
+    criteria:
+      - id: SHARED-1
+        then: the site shall show the same header and footer on every page
+      - id: SHARED-2
+        then: the header shall link to the home page and the blog
+      - id: SHARED-3
+        when: a visitor is on a page of the menu or on a page inside its section
+        then: the header shall mark that menu item as current
+      - id: SHARED-4
+        when: a visitor moves through a page with the keyboard
+        then: the site shall first offer a link that skips the header and goes to the content
+      - id: SHARED-5
+        if: JavaScript is off or fails to load
+        then: the header and footer shall still show all their links
+  - title: Choose a theme
+    story:
+      asA: visitor
+      iWant: to switch between the light and dark themes
+      soThat: I can read comfortably wherever I am
+    criteria:
+      - id: SHARED-6
+        when: a visitor has not chosen a theme
+        then: the site shall follow the setting of their device
+      - id: SHARED-7
+        when: a visitor chooses a theme
+        then: the site shall show it at once
+      - id: SHARED-8
+        when: a visitor who chose a theme opens another page or returns later in the same browser
+        then: the site shall show that theme from the start, without first showing another one
+      - id: SHARED-9
+        when: a visitor chooses to follow their device again
+        then: the site shall forget the earlier choice
+      - id: SHARED-10
+        if: the browser cannot save the choice
+        then: the site shall still use it on the current page
+      - id: SHARED-11
+        if: JavaScript is off or fails to load
+        then: the site shall not show the theme switch
+  - title: Get in touch
+    story:
+      asA: recruiter
+      iWant: to find the owner's profiles and contact details on any page
+      soThat: I can follow up without searching for them
+    criteria:
+      - id: SHARED-12
+        then: the footer shall link to each of the owner's chosen profiles and contact details

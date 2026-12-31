@@ -1,0 +1,34 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { getBlogPaths, type BlogPath, type PostGroup } from '../../../../blog';
+import Cover from '../../../../components/Cover.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
+import PostList from '../../../../components/PostList.astro';
+import { dictionaries } from '../../../../i18n';
+import { formatCount } from '../../../../i18n/format';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+export const getStaticPaths = async (): Promise<BlogPath<PostGroup<'series'>>[]> => getBlogPaths(({ series }) => series);
+
+const { entry, locale } = Astro.props;
+const { cover, description, title } = entry.data;
+const t = dictionaries[locale];
+---
+
+<BaseLayout {locale} {title} {description}>
+  <PageIntro {title} {description}>
+    <p class="count">{formatCount(t['blog.postCount'], entry.posts.length, locale)}</p>
+  </PageIntro>
+  {cover !== undefined && <Cover {cover} />}
+  <PostList {locale} posts={entry.posts} heading="h2" isNumbered />
+</BaseLayout>
+
+<style lang="scss">
+  @use '../../../../styles/patterns';
+
+  .count {
+    @include patterns.caption;
+  }
+</style>

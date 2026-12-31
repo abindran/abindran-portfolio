@@ -55,6 +55,7 @@ flowchart LR
 | TypeScript, through `astro check` | Types in `.astro`, `.ts`, and `.mjs` files                                                                       | `tsconfig.json`        |
 | ESLint                            | Code, accessibility, SCSS-only styles, and untranslated text                                                     | `eslint.config.ts`     |
 | Vitest                            | Language, blog content, and translation check logic, with coverage limits                                        | `vitest.config.ts`     |
+| Playwright                        | The built pages in a browser, at desktop and phone size                                                          | `playwright.config.ts` |
 | Stylelint                         | SCSS                                                                                                             | `.stylelintrc.json`    |
 | Prettier                          | Formatting                                                                                                       | `.prettierrc.json`     |
 | Documentation check               | Commands, paths, and links in `SDD/`, and a test for each acceptance criterion. Problems in `wiki/` are warnings | `scripts/check-sdd.ts` |

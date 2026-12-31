@@ -2,9 +2,12 @@ import js from '@eslint/js';
 import vitest from '@vitest/eslint-plugin';
 import prettier from 'eslint-config-prettier/flat';
 import astro from 'eslint-plugin-astro';
+import playwright from 'eslint-plugin-playwright';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 import { i18nPlugin } from './scripts/i18n-check.ts';
+
+const titleRule = ['error', { disallowedWords: ['should', 'correctly', 'properly'], mustMatch: { test: ['^(?:[A-Z][A-Z0-9]*-\\d+: )?(?:[a-z]+s\\b|\\$name$)', 'Start with a verb such as "loads", after the criterion id if there is one.'] } }] as const;
 
 /** ESLint configuration for the whole project. Formatting is left to Prettier. */
 export default defineConfig(
@@ -61,14 +64,30 @@ export default defineConfig(
   { files: ['**/*.astro/*.ts'], extends: [tseslint.configs.disableTypeChecked], languageOptions: { parserOptions: { projectService: false, project: false } } },
   { files: ['src/**/*.{astro,ts}'], ignores: ['src/i18n/**'], plugins: { i18n: i18nPlugin }, rules: { 'i18n/i18n-check': 'error' } },
   {
-    files: ['tests/**/*.test.ts'],
+    files: ['tests/{unit,integration}/**/*.test.ts'],
     plugins: { vitest },
     rules: {
       'vitest/consistent-test-it': ['error', { fn: 'test', withinDescribe: 'test' }],
       'vitest/max-nested-describe': ['error', { max: 2 }],
       'vitest/no-focused-tests': 'error',
       'vitest/no-identical-title': 'error',
-      'vitest/valid-title': ['error', { disallowedWords: ['should', 'correctly', 'properly'], mustMatch: { test: ['^(?:[A-Z][A-Z0-9]*-\\d+: )?(?:[a-z]+s\\b|\\$name$)', 'Start with a verb such as "loads", after the criterion id if there is one.'] } }],
+      'vitest/valid-title': [...titleRule],
+    },
+  },
+  {
+    files: ['tests/browser/**/*.ts'],
+    extends: [playwright.configs['flat/recommended']],
+    rules: {
+      'playwright/expect-expect': ['error', { assertFunctionPatterns: ['^expect'] }],
+      'playwright/max-nested-describe': ['error', { max: 2 }],
+      'playwright/no-raw-locators': ['error', { allowed: ['html', 'body'] }],
+      'playwright/valid-title': [...titleRule],
+    },
+  },
+  {
+    files: ['tests/browser/*.test.ts'],
+    rules: {
+      'no-restricted-syntax': ['error', { selector: 'CallExpression[callee.property.name=/^(getBy|locator$)/]', message: 'Find elements in a page object in tests/browser/pages/.' }],
     },
   },
   prettier,

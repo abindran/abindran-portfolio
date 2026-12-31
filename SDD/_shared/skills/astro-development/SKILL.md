@@ -21,6 +21,8 @@ The strict checks that most often need different code:
 - Types for `astro:` modules come from the generated `.astro/` folder, which Git ignores. `pnpm lint` and `pnpm lint:fix` run `astro sync` first to create it. Keep that step, or lint fails in CI and in fresh clones.
 - Declare every environment variable in the `ImportMetaEnv` interface in `src/env.d.ts`, creating the file if needed.
 
+`src/components/ThemeSwitch.astro` saves the chosen theme in `localStorage`. The inline script in `src/layouts/BaseLayout.astro` applies it before the page is drawn. Keep that script inline and in the `<head>`, or visitors see the wrong theme for a moment.
+
 ESLint checks a `<script>` in an `.astro` file without type information, so type-aware rules do not run there. `astro check` still type-checks it.
 
 ## SCSS
@@ -33,6 +35,11 @@ ESLint checks a `<script>` in an `.astro` file without type information, so type
 - `src/styles/_reset.scss` evens out browser defaults, such as margins and form fonts, and `src/styles/global.scss` loads it before every other rule. Keep only resets there, never the site's own look, and do not repeat them in components. It keeps list bullets on purpose.
 - `src/styles/palettes.ts` only passes the palettes of `@ant-design/colors` to SCSS, as `theme:palettes`. That module exists only at build time, through `astro.config.mjs`.
 - The title font is set in `src/styles/fonts.ts` and comes from the `@fontsource/source-serif-4` package through `fonts` in `astro.config.mjs`, with Latin letters only. When a locale needs other letters, add that subset there.
+- ALWAYS reuse styles. Before writing any, look for the same or nearly the same styles in `src/styles/` and in the other components, and use the first of these that fits:
+  1. A component that already looks and works this way, such as `PostList`.
+  2. A mixin: `src/styles/_page.scss` has the page width, and `src/styles/_patterns.scss` has the rest, such as `caption`.
+  3. A new mixin in `src/styles/_patterns.scss`, if another component already has these styles. Change that component to use it too, in the same change.
+  4. New styles in the component, only if nothing else has them. NEVER make a mixin for a single use, or share styles that only happen to look alike and could change separately.
 - NEVER write vendor prefixes or prefix mixins. The build adds the prefixes, and converts newer syntax such as `light-dark()`, for the oldest browsers listed in `build.cssTarget` in `astro.config.mjs`. Keep that setting, because Astro's default adds nothing. It cannot add a feature that a browser lacks, so check browser support before using a new one.
 - Import an icon as an SVG file from `@ant-design/icons-svg/inline-svg/outlined/`, and pass it to `src/components/Icon.astro`, such as `<Icon icon={GithubIcon} />`. NEVER add `@ant-design/icons`, which needs React.
 - Write class names in full kebab-case instead of `&-suffix`, and nest at most 3 levels.
@@ -57,9 +64,9 @@ Before adding or changing posts, categories, or series, their fields, or code th
 
 ## Tests
 
-Before writing or changing a test, read [references/tests.md](references/tests.md).
+Before writing or changing a test, read [references/tests.md](references/tests.md). For a browser test, also read [references/browser-tests.md](references/browser-tests.md), which requires the Page Object Model.
 
-`pnpm test` runs both types once with coverage, as CI does. `pnpm test:unit` and `pnpm test:integration` run one type without coverage, and `pnpm test:watch` reruns tests while you work.
+`pnpm test` runs all types once, with coverage for the unit and integration tests, as CI does. `pnpm test:unit`, `pnpm test:integration`, and `pnpm test:browser` run one type without coverage, and `pnpm test:watch` reruns tests while you work.
 
 - Start the title of a test that proves an acceptance criterion with its id, as in `BLOG-7: rejects a cover without alt text`. `pnpm test:watch -t "BLOG-1:"` runs the tests of one criterion.
 - Coverage counts the `.ts` files under `src/` and the scripts listed in `vitest.config.ts`, and `pnpm test` fails below the limits there. NEVER lower a limit or exclude a file to make it pass. The excluded files are configuration, or run only inside Astro, where coverage cannot see them. `.astro` files are left out because their numbers are unreliable.
@@ -70,6 +77,7 @@ Before writing or changing a test, read [references/tests.md](references/tests.m
 - Keep `@google/design.md` pinned to an exact version, because its format is still alpha and can change in any release. `scripts/check-sdd.ts` runs it on `SDD/design/DESIGN.md` and fails on its warnings too.
 - Keep `@typescript-eslint/utils` on the same version as `typescript-eslint`.
 - Keep `@vitest/coverage-v8` on the same version as `vitest`.
+- `@playwright/test` is pinned to an exact version, because each version needs its own browser download.
 - Keep `typescript` on 6.0 until both `@astrojs/check` and `typescript-eslint` list a newer version in theirs.
 - If pnpm reports ignored build scripts, allow or refuse the package in `pnpm-workspace.yaml`. Until then, installs fail, including in CI.
 
