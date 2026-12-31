@@ -83,14 +83,26 @@ Variables that start with `PUBLIC_` are visible in the browser. Never put a secr
 - Use an `as const` object or a union type instead of an `enum`.
 - Document exports with TSDoc. The only other comment allowed is `No I18N`, described above.
 
+## Add a test
+
+Pick the folder by type:
+
+- `tests/unit/`: calls functions directly. Most tests belong here.
+- `tests/integration/`: runs several parts together, such as Astro loading real files.
+
+Start each title with what happens, such as "rejects a cover without alt text". `pnpm lint` reports titles that do not start with a verb, or that use "should".
+
+Create a file such as `tests/unit/i18n.test.ts` and run `pnpm test:watch` while you write it. Put logic in plain functions in a `.ts` file so that a test can call it. `pnpm test` also fails if too little of the code is covered, and lists the lines that no test runs.
+
 ## Before you commit
 
 ```sh
 pnpm lint:fix
+pnpm test
 pnpm build
 ```
 
-Both must pass. The pre-commit hook runs the lint and type checks again.
+All must pass. The pre-commit hook runs the lint and type checks again.
 
 ## Update the documentation
 

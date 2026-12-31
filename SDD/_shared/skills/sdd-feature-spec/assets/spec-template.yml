@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../_shared/skills/sdd-feature-spec/assets/spec.schema.json
+feature: <feature>
+description: <one or two sentences that say what the feature is>.
+outOfScope:
+  - <what someone could expect, but the feature does not do>
+useCases:
+  - title: <use case, such as Find a post>
+    story:
+      asA: <role>
+      iWant: <action>
+      soThat: <outcome>
+    criteria:
+      - id: FEATURE-1
+        status: planned
+        when: <trigger>
+        then: the <build or site> shall <result>
+      - id: FEATURE-2
+        status: planned
+        if: <mistake or failure>
+        then: the <build or site> shall <result>
+      - id: FEATURE-3
+        status: planned
+        then: the <build or site> shall <result that always applies>

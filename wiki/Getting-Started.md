@@ -42,14 +42,18 @@ Open <http://localhost:4321>. To stop the server, press `Ctrl+C`.
 
 ## Commands
 
-| Command            | What it does                                       |
-| ------------------ | -------------------------------------------------- |
-| `pnpm dev`         | Starts the dev server                              |
-| `pnpm build`       | Checks types, then builds the site into `dist/`    |
-| `pnpm preview`     | Serves the built site locally                      |
-| `pnpm lint`        | Checks formatting, code, styles, and documentation |
-| `pnpm lint:fix`    | Fixes what it can, then reports the rest           |
-| `pnpm astro check` | Checks types only                                  |
+| Command                 | What it does                                       |
+| ----------------------- | -------------------------------------------------- |
+| `pnpm dev`              | Starts the dev server                              |
+| `pnpm build`            | Checks types, then builds the site into `dist/`    |
+| `pnpm preview`          | Serves the built site locally                      |
+| `pnpm lint`             | Checks formatting, code, styles, and documentation |
+| `pnpm lint:fix`         | Fixes what it can, then reports the rest           |
+| `pnpm test`             | Runs the tests and reports their coverage          |
+| `pnpm test:unit`        | Runs only the unit tests                           |
+| `pnpm test:integration` | Runs only the integration tests                    |
+| `pnpm test:watch`       | Reruns the tests as you change files               |
+| `pnpm astro check`      | Checks types only                                  |
 
 ## Set up your editor
 
@@ -59,6 +63,7 @@ In VS Code or Cursor, install these extensions to see problems as you type:
 - **ESLint** (`dbaeumer.vscode-eslint`)
 - **Prettier** (`esbenp.prettier-vscode`)
 - **Stylelint** (`stylelint.vscode-stylelint`)
+- **YAML** (`redhat.vscode-yaml`), which checks the specs in `SDD/specs/` and suggests their fields
 
 ## Common problems
 
