@@ -1,0 +1,118 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import { getBlogPaths, getGroupUrl, getPostUrl, getSeriesPlace, type BlogPath, type Post } from '../../../blog';
+import Cover from '../../../components/Cover.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import PublishDate from '../../../components/PublishDate.astro';
+import { dictionaries } from '../../../i18n';
+import { fillText, formatDate, formatNumber } from '../../../i18n/format';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+export const getStaticPaths = async (): Promise<BlogPath<Post>[]> => getBlogPaths(({ posts }) => posts);
+
+const { blog, entry, locale } = Astro.props;
+const { category: categoryReference, cover, description, publishDate, title, updatedDate } = entry.data;
+const { Content } = await render(entry);
+const t = dictionaries[locale];
+const category = blog.categories.find(({ id }) => id === categoryReference.id);
+const place = getSeriesPlace(blog, entry);
+const neighbors = [
+  { label: t['post.previous'], post: place?.previous },
+  { label: t['post.next'], post: place?.next },
+].flatMap(({ label, post }) => (post === undefined ? [] : [{ label, post }]));
+---
+
+<BaseLayout {locale} {title} {description}>
+  <article class="post">
+    <PageIntro {title} {description}>
+      <p class="details">
+        <PublishDate date={publishDate} {locale} />
+        {updatedDate !== undefined && <span>{fillText(t['post.updated'], { date: formatDate(updatedDate, locale) })}</span>}
+        {category !== undefined && <a href={getGroupUrl(locale, 'categories', category.id)}>{category.data.title}</a>}
+      </p>
+    </PageIntro>
+    {place !== undefined && (
+      <p>
+        <a href={getGroupUrl(locale, 'series', place.series.id)}>{fillText(t['post.seriesPlace'], { position: formatNumber(place.position, locale), count: formatNumber(place.series.posts.length, locale), series: place.series.data.title })}</a>
+      </p>
+    )}
+    {cover !== undefined && <Cover {cover} />}
+    <div class="text">
+      <Content />
+    </div>
+    {neighbors.length > 0 && (
+      <nav class="neighbors" aria-label={t['post.seriesPosts']}>
+        {neighbors.map(({ label, post }) => (
+          <a class="neighbor" href={getPostUrl(locale, post.id)}>
+            <span class="neighbor-label">{label}</span>
+            <span>{post.data.title}</span>
+          </a>
+        ))}
+      </nav>
+    )}
+  </article>
+</BaseLayout>
+
+<style lang="scss">
+  @use '../../../styles/patterns';
+
+  .post {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+  }
+
+  .details {
+    @include patterns.details-row;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    max-width: var(--spacing-text-width);
+
+    :global(:is(h2, h3):not(:first-child)) {
+      margin-block-start: var(--spacing-lg);
+    }
+
+    :global(img) {
+      border-radius: var(--rounded-lg);
+    }
+
+    :global(pre) {
+      padding: var(--spacing-md);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    :global(.astro-code span) {
+      color: light-dark(var(--shiki-light), var(--shiki-dark));
+    }
+
+    :global(table) {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+
+  .neighbors {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--spacing-text-width) / 2), 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  .neighbor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .neighbor-label {
+    @include patterns.caption;
+  }
+</style>

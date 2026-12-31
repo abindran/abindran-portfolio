@@ -1,16 +1,20 @@
 ---
 import { Font } from 'astro:assets';
-import { getLocaleLinks } from '../i18n';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { dictionaries, getLocaleLinks } from '../i18n';
 import { defaultLocale, isSameLocale, type Locale } from '../i18n/locales';
 import '../styles/global.scss';
 
 interface Props {
   locale: Locale;
   title: string;
+  description?: string | undefined;
 }
 
-const { locale, title } = Astro.props;
+const { description, locale, title } = Astro.props;
 const { site } = Astro;
+const t = dictionaries[locale];
 const alternates = site === undefined ? [] : getLocaleLinks(Astro.url.pathname).map((link) => ({ href: new URL(link.href, site).href, locale: link.locale }));
 const canonical = alternates.find((alternate) => isSameLocale(alternate.locale, locale));
 const fallback = alternates.find((alternate) => isSameLocale(alternate.locale, defaultLocale));
@@ -28,10 +32,48 @@ const fallback = alternates.find((alternate) => isSameLocale(alternate.locale, d
     {alternates.length > 1 && alternates.map((alternate) => <link rel="alternate" hreflang={alternate.locale} href={alternate.href} />)}
     {alternates.length > 1 && fallback !== undefined && <link rel="alternate" hreflang="x-default" href={fallback.href} />}
     <title>{title}</title>
+    {description !== undefined && <meta name="description" content={description} />}
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme');
+
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.dataset['theme'] = theme;
+        }
+      } catch {
+        delete document.documentElement.dataset['theme'];
+      }
+    </script>
   </head>
   <body>
-    <main>
+    <a class="skip-link" href="#content">
+      {t['site.skipLink']}
+    </a>
+    <Header {locale} />
+    <main id="content">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>
+
+<style lang="scss">
+  @use '../styles/patterns';
+
+  .skip-link {
+    @include patterns.tap-target;
+
+    position: absolute;
+    inset-block-start: var(--spacing-sm);
+    inset-inline-start: var(--spacing-lg);
+    z-index: 1;
+    padding-inline: var(--spacing-md);
+    background-color: var(--color-surface-raised);
+    border-radius: var(--rounded-md);
+    box-shadow: var(--shadow-floating);
+
+    &:not(:focus) {
+      transform: translateY(-200%);
+    }
+  }
+</style>

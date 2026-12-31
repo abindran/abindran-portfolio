@@ -158,7 +158,7 @@ Judge every design choice against these four values:
 
 `src/styles/_colors.scss` picks the color tokens above from Ant Design's palettes. They show the default brand color, Geek Blue.
 
-- Use each token as a CSS variable, such as `var(--color-primary)`. NEVER write a color value anywhere else, except the original colors of an illustration.
+- Use each token as a CSS variable, such as `var(--color-primary)`. NEVER write a color value anywhere else, except the original colors of an illustration and the colors of code.
 - Every design MUST work in light and dark, with every brand color, and with the same content and hierarchy in each.
 - Keep the dark theme easy on the eyes by avoiding very strong contrast. NEVER use pure white there for large areas or for text, except text on a colored fill, such as `on-primary`.
 - The theme follows the visitor's system setting, unless `<html>` sets `data-theme` to `light` or `dark`.
@@ -211,7 +211,7 @@ Titles use Source Serif 4, which the site hosts itself. All other text uses the 
 `src/styles/_tokens.scss` sets the spacing tokens above, with values from Ant Design's layout scale.
 
 - Use each token as a CSS variable, such as `gap: var(--spacing-md)`. NEVER write a space, a size, or a page width as a number.
-- Let the parent space its children with `gap`. Text elements have no margin of their own.
+- Let the parent space its children with `gap`. Text elements have no margin of their own, except the headings inside the text of a post, which have `lg` more space above them.
 - Put everything that belongs together in one direct child of `<main>`, such as a `<section>`. The layout already spaces those children, centers the page, and keeps `lg` free at both sides of the screen.
 - **Proximity:** place related items closer together than unrelated ones. The space around a group is always larger than the space inside it.
 - **Alignment:** line up elements and text on shared edges. Align compared numbers to the end of the line, with the same number of decimals.
@@ -325,6 +325,10 @@ Every component follows these principles:
 - Place buttons in the order of importance, with `sm` between them.
 - Use at most one icon in a button. A button with only an icon also needs a tooltip.
 - Use a link to open a page and a button to do something, even when they look the same.
+
+### Code
+
+A code block has the `surface` background, a `border` outline, and scrolls sideways when a line is too long. Its text colors come from the GitHub high contrast themes, light and dark, which are set in `astro.config.mjs`. They are the only colors that are not tokens.
 
 ### Icons
 

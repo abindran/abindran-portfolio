@@ -3,9 +3,9 @@
 The site uses Astro's i18n routing and stays static, so every locale is built as its own HTML pages.
 
 - `src/i18n/locales.ts` owns the locale list and the default locale. `astro.config.mjs` reads the list from it.
-- Short text goes in one TypeScript dictionary per locale, such as `src/i18n/en.ts`. English defines the keys, and `Dictionary` makes a missing key in another locale a type error. Read it by key, as in `dictionaries[locale]['home.title']`.
+- Short text goes in one TypeScript dictionary per locale, such as `src/i18n/en.ts`. English defines the keys, and `Dictionary` makes a missing key in another locale a type error. Read it by key, as in `dictionaries[locale]['home.title']`. A text with values has placeholders, such as `Updated {date}`, and one with a count has a form per plural. Fill and format both with `src/i18n/format.ts`.
 - Long content goes in content collections with one folder per locale, as described in [Blog content](blog-content.md).
-- Export `getLocalePaths` as `getStaticPaths`. If the route has another parameter, such as a post slug, write a `getStaticPaths` that adds it to each path from `getLocalePaths`.
+- Export `getLocalePaths` as `getStaticPaths`. If the route has another parameter, such as a post slug, write a `getStaticPaths` that adds it to each path from `getLocalePaths`, as `getBlogPaths` in `src/blog.ts` does.
 - The default locale has no URL prefix. Every other locale does. NEVER redirect visitors by browser language.
 - The canonical and `hreflang` links appear once `site` is set in `astro.config.mjs`. `hreflang` links also need a second locale.
 

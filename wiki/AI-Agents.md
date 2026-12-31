@@ -60,7 +60,7 @@ Two kinds of criteria have no test: those with `status: planned` are approved bu
 
 ## Add an MCP server
 
-MCP servers give agents extra tools, such as searching the Astro documentation. Claude Code and Cursor read different files, so **add every new server to both**:
+MCP servers give agents extra tools, such as searching the Astro documentation or using a page in a browser. Claude Code and Cursor read different files, so **add every new server to both**:
 
 - **Claude Code:** `.mcp.json`
 - **Cursor:** `.cursor/mcp.json`
@@ -73,6 +73,10 @@ Use the same name and settings in each file:
     "astro-docs": {
       "type": "http",
       "url": "https://mcp.docs.astro.build/mcp"
+    },
+    "playwright": {
+      "command": "pnpm",
+      "args": ["dlx", "@playwright/mcp@0.0.88", "--headless", "--isolated", "--output-dir", "node_modules/.playwright-mcp"]
     }
   }
 }
