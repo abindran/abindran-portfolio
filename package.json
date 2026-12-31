@@ -12,8 +12,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "format": "prettier --write .",
-    "lint": "prettier --check . && eslint . --max-warnings 0",
-    "lint:fix": "prettier --write . && eslint . --fix --max-warnings 0",
+    "lint": "prettier --check . && eslint . --max-warnings 0 && stylelint \"**/*.{css,scss,astro}\" --max-warnings 0",
+    "lint:fix": "prettier --write . && eslint . --fix --max-warnings 0 && stylelint \"**/*.{css,scss,astro}\" --fix --max-warnings 0",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
@@ -27,8 +27,16 @@
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "jiti": "^2.7.0",
+    "postcss": "^8.5.35",
+    "postcss-html": "^2.0.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
+    "sass": "^1.109.0",
+    "stylelint": "^18.3.0",
+    "stylelint-config-html": "^2.0.0",
+    "stylelint-config-recess-order": "^7.10.2",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "stylelint-order": "^9.0.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.79.0"
   }

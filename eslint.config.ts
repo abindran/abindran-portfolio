@@ -28,6 +28,8 @@ export default defineConfig(
       'no-implicit-coercion': 'error',
       'no-nested-ternary': 'error',
       'no-param-reassign': ['error', { props: true }],
+      'no-restricted-imports': ['error', { patterns: [{ regex: '^(\\.{0,2}/|[@~]/).*\\.css(\\?|$)', message: 'Write project styles in .scss files.' }] }],
+      'no-restricted-syntax': ['error', { selector: 'JSXOpeningElement[name.name="style"]:not(:has(JSXAttribute[name.name="lang"][value.value="scss"]))', message: 'Use <style lang="scss">.' }],
       'no-self-compare': 'error',
       'no-template-curly-in-string': 'error',
       'no-unneeded-ternary': 'error',
