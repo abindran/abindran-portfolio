@@ -34,6 +34,7 @@ ESLint checks a `<script>` in an `.astro` file without type information, so type
 - `src/styles/palettes.ts` only passes the palettes of `@ant-design/colors` to SCSS, as `theme:palettes`. That module exists only at build time, through `astro.config.mjs`.
 - The title font is set in `src/styles/fonts.ts` and comes from the `@fontsource/source-serif-4` package through `fonts` in `astro.config.mjs`, with Latin letters only. When a locale needs other letters, add that subset there.
 - NEVER write vendor prefixes or prefix mixins. The build adds the prefixes, and converts newer syntax such as `light-dark()`, for the oldest browsers listed in `build.cssTarget` in `astro.config.mjs`. Keep that setting, because Astro's default adds nothing. It cannot add a feature that a browser lacks, so check browser support before using a new one.
+- Import an icon as an SVG file from `@ant-design/icons-svg/inline-svg/outlined/`, and pass it to `src/components/Icon.astro`, such as `<Icon icon={GithubIcon} />`. NEVER add `@ant-design/icons`, which needs React.
 - Size fonts in `rem` or `em`, write class names in full kebab-case instead of `&-suffix`, and nest at most 3 levels.
 - Check for unused selectors by hand in a block that loads a relative file with `@use`. ESLint misses them there.
 

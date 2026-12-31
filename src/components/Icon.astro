@@ -1,0 +1,31 @@
+---
+import type { SvgComponent } from 'astro/types';
+
+interface Props {
+  icon: SvgComponent;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { icon: Svg, size } = Astro.props;
+---
+
+<span class:list={['icon', size]} aria-hidden="true">
+  <Svg width="100%" height="100%" fill="currentColor" />
+</span>
+
+<style lang="scss">
+  .icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+  }
+
+  @each $size in 'sm', 'md', 'lg' {
+    .#{$size} {
+      width: var(--spacing-icon-#{$size});
+      height: var(--spacing-icon-#{$size});
+    }
+  }
+</style>
