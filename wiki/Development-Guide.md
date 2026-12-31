@@ -8,6 +8,10 @@ Create an `.astro` file in `src/pages/[...locale]/`, following `src/pages/[...lo
 
 Write SCSS only. Plain `<style>` blocks and project `.css` files fail the lint check.
 
+- **Colors:** CSS variables such as `var(--color-primary)`, listed in `SDD/design/DESIGN.md`. They switch between light and dark by themselves.
+- **Text:** CSS variables such as `font: var(--font-heading)`, listed in the same file.
+- **Spacing:** CSS variables such as `gap: var(--spacing-md)`, also listed there.
+- **Corners, shadows, and motion:** CSS variables such as `var(--rounded-lg)`, `var(--shadow-raised)`, and `var(--motion-state-change)`, also listed there.
 - **Component styles:** a `<style lang="scss">` block in the component.
 - **Global styles:** a file such as `src/styles/global.scss`, imported in a page or layout.
 - **Shared variables and mixins:** a partial such as `src/styles/_theme.scss`, loaded with `@use`.
@@ -67,7 +71,7 @@ Both must pass. The pre-commit hook runs the lint and type checks again.
 
 ## Update the documentation
 
-`SDD/` must match the code, so update it in the same pull request. `pnpm lint` fails if its commands or paths are wrong.
+`SDD/` must match the code, so update it in the same pull request. `pnpm lint` fails if its commands or paths are wrong, or if `SDD/design/DESIGN.md` breaks its format or does not match the styles.
 
 Updating this wiki is optional but welcome. Its source is the `wiki/` folder. When a change to it reaches `main`, a workflow publishes it here. Edits made directly on the GitHub wiki are overwritten.
 

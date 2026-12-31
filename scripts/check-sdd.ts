@@ -1,9 +1,15 @@
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
+import { lint } from '@google/design.md/linter';
+import { compile } from 'sass';
 import { parse } from 'yaml';
+import { titleFont } from '../src/styles/fonts.ts';
+import { paletteImporter } from '../src/styles/palettes.ts';
 
 const rootDocument = 'SDD/AI_ROOT.md';
-const examplePaths = new Set(['SKILL.md', 'about.astro', 'dist/', 'src/env.d.ts', 'src/styles/global.scss', 'src/styles/*.scss', 'src/styles/_theme.scss']);
+const designDocument = 'SDD/design/DESIGN.md';
+const globalStyles = 'src/styles/global.scss';
+const examplePaths = new Set(['SKILL.md', 'about.astro', 'dist/', 'src/env.d.ts', 'src/styles/_theme.scss']);
 const pnpmCommands = new Set(['add', 'dlx', 'exec', 'import', 'install', 'remove', 'update', 'view', 'why']);
 const skillFields = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
 const rootFilePattern = /^\.?[\w-]+(?:\.[\w-]+)*\.(?:astro|json|md|mjs|scss|ts|yaml)$/;
@@ -46,8 +52,10 @@ const checkName = (name: unknown, folder: string): string[] => {
   return name === folder ? [] : [`name "${name}" does not match its folder "${folder}"`];
 };
 
+const readHeader = (text: string): unknown => parse(/^---\n([\s\S]*?)\n---\n/.exec(text)?.[1] ?? '');
+
 const checkSkill = (file: string, text: string, rootText: string): string[] => {
-  const header: unknown = parse(/^---\n([\s\S]*?)\n---\n/.exec(text)?.[1] ?? '');
+  const header = readHeader(text);
 
   if (!isRecord(header)) {
     return ['frontmatter is missing or invalid'];
@@ -65,6 +73,48 @@ const checkSkillSafely = (file: string, text: string, rootText: string): string[
     return checkSkill(file, text, rootText);
   } catch {
     return ['frontmatter is not valid YAML'];
+  }
+};
+
+const flatten = (prefix: string, tokens: unknown, format: (value: unknown, name: string) => string = String): [string, string][] => Object.entries(isRecord(tokens) ? tokens : {}).map(([name, value]) => [`--${prefix}-${name}`, format(value, name)]);
+
+const fontValue = (style: unknown): string => {
+  const { fontFamily, fontSize, fontWeight, lineHeight } = isRecord(style) ? style : {};
+
+  return `${String(fontWeight)} ${String(fontSize)} / ${String(lineHeight)} ${fontFamily === titleFont.name ? `var(${titleFont.cssVariable})` : String(fontFamily)}`;
+};
+
+const motionValue = (motion: unknown): string => (isRecord(motion) ? `${String(motion['duration'])} ${String(motion['timingFunction'])}` : String(motion));
+
+const documentedVariables = (): Map<string, string> => {
+  const header = readHeader(readFileSync(designDocument, 'utf8'));
+  const { colors, motion, rounded, shadows, spacing, typography } = isRecord(header) ? header : {};
+  const { dark, light } = isRecord(colors) ? colors : {};
+  const darkColors = isRecord(dark) ? dark : {};
+
+  return new Map([...flatten('color', light, (value, name) => `light-dark(${String(value)}, ${String(darkColors[name])})`), ...flatten('font', typography, fontValue), ...flatten('spacing', spacing), ...flatten('rounded', rounded), ...flatten('shadow', shadows), ...flatten('motion', motion, motionValue)]);
+};
+
+const checkDesignTokens = (): string[] => {
+  const { css } = compile(globalStyles, { importers: [paletteImporter] });
+  const rootRules = captures(css, /^:root \{([^}]*)\}/gm).join('');
+  const actual = new Map([...rootRules.matchAll(/(--[\w-]+): (.*);/g)].map((match) => [match[1] ?? '', match[2] ?? '']));
+  const documented = documentedVariables();
+  const names = new Set([...actual.keys(), ...documented.keys()]);
+
+  return [...names].filter((name) => actual.get(name) !== documented.get(name)).map((name) => `${designDocument}: the token for "${name}" does not match the styles`);
+};
+
+const checkDesignFormat = (): string[] =>
+  lint(readFileSync(designDocument, 'utf8'), { filePath: designDocument })
+    .findings.filter(({ severity }) => severity !== 'info')
+    .map(({ message, path }) => `${designDocument}: ${path === undefined ? '' : `${path}: `}${message}`);
+
+const checkDesign = (): string[] => {
+  try {
+    return [...checkDesignFormat(), ...checkDesignTokens()];
+  } catch (error) {
+    return [`${designDocument}: ${error instanceof Error ? error.message : String(error)}`];
   }
 };
 
@@ -100,7 +150,7 @@ const report = (title: string, problems: string[]): void => {
 const run = (): void => {
   const scripts = readScripts();
   const rootText = readFileSync(rootDocument, 'utf8');
-  const errors = [...checkFiles('SDD/**/*.md', scripts, rootText), ...checkSkillFolders()];
+  const errors = [...checkFiles('SDD/**/*.md', scripts, rootText), ...checkSkillFolders(), ...checkDesign()];
   const warnings = [...checkFiles('wiki/*.md', scripts, rootText), ...checkSidebar()];
 
   report('Warning: the wiki is out of date:', warnings);

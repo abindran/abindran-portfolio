@@ -1,0 +1,283 @@
+---
+version: alpha
+name: Abindran Portfolio
+description: A calm, content-first personal portfolio with restrained color, clear hierarchy, and light and dark themes.
+colors:
+  light:
+    background: "#f5f5f5"
+    surface: "#fff"
+    surface-raised: "#fff"
+    text: "#000000e0"
+    text-secondary: "#000000a6"
+    text-disabled: "#00000040"
+    border: "#d9d9d9"
+    divider: "#0505050f"
+    primary: "#2f54eb"
+    on-primary: "#fff"
+    primary-text: "#1d39c4"
+    primary-background: "#f0f5ff"
+    primary-border: "#adc6ff"
+    success: "#52c41a"
+    on-success: "#000"
+    success-text: "#135200"
+    success-background: "#f6ffed"
+    success-border: "#b7eb8f"
+    warning: "#faad14"
+    on-warning: "#000"
+    warning-text: "#613400"
+    warning-background: "#fffbe6"
+    warning-border: "#ffe58f"
+    error: "#d9363e"
+    on-error: "#fff"
+    error-text: "#8c1523"
+    error-background: "#fff2f0"
+    error-border: "#ffccc7"
+    info: "#0958d9"
+    on-info: "#fff"
+    info-text: "#003eb3"
+    info-background: "#e6f4ff"
+    info-border: "#91caff"
+  dark:
+    background: "#000"
+    surface: "#141414"
+    surface-raised: "#1f1f1f"
+    text: "#ffffffd9"
+    text-secondary: "#ffffffa6"
+    text-disabled: "#ffffff40"
+    border: "#424242"
+    divider: "#fdfdfd1f"
+    primary: "#2b4acb"
+    on-primary: "#fff"
+    primary-text: "#a8c1f8"
+    primary-background: "#131629"
+    primary-border: "#1c2755"
+    success: "#49aa19"
+    on-success: "#000"
+    success-text: "#6abe39"
+    success-background: "#162312"
+    success-border: "#274916"
+    warning: "#d89614"
+    on-warning: "#000"
+    warning-text: "#e8b339"
+    warning-background: "#2b2111"
+    warning-border: "#594214"
+    error: "#dc4446"
+    on-error: "#000"
+    error-text: "#f39c97"
+    error-background: "#2c1618"
+    error-border: "#5b2526"
+    info: "#1668dc"
+    on-info: "#fff"
+    info-text: "#8dc5f8"
+    info-background: "#111a2c"
+    info-border: "#15325b"
+typography:
+  title:
+    fontFamily: Source Serif 4
+    fontSize: 2.125rem
+    fontWeight: 500
+    lineHeight: 1.2353
+  heading:
+    fontFamily: Source Serif 4
+    fontSize: 1.375rem
+    fontWeight: 500
+    lineHeight: 1.3636
+  subheading:
+    fontFamily: Source Serif 4
+    fontSize: 1.125rem
+    fontWeight: 500
+    lineHeight: 1.4444
+  body:
+    fontFamily: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
+    fontSize: 1rem
+    fontWeight: 400
+    lineHeight: 1.5
+  caption:
+    fontFamily: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
+    fontSize: 0.875rem
+    fontWeight: 400
+    lineHeight: 1.5714
+spacing:
+  xs: 0.25rem
+  sm: 0.5rem
+  md: 1rem
+  lg: 1.5rem
+  xl: 2.5rem
+  xxl: 4rem
+  text-width: 34.5rem
+  content-width: 56rem
+rounded:
+  sm: 4px
+  md: 6px
+  lg: 8px
+shadows:
+  raised: "0 1px 2px -2px #00000029, 0 3px 6px 0 #0000001f, 0 5px 12px 4px #00000017"
+  floating: "0 6px 16px 0 #00000014, 0 3px 6px -4px #0000001f, 0 9px 28px 8px #0000000d"
+motion:
+  state-change:
+    duration: 200ms
+    timingFunction: cubic-bezier(0.645, 0.045, 0.355, 1)
+  surface-enter:
+    duration: 300ms
+    timingFunction: cubic-bezier(0.08, 0.82, 0.17, 1)
+  surface-exit:
+    duration: 200ms
+    timingFunction: cubic-bezier(0.78, 0.14, 0.15, 0.86)
+---
+
+# Design
+
+This file owns every design decision for the site, in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md). It adapts the principles and colors of [Ant Design](https://ant.design/docs/spec/introduce). Where the two differ, this file wins.
+
+- NEVER add `antd`, copy an Ant Design component, or add an `@ant-design` package other than `@ant-design/colors`.
+- Use only the values recorded here. When a task needs one that is missing, ask the user, then record it here before using it. NEVER fall back to Ant Design's values.
+
+## Overview
+
+Judge every design choice against these four values:
+
+- **Natural:** it behaves the way people expect and takes little effort to understand.
+- **Certain:** the same thing looks and works the same everywhere, with the fewest elements that do the job.
+- **Meaningful:** every element helps the visitor reach a goal, and attention stays on the content.
+- **Growing:** new content and sections fit without a redesign.
+
+## Colors
+
+`src/styles/_colors.scss` picks the color tokens above from Ant Design's palettes. They show the default brand color, Geek Blue.
+
+- Use each token as a CSS variable, such as `var(--color-primary)`. NEVER write a color value anywhere else.
+- Every design MUST work in light and dark, with every brand color, and with the same content and hierarchy in each.
+- Keep the dark theme easy on the eyes by avoiding very strong contrast. NEVER use pure white there for large areas or for text, except text on a colored fill, such as `on-primary`.
+- The theme follows the visitor's system setting, unless `<html>` sets `data-theme` to `light` or `dark`.
+- `data-color` on `<html>` switches the brand color to any of Ant Design's 12 base palettes, such as `purple`. It changes only the `primary` tokens.
+
+| Token | Use |
+| --- | --- |
+| `background`, `surface`, `surface-raised` | The page, an area on it, and an element above it |
+| `text`, `text-secondary`, `text-disabled` | Body text and titles, supporting text, and disabled controls only |
+| `border`, `divider` | The outline of an element, and a line between content inside one |
+| `primary` | Key actions, current state, and important highlights |
+| `success`, `warning`, `error`, `info` | Only these meanings, everywhere |
+
+`primary` and the four status colors fill an area, such as a button. Each has four companions, shown here for `primary`:
+
+| Token | Use |
+| --- | --- |
+| `on-primary` | Text and icons on `primary` |
+| `primary-text` | Links, colored text, icons, and focus outlines |
+| `primary-background` | A soft background, with `primary-text` on it |
+| `primary-border` | A decorative border around that background |
+
+- Build most of the interface from the neutral tokens. Use other colors to inform, guide, or give feedback, not to decorate. Illustrations and showcase areas may be freer.
+- Keep at least 7:1 contrast for body text and titles, and 4.5:1 for all other text except disabled controls.
+- NEVER show a state by color alone. Add a shape, icon, or text.
+
+## Typography
+
+Titles use Source Serif 4, which the site hosts itself. All other text uses the visitor's system font. `src/styles/_tokens.scss` sets the typography tokens above, and the sizes and line heights come from Ant Design's font scale with body text at 16px.
+
+- Set text with the CSS variable of its role, such as `font: var(--font-heading)`. NEVER set a font family, size, weight, or line height on its own, except weight 600 for strong emphasis in system font text.
+- Choose heading levels by the structure of the page, not by size. `h1` to `h3` and body text already have their role.
+- Use Source Serif 4 only at weight 500 and upright. No other style is loaded.
+- Show hierarchy with as few changes in size, weight, and color as possible.
+- Use tabular figures where numbers line up vertically.
+
+| Token | Use |
+| --- | --- |
+| `title` | The title of the page, once per page |
+| `heading` | The heading of a section |
+| `subheading` | The heading of an item in a section, such as a card |
+| `body` | All running text, and the text of links, buttons, and menus |
+| `caption` | Supporting text, such as a date or an image caption |
+
+## Layout
+
+`src/styles/_tokens.scss` sets the spacing tokens above, with values from Ant Design's layout scale.
+
+- Use each token as a CSS variable, such as `gap: var(--spacing-md)`. NEVER write a space or a page width as a number.
+- Let the parent space its children with `gap`. Text elements have no margin of their own.
+- Put everything that belongs together in one direct child of `<main>`, such as a `<section>`. The layout already spaces those children, centers the page, and keeps `lg` free at both sides of the screen.
+- **Proximity:** place related items closer together than unrelated ones. The space around a group is always larger than the space inside it.
+- **Alignment:** line up elements and text on shared edges. Align compared numbers to the end of the line, with the same number of decimals.
+- **Contrast:** make a difference in importance obvious, or remove it. Weakening everything else works as well as strengthening the main item.
+- **Repetition:** reuse the same lines, colors, shapes, and spacing for related things.
+- Use a grid whose columns adapt to the screen while the gutters stay at `lg`. Show at most two cards side by side, and one on a phone.
+
+| Token | Use |
+| --- | --- |
+| `xs` | Inside a small element only, such as between an icon and its label |
+| `sm` | Small step: parts of one item, such as a heading and its text |
+| `md` | Middle step: items in a group, and between paragraphs |
+| `lg` | Large step: grid gutters, and the padding inside a card |
+| `xl` | Groups within a section |
+| `xxl` | Sections of a page |
+| `text-width` | The widest a paragraph may be |
+| `content-width` | The widest the page content may be |
+
+## Elevation & Depth
+
+`src/styles/_tokens.scss` sets the shadow tokens above, with values from Ant Design. Use them as CSS variables, such as `box-shadow: var(--shadow-raised)`. NEVER write a shadow by hand.
+
+- Use a shadow only to show that an element sits above another. Content on the page, such as a card at rest, has a `border` color outline instead.
+- Give every element that has a shadow the `surface-raised` background. In the dark theme the shadow barely shows, so the lighter background carries the effect.
+
+| Token | Use |
+| --- | --- |
+| `raised` | An element that lifts while the visitor interacts with it, such as a hovered card that is a link |
+| `floating` | An element above the page, such as a dropdown or a dialog |
+
+## Shapes
+
+`src/styles/_tokens.scss` sets the `rounded` tokens above, with values from Ant Design. Use them as CSS variables, such as `border-radius: var(--rounded-md)`. NEVER write a radius as a number, except `50%` for a circle, such as a portrait.
+
+- Round all four corners of an element, unless one side touches the edge of the screen or another element.
+- Give an element inside another the same radius or a smaller one.
+
+| Token | Use |
+| --- | --- |
+| `sm` | Small elements, such as a tag |
+| `md` | Controls, such as a button or a field |
+| `lg` | Containers, such as a card, an image, or a dialog |
+
+## Motion & Micro-interaction
+
+`src/styles/_tokens.scss` sets the motion tokens above, with timings from Ant Design. Use them as CSS variables that hold the duration and the easing, such as `transition: box-shadow var(--motion-state-change)`. NEVER write a duration or an easing by hand.
+
+- Animate only to keep context, explain a change, or give feedback. Nothing moves on its own or loops, except a sign of progress.
+- Animate only `opacity`, `transform`, colors, and `box-shadow`, because other properties can make the page stutter.
+- When several elements leave, they leave together.
+- The tokens turn off motion for visitors who prefer less of it. Everything MUST still work and make sense without motion.
+
+| Token | Use |
+| --- | --- |
+| `state-change` | An element that changes in place, such as a hovered card or button |
+| `surface-enter` | An element that appears above the page, such as a dialog |
+| `surface-exit` | The same element when it leaves, which is faster |
+
+## Voice & Content Strategy
+
+- Write from the visitor's point of view: what they can see, learn, or do. Put the most important information first.
+- Be concise, direct, friendly, and respectful. Use familiar words, and leave out what the visitor already knows.
+- Use one word for each thing, and give a link the same name as the page it opens.
+- Use sentence case everywhere. NEVER write whole words in capitals, except abbreviations.
+- Write numbers as digits. Leave out the final period in standalone titles, labels, and tooltips.
+- Avoid exclamation marks and absolute claims, such as "best" or "never fails".
+- NEVER mix "my" and "your" for the same person in one sentence.
+- In an error, say what happened and how to fix it, without blaming the visitor.
+
+## Components
+
+No component is specified yet. Every component follows these principles:
+
+- **Make it direct:** let visitors act on the thing itself, where it is.
+- **Stay on the page:** show small details in place instead of on a new page or in a dialog. Content worth sharing or finding in search still gets its own page.
+- **Keep it lightweight:** keep actions close to what they affect, and extend the clickable area of a small target beyond its visible edge.
+- **Provide an invitation:** show what is interactive and what will happen. NEVER reveal an action on hover only, because touch and keyboard users cannot find it.
+- **Use transition:** when the view changes, show what was added, removed, or moved.
+- **React immediately:** respond visibly to every action, and show progress when the result takes time.
+
+## Do's and Don'ts
+
+- Do emphasize at most one primary action in each view, and none when the visitor has to make a careful choice.
+- Don't add a size, color, or spacing step when an existing one works.
+- Don't make the site look like an admin dashboard. Ant Design was made for those, but this site was not.
