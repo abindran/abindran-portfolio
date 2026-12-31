@@ -9,7 +9,7 @@ import { paletteImporter } from '../src/styles/palettes.ts';
 const rootDocument = 'SDD/AI_ROOT.md';
 const designDocument = 'SDD/design/DESIGN.md';
 const globalStyles = 'src/styles/global.scss';
-const examplePaths = new Set(['SKILL.md', 'about.astro', 'dist/', 'src/env.d.ts', 'src/styles/_theme.scss']);
+const examplePaths = new Set(['SKILL.md', 'about.astro', 'dist/', 'src/assets/illustrations/', 'src/env.d.ts', 'src/styles/_theme.scss']);
 const pnpmCommands = new Set(['add', 'dlx', 'exec', 'import', 'install', 'remove', 'update', 'view', 'why']);
 const skillFields = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
 const rootFilePattern = /^\.?[\w-]+(?:\.[\w-]+)*\.(?:astro|json|md|mjs|scss|ts|yaml)$/;
