@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Feature spec",
+  "description": "The use cases of one feature and their acceptance criteria.",
+  "type": "object",
+  "required": ["feature", "description", "useCases"],
+  "additionalProperties": false,
+  "properties": {
+    "feature": { "$ref": "#/$defs/phrase" },
+    "description": {
+      "description": "One or two sentences that say what the feature is, without < or >",
+      "type": "string",
+      "pattern": "^[^\\s<>][^<>]*\\.$"
+    },
+    "outOfScope": {
+      "description": "What someone could expect, but the feature does not do",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/phrase" }
+    },
+    "useCases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/useCase" } }
+  },
+  "$defs": {
+    "phrase": {
+      "description": "Text without a period at the end, and without < or >",
+      "type": "string",
+      "pattern": "^[^\\s<>](?:[^<>]*[^\\s<>.])?$"
+    },
+    "useCase": {
+      "type": "object",
+      "required": ["title", "story", "criteria"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/$defs/phrase" },
+        "story": { "$ref": "#/$defs/story" },
+        "criteria": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/criterion" } }
+      }
+    },
+    "story": {
+      "description": "As a [asA], I want [iWant], so that [soThat].",
+      "type": "object",
+      "required": ["asA", "iWant", "soThat"],
+      "additionalProperties": false,
+      "properties": {
+        "asA": {
+          "description": "A real person, such as a visitor, a recruiter, or the owner, not \"user\" or \"system\"",
+          "$ref": "#/$defs/phrase",
+          "not": { "enum": ["user", "system"] }
+        },
+        "iWant": { "$ref": "#/$defs/phrase" },
+        "soThat": { "$ref": "#/$defs/phrase" }
+      }
+    },
+    "criterion": {
+      "description": "One behavior, with either \"when\" for a trigger or \"if\" for a mistake or failure, or neither when it always applies",
+      "type": "object",
+      "required": ["id", "then"],
+      "additionalProperties": false,
+      "not": { "required": ["when", "if"] },
+      "properties": {
+        "id": {
+          "description": "The file name in capitals and a number, such as BLOG-1",
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*-[1-9][0-9]*$"
+        },
+        "when": { "$ref": "#/$defs/phrase" },
+        "if": { "$ref": "#/$defs/phrase" },
+        "then": {
+          "description": "What must happen, in the form \"the build shall ...\", without a period at the end, and without < or >",
+          "type": "string",
+          "pattern": "^the [^<>]+ shall [^<>]*[^\\s<>.]$"
+        },
+        "status": {
+          "description": "\"planned\" is approved but not built yet, and \"manual\" cannot be automated. Leave it out otherwise",
+          "enum": ["planned", "manual"]
+        }
+      }
+    }
+  }
+}

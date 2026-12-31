@@ -15,6 +15,7 @@ flowchart LR
 
 - **Pages:** each `.astro` file in `src/pages/` becomes a route. `src/pages/[...locale]/index.astro` is the home page.
 - **Languages:** pages in `src/pages/[...locale]/` are built once per language, with text from `src/i18n/`. English has no URL prefix. Only the finished HTML reaches the browser, not the translation files.
+- **Blog content:** posts are Markdown files in `src/content/posts/`. Categories and series, which group them, are YAML files beside it. The build fails if a post names a group that does not exist. No page shows the posts yet.
 - **Styles:** Astro compiles SCSS through Vite and limits component styles to their own component.
 - **Static files:** everything in `public/` is copied to the site unchanged.
 - **Deployment:** the repository does not contain a deployment setup yet.
@@ -27,9 +28,12 @@ flowchart LR
 | `src/layouts/`    | Shared page structure                            |
 | `src/components/` | Reusable parts of pages, such as icons           |
 | `src/i18n/`       | Languages and translated text                    |
+| `src/content/`    | Blog posts, categories, and series               |
+| `src/loaders/`    | Loading and checking of the blog content         |
 | `src/styles/`     | Design tokens, such as colors, and global styles |
 | `public/`         | Files served as they are, such as icons          |
 | `scripts/`        | Project scripts and the custom ESLint rule       |
+| `tests/`          | Automated tests                                  |
 | `wiki/`           | Source of this wiki                              |
 | `SDD/`            | Rules for AI coding agents                       |
 | `.githooks/`      | Git hooks                                        |
@@ -46,15 +50,16 @@ flowchart LR
   types -. fails .-> rejected
 ```
 
-| Tool                              | Checks                                                                 | Configuration          |
-| --------------------------------- | ---------------------------------------------------------------------- | ---------------------- |
-| TypeScript, through `astro check` | Types in `.astro`, `.ts`, and `.mjs` files                             | `tsconfig.json`        |
-| ESLint                            | Code, accessibility, SCSS-only styles, and untranslated text           | `eslint.config.ts`     |
-| Stylelint                         | SCSS                                                                   | `.stylelintrc.json`    |
-| Prettier                          | Formatting                                                             | `.prettierrc.json`     |
-| Documentation check               | Commands, paths, and links in `SDD/`. Problems in `wiki/` are warnings | `scripts/check-sdd.ts` |
+| Tool                              | Checks                                                                                                           | Configuration          |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| TypeScript, through `astro check` | Types in `.astro`, `.ts`, and `.mjs` files                                                                       | `tsconfig.json`        |
+| ESLint                            | Code, accessibility, SCSS-only styles, and untranslated text                                                     | `eslint.config.ts`     |
+| Vitest                            | Language, blog content, and translation check logic, with coverage limits                                        | `vitest.config.ts`     |
+| Stylelint                         | SCSS                                                                                                             | `.stylelintrc.json`    |
+| Prettier                          | Formatting                                                                                                       | `.prettierrc.json`     |
+| Documentation check               | Commands, paths, and links in `SDD/`, and a test for each acceptance criterion. Problems in `wiki/` are warnings | `scripts/check-sdd.ts` |
 
-The pre-commit hook runs these checks locally. The CI workflow in `.github/workflows/ci.yml` runs `pnpm lint` and `pnpm build` on every pull request and on `main`.
+The pre-commit hook runs these checks locally, except the tests. The CI workflow in `.github/workflows/ci.yml` runs `pnpm lint`, `pnpm test`, and `pnpm build` on every pull request and on `main`. On pull requests, `.github/workflows/pull-request.yml` also fails until the box under Testing is ticked in the description.
 
 ## Decisions
 

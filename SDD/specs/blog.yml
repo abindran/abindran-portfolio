@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=../_shared/skills/sdd-feature-spec/assets/spec.schema.json
+feature: Blog
+description: Posts are grouped by category, and can be written as a series.
+outOfScope:
+  - search
+  - tag pages
+  - comments
+  - RSS
+  - hiding posts with a future date
+useCases:
+  - title: Publish content
+    story:
+      asA: owner
+      iWant: to be told about mistakes in my posts, categories, and series before they go live
+      soThat: visitors never see broken or missing content
+    criteria:
+      - id: BLOG-1
+        when: every post, category, and series is valid
+        then: the build shall load all of them
+      - id: BLOG-2
+        if: a post names a category or series that does not exist
+        then: the build shall fail and name the post and the missing group
+      - id: BLOG-3
+        if: a post names a category or series in another language
+        then: the build shall fail and name the post and the group
+      - id: BLOG-4
+        if: two posts have the same position in a series
+        then: the build shall fail and name both posts
+      - id: BLOG-5
+        if: a content file is outside a language folder
+        then: the build shall fail and name the file
+      - id: BLOG-6
+        if: a post has a missing, empty, or unknown field
+        then: the build shall fail and name the field
+      - id: BLOG-7
+        if: a cover image has no alt text
+        then: the build shall fail
+  - title: Follow a series
+    story:
+      asA: visitor
+      iWant: to find a series and read its posts in order
+      soThat: each post builds on what I've already read
+    criteria:
+      - id: BLOG-17
+        status: planned
+        then: the blog shall show every series that has posts
+      - id: BLOG-13
+        status: planned
+        then: the page of each series shall show only its own posts, in series order
+      - id: BLOG-18
+        status: planned
+        when: a post is in a series
+        then: the page of the post shall show the name of the series and the post's position in it, and link to the series page
+      - id: BLOG-15
+        status: planned
+        when: a post is in a series
+        then: the page of the post shall link to the previous and next posts, where they exist
+  - title: Find a post
+    story:
+      asA: visitor
+      iWant: to see all the posts, starting with the newest
+      soThat: I can quickly find something worth reading
+    criteria:
+      - id: BLOG-8
+        status: planned
+        then: the post list shall show every post in the page's language
+      - id: BLOG-9
+        status: planned
+        then: the post list shall show the newest post first
+  - title: Read a post
+    story:
+      asA: visitor
+      iWant: to open a post on its own page
+      soThat: I can read it in full and share its link
+    criteria:
+      - id: BLOG-10
+        status: planned
+        then: the site shall give each post its own page with its title, publish date, and text
+      - id: BLOG-11
+        status: planned
+        when: a post has a cover image
+        then: the page of the post shall show the image with its alt text
+  - title: Explore a topic
+    story:
+      asA: visitor
+      iWant: to see all the posts in one category
+      soThat: I can go deeper into a topic I care about
+    criteria:
+      - id: BLOG-12
+        status: planned
+        then: the page of each category shall show only its own posts, newest first
+      - id: BLOG-14
+        status: planned
+        when: a category or series has no posts
+        then: the site shall not have a page for it or link to it
+  - title: Switch language
+    story:
+      asA: visitor who prefers another language
+      iWant: to know when a post is available in it
+      soThat: I can read it comfortably without hitting missing pages
+    criteria:
+      - id: BLOG-16
+        status: planned
+        then: the site shall offer a post in another language only when that translation exists

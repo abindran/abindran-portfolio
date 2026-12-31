@@ -1,5 +1,5 @@
 dist/
 .astro/
 pnpm-lock.yaml
-SDD/
+SDD/**/*.md
 .github/

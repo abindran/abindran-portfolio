@@ -55,6 +55,14 @@ To add a language:
 
 If text must stay as it is, such as a brand name, put `// No I18N` on the same line or the line above. In Astro markup, write `{/* No I18N */}`.
 
+## Add a blog post
+
+1. Create a folder in `src/content/posts/en/`. Its name becomes part of the post's address.
+2. Add an `index.md` file with the fields, and put the post's images in the same folder. `src/content/posts/en/sample-first-steps/index.md` uses every field.
+3. Set `category` to an existing file in `src/content/categories/`, such as `en/sample-guides`. To make the post part of a series, set `series` in the same way and give it an unused `order`.
+
+To add a category or series, copy a `.yml` file in `src/content/categories/en/` or `src/content/series/en/`. `pnpm build` reports a missing field or group.
+
 ## Add an environment variable
 
 Declare it in `src/env.d.ts` so that TypeScript knows its type:
@@ -75,14 +83,26 @@ Variables that start with `PUBLIC_` are visible in the browser. Never put a secr
 - Use an `as const` object or a union type instead of an `enum`.
 - Document exports with TSDoc. The only other comment allowed is `No I18N`, described above.
 
+## Add a test
+
+Pick the folder by type:
+
+- `tests/unit/`: calls functions directly. Most tests belong here.
+- `tests/integration/`: runs several parts together, such as Astro loading real files.
+
+Start each title with what happens, such as "rejects a cover without alt text". `pnpm lint` reports titles that do not start with a verb, or that use "should".
+
+Create a file such as `tests/unit/i18n.test.ts` and run `pnpm test:watch` while you write it. Put logic in plain functions in a `.ts` file so that a test can call it. `pnpm test` also fails if too little of the code is covered, and lists the lines that no test runs.
+
 ## Before you commit
 
 ```sh
 pnpm lint:fix
+pnpm test
 pnpm build
 ```
 
-Both must pass. The pre-commit hook runs the lint and type checks again.
+All must pass. The pre-commit hook runs the lint and type checks again.
 
 ## Update the documentation
 
