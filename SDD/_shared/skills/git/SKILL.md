@@ -46,7 +46,7 @@ Examples: `feature__three_pane_new_ui`, `bugfix__modal_not_closed_on_transition`
 ## Pull request
 
 1. Confirm the branch name is valid.
-2. Run `npm run build`, plus the lint and test scripts if `package.json` has them. All MUST pass before the pull request opens.
+2. Run `pnpm build`, plus the lint and test scripts if `package.json` has them. All MUST pass before the pull request opens.
 3. Pick the template by branch prefix:
    - `bugfix`: `.github/PULL_REQUEST_TEMPLATE/bugfix.md`
    - Any other: `.github/pull_request_template.md`
