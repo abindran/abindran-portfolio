@@ -60,3 +60,8 @@ figcaption {
 a {
   color: var(--color-primary-text);
 }
+
+:focus-visible {
+  outline: var(--spacing-focus-outline) solid var(--color-primary-text);
+  outline-offset: 1px;
+}
