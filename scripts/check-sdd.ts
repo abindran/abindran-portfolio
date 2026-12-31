@@ -6,12 +6,13 @@ import { parse } from 'yaml';
 import { checkSkillLinks } from '../SDD/_shared/scripts/skill-links.ts';
 import { titleFont } from '../src/styles/fonts.ts';
 import { paletteImporter } from '../src/styles/palettes.ts';
+import { isContentFolder } from './content-paths.ts';
 import { checkSpecs } from './spec-check.ts';
 
 const rootDocument = 'SDD/AI_ROOT.md';
 const designDocument = 'SDD/design/DESIGN.md';
 const globalStyles = 'src/styles/global.scss';
-const examplePaths = new Set(['SKILL.md', 'about.astro', 'dist/', 'en/sample-guides', 'index.md', 'node_modules/.playwright-results/', 'src/assets/illustrations/', 'src/env.d.ts', 'src/styles/_theme.scss']);
+const examplePaths = new Set(['SKILL.md', 'about.astro', 'dist/', 'en/guides', 'index.md', 'node_modules/.playwright-results/', 'src/assets/illustrations/', 'src/env.d.ts', 'src/styles/_theme.scss']);
 const pnpmCommands = new Set(['add', 'dlx', 'exec', 'import', 'install', 'remove', 'update', 'view', 'why']);
 const skillFields = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
 const rootFilePattern = /^\.?[\w-]+(?:\.[\w-]+)*\.(?:astro|json|md|mjs|scss|ts|yaml)$/;
@@ -39,7 +40,7 @@ const pathExists = (path: string): boolean => (path.includes('*') ? globSync(pat
 
 const checkPaths = (file: string, text: string): string[] => {
   const mentioned = captures(text, /`([^`\n]+)`/g).filter((span) => pathPattern.test(span) || rootFilePattern.test(span));
-  const missing = mentioned.filter((path) => !examplePaths.has(path) && !pathExists(path));
+  const missing = mentioned.filter((path) => !examplePaths.has(path) && !isContentFolder(path) && !pathExists(path));
   const links = captures(text, /\]\(([^)#\s]+)[^)]*\)/g).filter((link) => !/^[a-z]+:/.test(link));
   const broken = links.filter((link) => ![link, `${link}.md`].some((target) => existsSync(resolve(dirname(file), target))));
 

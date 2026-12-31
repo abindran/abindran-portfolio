@@ -1,11 +1,13 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import { cms } from './cms/integration.ts';
 import { defaultLocale, locales } from './src/i18n/locales.ts';
 import { titleFont } from './src/styles/fonts.ts';
 import { paletteImporter } from './src/styles/palettes.ts';
 
 // https://astro.build/config
 export default defineConfig({
+  integrations: [cms()],
   i18n: {
     defaultLocale,
     locales: [...locales],
