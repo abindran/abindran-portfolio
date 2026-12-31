@@ -55,6 +55,14 @@ To add a language:
 
 If text must stay as it is, such as a brand name, put `// No I18N` on the same line or the line above. In Astro markup, write `{/* No I18N */}`.
 
+## Add a blog post
+
+1. Create a folder in `src/content/posts/en/`. Its name becomes part of the post's address.
+2. Add an `index.md` file with the fields, and put the post's images in the same folder. `src/content/posts/en/sample-first-steps/index.md` uses every field.
+3. Set `category` to an existing file in `src/content/categories/`, such as `en/sample-guides`. To make the post part of a series, set `series` in the same way and give it an unused `order`.
+
+To add a category or series, copy a `.yml` file in `src/content/categories/en/` or `src/content/series/en/`. `pnpm build` reports a missing field or group.
+
 ## Add an environment variable
 
 Declare it in `src/env.d.ts` so that TypeScript knows its type:

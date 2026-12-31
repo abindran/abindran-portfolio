@@ -48,7 +48,7 @@ The site uses Astro's i18n routing and stays static, so every locale is built as
 
 - `src/i18n/locales.ts` owns the locale list and the default locale. `astro.config.mjs` reads the list from it.
 - Short text goes in one TypeScript dictionary per locale, such as `src/i18n/en.ts`. English defines the keys, and `Dictionary` makes a missing key in another locale a type error. Read it by key, as in `dictionaries[locale]['home.title']`.
-- Long content, such as blog posts, goes in Markdown content collections with one folder per locale.
+- Long content goes in content collections with one folder per locale, as described in [Blog content](#blog-content).
 - Put every page under `src/pages/[...locale]/` and wrap it in `src/layouts/BaseLayout.astro`, which sets `lang` and the search engine links. NEVER copy a page per locale.
 - Export `getLocalePaths` as `getStaticPaths`. If the route has another parameter, such as a post slug, write a `getStaticPaths` that adds it to each path from `getLocalePaths`.
 - The default locale has no URL prefix. Every other locale does. NEVER redirect visitors by browser language.
@@ -62,6 +62,20 @@ To add a locale, add it to `locales`, create its dictionary with the type `Dicti
 The `i18n-check` ESLint rule in `scripts/i18n-check.ts` reports hardcoded text under `src/`, except in `src/i18n/`. It ignores `Error` messages and can miss a single lowercase word in plain code, so check those by hand.
 
 For text that must not be translated, such as a brand name, put a `No I18N` comment on the same line, or alone on the line above. Write it as `// No I18N` in code and `{/* No I18N */}` in markup. NEVER write it as an HTML comment, which is published with the page and does not work. An unused one is an error.
+
+## Blog content
+
+`src/content.config.ts` owns the fields of three collections. Every collection has one folder per locale, such as `src/content/posts/en/`.
+
+- **Posts** are Markdown, each in its own folder as `index.md`, with its images beside it. NEVER use MDX.
+- **Categories** and **series** are the groups of posts, one `.yml` file each. A post has exactly one category and at most one series, with its position in `order`.
+- An entry's id is its path without the extension or `/index`, such as `en/sample-guides`. A post names its groups by id, in its own locale. NEVER add a `slug` field.
+- A field that is not in the schema is an error. An optional field without a value MUST be left out, not left empty.
+- There is no draft field. A post in the repository is published, and a draft is an unmerged pull request.
+
+`src/loaders/content.ts` loads the entries, and `src/loaders/checks.ts` stops `astro sync`, and so lint and the build, when an entry is outside a locale folder, a post names a missing group or one in another locale, or two posts share a position in a series. Keep these checks, because Astro only logs a missing reference and continues. The dev server checks groups only when it starts, so restart it after changing them.
+
+The entries whose names start with `sample-` are placeholders. Remove them once real posts exist.
 
 ## Dependencies
 
