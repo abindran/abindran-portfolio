@@ -35,8 +35,12 @@ ESLint checks a `<script>` in an `.astro` file without type information, so type
 - The title font is set in `src/styles/fonts.ts` and comes from the `@fontsource/source-serif-4` package through `fonts` in `astro.config.mjs`, with Latin letters only. When a locale needs other letters, add that subset there.
 - NEVER write vendor prefixes or prefix mixins. The build adds the prefixes, and converts newer syntax such as `light-dark()`, for the oldest browsers listed in `build.cssTarget` in `astro.config.mjs`. Keep that setting, because Astro's default adds nothing. It cannot add a feature that a browser lacks, so check browser support before using a new one.
 - Import an icon as an SVG file from `@ant-design/icons-svg/inline-svg/outlined/`, and pass it to `src/components/Icon.astro`, such as `<Icon icon={GithubIcon} />`. NEVER add `@ant-design/icons`, which needs React.
-- Size fonts in `rem` or `em`, write class names in full kebab-case instead of `&-suffix`, and nest at most 3 levels.
+- Write class names in full kebab-case instead of `&-suffix`, and nest at most 3 levels.
 - Check for unused selectors by hand in a block that loads a relative file with `@use`. ESLint misses them there.
+
+## Illustrations
+
+Before adding an illustration, read [references/illustrations.md](references/illustrations.md). NEVER install `@ant-design/hitu` or `@ant-design/hitu-assets`.
 
 ## Translations
 
@@ -50,7 +54,7 @@ The site uses Astro's i18n routing and stays static, so every locale is built as
 - The default locale has no URL prefix. Every other locale does. NEVER redirect visitors by browser language.
 - Build internal links with `getRelativeLocaleUrl` from `astro:i18n`.
 - NEVER import a dictionary in a browser script, because that sends it to every visitor. Pass the needed strings through `data-` attributes.
-- Format dates, numbers, and plurals with `Intl`.
+- Format dates, date ranges, numbers, and plurals with `Intl` and the locale of the page. NEVER write their format by hand.
 - The canonical and `hreflang` links appear once `site` is set in `astro.config.mjs`. `hreflang` links also need a second locale.
 
 To add a locale, add it to `locales`, create its dictionary with the type `Dictionary`, and add that to `dictionaries` in `src/i18n/index.ts`.

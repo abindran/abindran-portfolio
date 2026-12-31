@@ -140,7 +140,7 @@ motion:
 
 # Design
 
-This file owns every design decision for the site, in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md). It adapts the principles, colors, and icons of [Ant Design](https://ant.design/docs/spec/introduce). Where the two differ, this file wins.
+This file owns every design decision for the site, in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md). It adapts the principles, colors, icons, and illustrations of [Ant Design](https://ant.design/docs/spec/introduce). Where the two differ, this file wins.
 
 - NEVER add `antd`, copy an Ant Design component, or add an `@ant-design` package other than `@ant-design/colors` and `@ant-design/icons-svg`.
 - Use only the values recorded here. When a task needs one that is missing, ask the user, then record it here before using it. NEVER fall back to Ant Design's values.
@@ -158,7 +158,7 @@ Judge every design choice against these four values:
 
 `src/styles/_colors.scss` picks the color tokens above from Ant Design's palettes. They show the default brand color, Geek Blue.
 
-- Use each token as a CSS variable, such as `var(--color-primary)`. NEVER write a color value anywhere else.
+- Use each token as a CSS variable, such as `var(--color-primary)`. NEVER write a color value anywhere else, except the original colors of an illustration.
 - Every design MUST work in light and dark, with every brand color, and with the same content and hierarchy in each.
 - Keep the dark theme easy on the eyes by avoiding very strong contrast. NEVER use pure white there for large areas or for text, except text on a colored fill, such as `on-primary`.
 - The theme follows the visitor's system setting, unless `<html>` sets `data-theme` to `light` or `dark`.
@@ -266,8 +266,15 @@ Titles use Source Serif 4, which the site hosts itself. All other text uses the 
 `src/styles/_tokens.scss` sets the motion tokens above, with timings from Ant Design. Use them as CSS variables that hold the duration and the easing, such as `transition: box-shadow var(--motion-state-change)`. NEVER write a duration or an easing by hand.
 
 - Animate only to keep context, explain a change, or give feedback. Nothing moves on its own or loops, except a sign of progress.
-- Animate only `opacity`, `transform`, colors, and `box-shadow`, because other properties can make the page stutter.
+- NEVER animate an action that starts from the keyboard or that visitors repeat constantly. Show its result at once.
+- Animate only `opacity`, `transform`, colors, `box-shadow`, and `visibility`, because other properties can make the page stutter.
+- NEVER grow an element from nothing. Start it at `scale(0.95)` and fade it in.
+- Use transitions, not keyframes, for anything a visitor can trigger again before it ends, because keyframes restart from the beginning.
+- Put movement on hover inside `@media (hover: hover) and (pointer: fine)`, because a tap on a touch screen also triggers hover.
+- Make a closed element that stays in the page `visibility: hidden`, so that nobody can click it or reach it with the keyboard. Transparency alone does not do that. Include `visibility` in the transition, so that the element stays visible until its exit ends.
 - When several elements leave, they leave together.
+- Open a popup, such as a menu, from the control that opened it, and close it back toward that control.
+- Keep the motion of minor parts subtle, such as the arrow of an opening menu, so attention stays on the content.
 - The tokens turn off motion for visitors who prefer less of it. Everything MUST still work and make sense without motion.
 
 | Token | Use |
@@ -285,7 +292,6 @@ Titles use Source Serif 4, which the site hosts itself. All other text uses the 
 - Write numbers as digits. Leave out the final period in standalone titles, labels, and tooltips.
 - Avoid exclamation marks and absolute claims, such as "best" or "never fails".
 - Write each kind of date the same way everywhere: month and year for projects and jobs, such as "Dec 2026", and the full date for articles. Give the most recent first.
-- Format dates, date ranges, and numbers with `Intl` and the locale of the page. NEVER write their format by hand.
 - NEVER mix "my" and "your" for the same person in one sentence.
 - In an error, say what happened and how to fix it, without blaming the visitor.
 
@@ -329,8 +335,34 @@ Every icon comes from the outlined set of `@ant-design/icons-svg`, so that line 
 - NEVER let an icon carry meaning alone. Put text beside it, or give its button or link an accessible name.
 - When the set has no fitting icon, use text, or ask the user before adding a drawing in the same style. NEVER use the filled or two-tone icons or another set.
 
+### Illustrations
+
+When a page needs an illustration, ALWAYS take it from [HiTu](https://ant.design/docs/spec/illustration), the illustration set of Ant Design. It has people, objects, and background shapes. NEVER draw or generate one, or use another set. When HiTu has no fitting drawing, leave it out or ask the user.
+
+Every illustration follows these principles:
+
+- **Carry meaning and feeling:** pick a drawing that shows the message at a glance and sets a fitting mood. NEVER use one only to fill space.
+- **Keep it natural:** show people with realistic proportions and calm poses. Avoid cartoonish or exaggerated ones.
+- **Build from parts:** combine HiTu drawings into one scene when a single drawing cannot tell the story. Keep their scale and colors consistent.
+- **Create depth:** put the main subject in front, its surroundings behind it, and any background shapes last. Make the front the most vivid, and each layer behind it paler.
+- **Stay in the palette:** colors may be more vivid and varied than in the interface, but use only the color tokens and HiTu's original colors.
+
+In practice:
+
+- Use an illustration to make an empty or finished state friendlier, such as a page that was not found, an empty list, or a sent message. For real content, such as a project or the owner of the site, use a screenshot or a photo instead.
+- Show at most one illustration or scene in a view. Prefer a single object to a person or a scene, because it is simpler and smaller.
+- Give its blues the color tokens, so they follow the brand color and the theme. Then check it in dark mode, where the original navy parts disappear and the pale parts glare.
+- Hide it from screen readers when the text beside it already says the same. Otherwise, give it a text alternative.
+
+The `astro-development` skill describes how to add one.
+
 ## Do's and Don'ts
 
 - Do emphasize at most one primary action in each view, and none when the visitor has to make a careful choice.
 - Don't add a size, color, or spacing step when an existing one works.
+- Don't put a small label above a heading, or number sections for decoration.
+- Don't use gradient text, glows, or glass effects.
+- Don't put a colored stripe along one side of a card, or a card inside another card.
+- Don't build a page from identical cards that each hold an icon, a heading, and a text.
+- Don't open a page with a row of big statistics.
 - Don't make the site look like an admin dashboard. Ant Design was made for those, but this site was not.
