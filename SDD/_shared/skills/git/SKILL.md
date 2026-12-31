@@ -26,7 +26,7 @@ Pick one. It sets both the branch prefix and the pull request title type.
 
 ## Branch
 
-1. Name it `<prefix>__<short_description>`, matching `^(feature|bugfix|build|enhancement|docs)__[a-z0-9]+(_[a-z0-9]+)*$`.
+1. Name it `<prefix>__<short_description>`, using only lowercase letters, digits, and single underscores in the description.
 2. Update `main`, then create the branch from it.
 
 Examples: `feature__three_pane_new_ui`, `bugfix__modal_not_closed_on_transition`, `docs__centralize_git_rules`.
@@ -48,12 +48,12 @@ Examples: `feature__three_pane_new_ui`, `bugfix__modal_not_closed_on_transition`
 
 ## Pull request
 
-1. Confirm the branch name is valid and the branch is pushed.
+1. Confirm the branch is pushed.
 2. Run `pnpm lint` and `pnpm build`, plus the test script if `package.json` has one. All MUST pass before the pull request opens.
 3. Pick the template by branch prefix:
    - `bugfix`: `.github/PULL_REQUEST_TEMPLATE/bugfix.md`
    - Any other: `.github/pull_request_template.md`
 4. Copy the template to a temporary file outside the repository and fill in every section from the actual diff, replacing all placeholder text. NEVER invent task ids, pull request ids, or root causes; ask the user when one is unknown.
-5. Title it `[TITLE_TYPE] Short description`, matching the branch prefix and `^\[(FEATURE|BUGFIX|BUILD|ENHANCEMENT|DOCS)\] \S.*$`. Example: `[DOCS] Centralize git rules in one skill`.
+5. Title it `[TITLE_TYPE] Short description`, with the title type that matches the branch prefix. Example: `[DOCS] Centralize git rules in one skill`.
 6. Open it with `gh pr create --base main --title "<title>" --body-file <filled-template>`. In a browser, add `?expand=1&template=bugfix.md` to the compare URL for a bugfix; the default template loads by itself.
 7. Wait for CI with `gh pr checks --watch`, and fix any failure on the same branch.

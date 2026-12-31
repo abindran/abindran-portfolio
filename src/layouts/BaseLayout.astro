@@ -1,0 +1,32 @@
+---
+import { getLocaleLinks } from '../i18n';
+import { defaultLocale, isSameLocale, type Locale } from '../i18n/locales';
+
+interface Props {
+  locale: Locale;
+  title: string;
+}
+
+const { locale, title } = Astro.props;
+const { site } = Astro;
+const alternates = site === undefined ? [] : getLocaleLinks(Astro.url.pathname).map((link) => ({ href: new URL(link.href, site).href, locale: link.locale }));
+const canonical = alternates.find((alternate) => isSameLocale(alternate.locale, locale));
+const fallback = alternates.find((alternate) => isSameLocale(alternate.locale, defaultLocale));
+---
+
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    {canonical !== undefined && <link rel="canonical" href={canonical.href} />}
+    {alternates.length > 1 && alternates.map((alternate) => <link rel="alternate" hreflang={alternate.locale} href={alternate.href} />)}
+    {alternates.length > 1 && fallback !== undefined && <link rel="alternate" hreflang="x-default" href={fallback.href} />}
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
