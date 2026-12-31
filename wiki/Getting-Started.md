@@ -40,6 +40,14 @@ Open <http://localhost:4321>. To stop the server, press `Ctrl+C`.
 
 `pnpm install` also turns on the pre-commit hook. If commits are not being checked, run `pnpm run prepare` once.
 
+## 5. Install the test browser
+
+```sh
+pnpm exec playwright install --only-shell chromium
+```
+
+The browser tests need it. Run it again after Playwright is updated.
+
 ## Commands
 
 | Command                 | What it does                                       |
@@ -52,6 +60,7 @@ Open <http://localhost:4321>. To stop the server, press `Ctrl+C`.
 | `pnpm test`             | Runs the tests and reports their coverage          |
 | `pnpm test:unit`        | Runs only the unit tests                           |
 | `pnpm test:integration` | Runs only the integration tests                    |
+| `pnpm test:browser`     | Runs only the browser tests                        |
 | `pnpm test:watch`       | Reruns the tests as you change files               |
 | `pnpm astro check`      | Checks types only                                  |
 

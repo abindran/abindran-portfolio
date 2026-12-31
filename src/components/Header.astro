@@ -1,0 +1,83 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { dictionaries } from '../i18n';
+import type { Locale } from '../i18n/locales';
+import { getCurrent } from '../navigation';
+import ThemeSwitch from './ThemeSwitch.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { pathname } = Astro.url;
+const t = dictionaries[locale];
+const homeUrl = getRelativeLocaleUrl(locale);
+const blogUrl = getRelativeLocaleUrl(locale, 'blog');
+---
+
+<header class="header">
+  <div class="row">
+    <a class="site-name" href={homeUrl}>
+      {t['site.name']}
+    </a>
+    <nav class="menu" aria-label={t['menu.label']}>
+      <a class="link" href={homeUrl} aria-current={getCurrent(pathname, homeUrl, false)}>
+        {t['menu.home']}
+      </a>
+      <a class="link" href={blogUrl} aria-current={getCurrent(pathname, blogUrl, true)}>
+        {t['menu.blog']}
+      </a>
+    </nav>
+    <ThemeSwitch {locale} />
+  </div>
+</header>
+
+<style lang="scss">
+  @use '../styles/page';
+  @use '../styles/patterns';
+
+  .header {
+    border-block-end: 1px solid var(--color-divider);
+  }
+
+  .row {
+    @include page.width;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--spacing-md);
+    align-items: center;
+    padding-block: var(--spacing-md);
+  }
+
+  .site-name {
+    font: var(--font-subheading);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .menu {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-inline-start: auto;
+  }
+
+  .link {
+    @include patterns.tap-target;
+
+    color: var(--color-text);
+    text-decoration: none;
+
+    &:hover,
+    &[aria-current] {
+      color: var(--color-primary-text);
+    }
+
+    &[aria-current] {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.5em;
+    }
+  }
+</style>

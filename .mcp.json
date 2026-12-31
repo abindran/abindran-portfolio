@@ -3,6 +3,10 @@
     "astro-docs": {
       "type": "http",
       "url": "https://mcp.docs.astro.build/mcp"
+    },
+    "playwright": {
+      "command": "pnpm",
+      "args": ["dlx", "@playwright/mcp@0.0.88", "--headless", "--isolated", "--output-dir", "node_modules/.playwright-mcp"]
     }
   }
 }

@@ -1,0 +1,129 @@
+---
+import { getGroupUrl, loadBlog } from '../../../blog';
+import PageIntro from '../../../components/PageIntro.astro';
+import PostList from '../../../components/PostList.astro';
+import { dictionaries, getLocalePaths } from '../../../i18n';
+import { formatCount } from '../../../i18n/format';
+import type { Locale } from '../../../i18n/locales';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+export const getStaticPaths = getLocalePaths;
+
+const { locale } = Astro.props;
+const { categories, posts, series } = await loadBlog(locale);
+const t = dictionaries[locale];
+---
+
+<BaseLayout {locale} title={t['blog.title']}>
+  <div class="intro">
+    <PageIntro title={t['blog.title']} />
+    {categories.length > 0 && (
+      <nav class="categories" aria-labelledby="categories">
+        <h2 id="categories" class="label">
+          {t['blog.categories']}
+        </h2>
+        <ul class="category-links">
+          {categories.map(({ data, id }) => (
+            <li>
+              <a class="category-link" href={getGroupUrl(locale, 'categories', id)}>
+                {data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+  {series.length > 0 && (
+    <section class="section" aria-labelledby="series">
+      <h2 id="series">{t['blog.series']}</h2>
+      <ul class="cards">
+        {series.map(({ data, id, posts: { length } }) => (
+          <li class="card">
+            <h3>
+              <a class="card-link" href={getGroupUrl(locale, 'series', id)}>
+                {data.title}
+              </a>
+            </h3>
+            <p>{data.description}</p>
+            <p class="count">{formatCount(t['blog.postCount'], length, locale)}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <section class="section" aria-labelledby="posts">
+    <h2 id="posts">{t['blog.posts']}</h2>
+    {posts.length > 0 ? <PostList {locale} {posts} {categories} heading="h3" /> : <p>{t['blog.noPosts']}</p>}
+  </section>
+</BaseLayout>
+
+<style lang="scss">
+  @use '../../../styles/patterns';
+
+  .intro,
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  .categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--spacing-lg);
+    align-items: center;
+  }
+
+  .label {
+    font: var(--font-body);
+    color: var(--color-text-secondary);
+  }
+
+  .category-links {
+    @include patterns.link-row;
+  }
+
+  .category-link {
+    @include patterns.tap-target;
+  }
+
+  .cards {
+    @include patterns.plain-list;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(max(50% - var(--spacing-lg), min(100%, var(--spacing-text-width) / 2)), 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--rounded-lg);
+    transition: box-shadow var(--motion-state-change);
+
+    &:hover {
+      background-color: var(--color-surface-raised);
+      box-shadow: var(--shadow-raised);
+    }
+  }
+
+  .card-link::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  .count {
+    @include patterns.caption;
+  }
+</style>

@@ -1,4 +1,5 @@
 @use 'colors';
+@use 'page';
 @use 'reset';
 @use 'tokens';
 @include colors.variables;
@@ -23,12 +24,12 @@ body {
 }
 
 main {
+  @include page.width;
+
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xxl);
-  width: min(100% - 2 * var(--spacing-lg), var(--spacing-content-width));
   padding-block: var(--spacing-xxl);
-  margin-inline: auto;
 }
 
 h1 {

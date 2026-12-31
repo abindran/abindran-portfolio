@@ -89,6 +89,7 @@ Pick the folder by type:
 
 - `tests/unit/`: calls functions directly. Most tests belong here.
 - `tests/integration/`: runs several parts together, such as Astro loading real files.
+- `tests/browser/`: opens the built pages in a browser and uses them like a visitor. Classes in `tests/browser/pages/` find the parts of each page.
 
 Start each title with what happens, such as "rejects a cover without alt text". `pnpm lint` reports titles that do not start with a verb, or that use "should".
 

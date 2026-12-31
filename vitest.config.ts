@@ -3,7 +3,7 @@ import type { ViteUserConfig } from 'vitest/config';
 
 const config: ViteUserConfig = {
   test: {
-    include: ['tests/**/*.test.ts'],
+    include: ['tests/{unit,integration}/**/*.test.ts'],
     coverage: {
       include: ['src/**/*.ts', 'scripts/i18n-check.ts', 'scripts/pr-check.ts', 'scripts/spec-check.ts', 'SDD/_shared/scripts/skill-links.ts'],
       exclude: ['src/content.config.ts', 'src/loaders/content.ts', 'src/styles/**'],
