@@ -56,3 +56,4 @@ Examples: `feature__three_pane_new_ui`, `bugfix__modal_not_closed_on_transition`
 4. Copy the template to a temporary file outside the repository and fill in every section from the actual diff, replacing all placeholder text. NEVER invent task ids, pull request ids, or root causes; ask the user when one is unknown.
 5. Title it `[TITLE_TYPE] Short description`, matching the branch prefix and `^\[(FEATURE|BUGFIX|BUILD|ENHANCEMENT|DOCS)\] \S.*$`. Example: `[DOCS] Centralize git rules in one skill`.
 6. Open it with `gh pr create --base main --title "<title>" --body-file <filled-template>`. In a browser, add `?expand=1&template=bugfix.md` to the compare URL for a bugfix; the default template loads by itself.
+7. Wait for CI with `gh pr checks --watch`, and fix any failure on the same branch.
