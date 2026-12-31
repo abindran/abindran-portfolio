@@ -11,9 +11,10 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "check:sdd": "node scripts/check-sdd.ts",
     "format": "prettier --write .",
-    "lint": "prettier --check . && eslint . --max-warnings 0 && stylelint \"**/*.{css,scss,astro}\" --max-warnings 0",
-    "lint:fix": "prettier --write . && eslint . --fix --max-warnings 0 && stylelint \"**/*.{css,scss,astro}\" --fix --max-warnings 0",
+    "lint": "prettier --check . && eslint . --max-warnings 0 && stylelint \"**/*.{css,scss,astro}\" --max-warnings 0 && pnpm check:sdd",
+    "lint:fix": "prettier --write . && eslint . --fix --max-warnings 0 && stylelint \"**/*.{css,scss,astro}\" --fix --max-warnings 0 && pnpm check:sdd",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
@@ -22,6 +23,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",
@@ -38,6 +40,7 @@
     "stylelint-config-standard-scss": "^18.0.0",
     "stylelint-order": "^9.0.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.79.0"
+    "typescript-eslint": "^8.79.0",
+    "yaml": "^2.9.1"
   }
 }

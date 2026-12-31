@@ -34,9 +34,10 @@ Examples: `feature__three_pane_new_ui`, `bugfix__modal_not_closed_on_transition`
 ## Commit
 
 1. Confirm the current branch is a working branch whose pull request is not already merged. Otherwise, create a new branch.
-2. Write a clear message that names the change.
-3. Commit. The pre-commit hook runs `pnpm lint` and `pnpm astro check` on the whole project and blocks the commit if either fails. If the hook does not run, activate it with `pnpm run prepare`.
-4. Push the working branch to the remote.
+2. Compare the diff with `SDD/`, and include any update it needs in the same commit.
+3. Write a clear message that names the change.
+4. Commit. The pre-commit hook runs `pnpm lint` and `pnpm astro check` on the whole project and blocks the commit if either fails. If the hook does not run, activate it with `pnpm run prepare`.
+5. Push the working branch to the remote.
 
 ## Refresh from main
 
