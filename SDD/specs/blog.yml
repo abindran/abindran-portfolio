@@ -42,19 +42,18 @@ useCases:
       soThat: each post builds on what I've already read
     criteria:
       - id: BLOG-17
-        status: planned
         then: the blog shall show every series that has posts
       - id: BLOG-13
-        status: planned
         then: the page of each series shall show only its own posts, in series order
       - id: BLOG-18
-        status: planned
         when: a post is in a series
         then: the page of the post shall show the name of the series and the post's position in it, and link to the series page
       - id: BLOG-15
-        status: planned
         when: a post is in a series
         then: the page of the post shall link to the previous and next posts, where they exist
+      - id: BLOG-21
+        when: a series has a cover image
+        then: the page of the series shall show the image with its alt text
   - title: Find a post
     story:
       asA: visitor
@@ -62,10 +61,8 @@ useCases:
       soThat: I can quickly find something worth reading
     criteria:
       - id: BLOG-8
-        status: planned
         then: the post list shall show every post in the page's language
       - id: BLOG-9
-        status: planned
         then: the post list shall show the newest post first
   - title: Read a post
     story:
@@ -74,12 +71,13 @@ useCases:
       soThat: I can read it in full and share its link
     criteria:
       - id: BLOG-10
-        status: planned
         then: the site shall give each post its own page with its title, publish date, and text
       - id: BLOG-11
-        status: planned
         when: a post has a cover image
         then: the page of the post shall show the image with its alt text
+      - id: BLOG-20
+        when: a post has an updated date
+        then: the page of the post shall show it
   - title: Explore a topic
     story:
       asA: visitor
@@ -87,10 +85,10 @@ useCases:
       soThat: I can go deeper into a topic I care about
     criteria:
       - id: BLOG-12
-        status: planned
         then: the page of each category shall show only its own posts, newest first
+      - id: BLOG-19
+        then: the blog shall link to the page of every category that has posts
       - id: BLOG-14
-        status: planned
         when: a category or series has no posts
         then: the site shall not have a page for it or link to it
   - title: Switch language

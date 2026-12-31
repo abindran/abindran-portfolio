@@ -12,4 +12,6 @@
 
 `src/loaders/content.ts` loads the entries, and `src/loaders/checks.ts` checks their folders and groups. A failed check stops `astro sync`, and so lint and the build. Keep these checks, because Astro only logs a missing reference and continues. The dev server checks groups only when it starts, so restart it after changing them.
 
+`src/blog.ts` loads, sorts, and groups the entries for the pages under `src/pages/[...locale]/blog/`, and creates their links and routes. A post is at `/blog/<post>/`, a category at `/blog/categories/<category>/`, and a series at `/blog/series/<series>/`, each named after its file or folder. Renaming one changes its address and breaks links to it.
+
 The entries whose names start with `sample-` are placeholders. Remove them once real posts exist.

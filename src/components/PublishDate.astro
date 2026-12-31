@@ -1,0 +1,13 @@
+---
+import { formatDate } from '../i18n/format';
+import type { Locale } from '../i18n/locales';
+
+interface Props {
+  date: Date;
+  locale: Locale;
+}
+
+const { date, locale } = Astro.props;
+---
+
+<time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, locale)}</time>

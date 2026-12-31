@@ -1,0 +1,4 @@
+@mixin width {
+  width: min(100% - 2 * var(--spacing-lg), var(--spacing-content-width));
+  margin-inline: auto;
+}

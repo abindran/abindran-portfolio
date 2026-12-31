@@ -1,0 +1,242 @@
+---
+import CheckIcon from '@ant-design/icons-svg/inline-svg/outlined/check.svg';
+import LaptopIcon from '@ant-design/icons-svg/inline-svg/outlined/laptop.svg';
+import MoonIcon from '@ant-design/icons-svg/inline-svg/outlined/moon.svg';
+import SunIcon from '@ant-design/icons-svg/inline-svg/outlined/sun.svg';
+import { dictionaries } from '../i18n';
+import type { Locale } from '../i18n/locales';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionaries[locale];
+const choices = [
+  { choice: 'light', icon: SunIcon, label: t['theme.light'] },
+  { choice: 'dark', icon: MoonIcon, label: t['theme.dark'] },
+  { choice: 'device', icon: LaptopIcon, label: t['theme.device'] },
+];
+---
+
+<theme-switch class="theme-switch">
+  <button class="trigger" type="button" aria-label={t['theme.label']} title={t['theme.label']} aria-expanded="false" aria-controls="theme-menu">
+    {choices.map(({ choice, icon }) => (
+      <span class="current" data-icon={choice}>
+        <Icon {icon} />
+      </span>
+    ))}
+  </button>
+  <div id="theme-menu" class="menu" role="group" aria-label={t['theme.label']}>
+    {choices.map(({ choice, icon, label }) => (
+      <button class="option" type="button" data-choice={choice} aria-pressed="false">
+        <Icon {icon} />
+        <span class="label">{label}</span>
+        <span class="mark">
+          <Icon icon={CheckIcon} />
+        </span>
+      </button>
+    ))}
+  </div>
+</theme-switch>
+
+<script>
+  const storageKey = 'theme';
+  const root = document.documentElement;
+
+  const isTheme = (value: string | null | undefined): value is 'dark' | 'light' => value === 'dark' || value === 'light';
+
+  const applyTheme = (value: string | null | undefined): void => {
+    if (isTheme(value)) {
+      root.dataset['theme'] = value;
+    } else {
+      delete root.dataset['theme'];
+    }
+  };
+
+  const readTheme = (): string | null | undefined => {
+    try {
+      return localStorage.getItem(storageKey);
+    } catch {
+      return root.dataset['theme'];
+    }
+  };
+
+  const saveTheme = (value: string | undefined): void => {
+    try {
+      if (isTheme(value)) {
+        localStorage.setItem(storageKey, value);
+      } else {
+        localStorage.removeItem(storageKey);
+      }
+    } catch {
+      return;
+    }
+  };
+
+  class ThemeSwitch extends HTMLElement {
+    private readonly trigger = this.querySelector<HTMLButtonElement>('[aria-controls]');
+    private readonly options = this.querySelectorAll<HTMLButtonElement>('[data-choice]');
+
+    connectedCallback(): void {
+      this.trigger?.addEventListener('click', (event) => {
+        this.toggle(this.trigger?.getAttribute('aria-expanded') !== 'true', event.detail === 0);
+      });
+
+      for (const option of this.options) {
+        option.addEventListener('click', (event) => {
+          applyTheme(option.dataset['choice']);
+          saveTheme(option.dataset['choice']);
+          this.markChoice();
+          this.trigger?.focus();
+          this.toggle(false, event.detail === 0);
+        });
+      }
+
+      this.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          this.trigger?.focus();
+          this.toggle(false, true);
+        }
+      });
+      this.addEventListener('focusout', (event) => {
+        if (event.relatedTarget instanceof Node && !this.contains(event.relatedTarget)) {
+          this.toggle(false, true);
+        }
+      });
+      document.addEventListener('click', (event) => {
+        if (event.target instanceof Node && !this.contains(event.target)) {
+          this.toggle(false, false);
+        }
+      });
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+          this.refresh();
+        }
+      });
+      window.addEventListener('storage', () => {
+        this.refresh();
+      });
+      this.markChoice();
+    }
+
+    private refresh(): void {
+      applyTheme(readTheme());
+      this.markChoice();
+    }
+
+    private toggle(isOpen: boolean, isInstant: boolean): void {
+      this.toggleAttribute('data-instant', isInstant);
+      this.trigger?.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    private markChoice(): void {
+      const current = root.dataset['theme'] ?? 'device';
+
+      this.dataset['current'] = current;
+
+      for (const option of this.options) {
+        option.setAttribute('aria-pressed', String(option.dataset['choice'] === current));
+      }
+    }
+  }
+
+  customElements.define('theme-switch', ThemeSwitch);
+</script>
+
+<style lang="scss">
+  .theme-switch {
+    position: relative;
+
+    &:not(:defined) {
+      visibility: hidden;
+    }
+  }
+
+  .trigger,
+  .option {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+    min-height: var(--spacing-control);
+    padding: 0 var(--spacing-md);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: var(--rounded-md);
+    transition: background-color var(--motion-state-change);
+
+    &:hover {
+      background-color: var(--color-hover);
+    }
+
+    &:active {
+      background-color: var(--color-pressed);
+    }
+  }
+
+  .trigger {
+    justify-content: center;
+    min-width: var(--spacing-control);
+    padding: 0;
+  }
+
+  .current {
+    display: none;
+  }
+
+  @each $choice in 'light', 'dark', 'device' {
+    :global([data-current='#{$choice}']) [data-icon='#{$choice}'] {
+      display: inline-flex;
+    }
+  }
+
+  .menu {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    z-index: 1;
+    display: flex;
+    visibility: hidden;
+    flex-direction: column;
+    padding: var(--spacing-xs);
+    background-color: var(--color-surface-raised);
+    border-radius: var(--rounded-lg);
+    box-shadow: var(--shadow-floating);
+    opacity: 0;
+    transform: scale(0.95);
+    transform-origin: top right;
+    transition:
+      opacity var(--motion-surface-exit),
+      transform var(--motion-surface-exit),
+      visibility var(--motion-surface-exit);
+
+    :global([aria-expanded='true']) + & {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity var(--motion-surface-enter),
+        transform var(--motion-surface-enter),
+        visibility var(--motion-surface-enter);
+    }
+
+    :global([data-instant]) & {
+      transition-duration: 0s;
+    }
+  }
+
+  .label {
+    flex-grow: 1;
+    text-align: start;
+  }
+
+  .mark {
+    visibility: hidden;
+
+    :global([aria-pressed='true']) > & {
+      visibility: inherit;
+    }
+  }
+</style>

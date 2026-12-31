@@ -1,0 +1,19 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { getBlogPaths, type BlogPath, type PostGroup } from '../../../../blog';
+import PageIntro from '../../../../components/PageIntro.astro';
+import PostList from '../../../../components/PostList.astro';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+export const getStaticPaths = async (): Promise<BlogPath<PostGroup<'categories'>>[]> => getBlogPaths(({ categories }) => categories);
+
+const { entry, locale } = Astro.props;
+const { description, title } = entry.data;
+---
+
+<BaseLayout {locale} {title} {description}>
+  <PageIntro {title} {description} />
+  <PostList {locale} posts={entry.posts} heading="h2" />
+</BaseLayout>
