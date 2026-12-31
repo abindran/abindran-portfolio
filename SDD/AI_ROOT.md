@@ -10,6 +10,7 @@ Entry point for AI agents working in this repository. All paths are relative to 
 - ALWAYS write TypeScript. NEVER add JavaScript files; `astro.config.mjs` is the only exception.
 - ALWAYS write SCSS. NEVER add `.css` files or a `<style>` block without `lang="scss"`.
 - NEVER silence a type or lint error with `any`, a disable comment, or a looser TypeScript, ESLint, or Stylelint config. Fix the cause.
+- ALWAYS keep `SDD/` in sync with the code. When a change to a script, config, dependency, path, or workflow makes a statement in `SDD/` wrong or incomplete, update it in the same change. If the two already disagree, tell the user which one looks wrong instead of guessing. `pnpm lint` checks only that the commands, paths, and skill headers in `SDD/` are valid, so review the meaning yourself. Add a path that is only an example to `examplePaths` in `scripts/check-sdd.ts`.
 
 ## Skills
 
