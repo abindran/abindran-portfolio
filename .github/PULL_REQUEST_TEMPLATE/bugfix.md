@@ -19,6 +19,11 @@ __Root Cause__ *(if applicable)*
 
 ---
 
+#### [Testing]
+
+- [ ] I ran `pnpm test` on my machine with the latest changes, and all tests passed
+
+
 #### [To QA team: Use Cases]
 
 (Provide Use Case Doc link or list the use cases needs to be tested)

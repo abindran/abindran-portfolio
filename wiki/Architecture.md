@@ -33,6 +33,7 @@ flowchart LR
 | `src/styles/`     | Design tokens, such as colors, and global styles |
 | `public/`         | Files served as they are, such as icons          |
 | `scripts/`        | Project scripts and the custom ESLint rule       |
+| `tests/`          | Automated tests                                  |
 | `wiki/`           | Source of this wiki                              |
 | `SDD/`            | Rules for AI coding agents                       |
 | `.githooks/`      | Git hooks                                        |
@@ -49,15 +50,16 @@ flowchart LR
   types -. fails .-> rejected
 ```
 
-| Tool                              | Checks                                                                 | Configuration          |
-| --------------------------------- | ---------------------------------------------------------------------- | ---------------------- |
-| TypeScript, through `astro check` | Types in `.astro`, `.ts`, and `.mjs` files                             | `tsconfig.json`        |
-| ESLint                            | Code, accessibility, SCSS-only styles, and untranslated text           | `eslint.config.ts`     |
-| Stylelint                         | SCSS                                                                   | `.stylelintrc.json`    |
-| Prettier                          | Formatting                                                             | `.prettierrc.json`     |
-| Documentation check               | Commands, paths, and links in `SDD/`. Problems in `wiki/` are warnings | `scripts/check-sdd.ts` |
+| Tool                              | Checks                                                                                                           | Configuration          |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| TypeScript, through `astro check` | Types in `.astro`, `.ts`, and `.mjs` files                                                                       | `tsconfig.json`        |
+| ESLint                            | Code, accessibility, SCSS-only styles, and untranslated text                                                     | `eslint.config.ts`     |
+| Vitest                            | Language, blog content, and translation check logic, with coverage limits                                        | `vitest.config.ts`     |
+| Stylelint                         | SCSS                                                                                                             | `.stylelintrc.json`    |
+| Prettier                          | Formatting                                                                                                       | `.prettierrc.json`     |
+| Documentation check               | Commands, paths, and links in `SDD/`, and a test for each acceptance criterion. Problems in `wiki/` are warnings | `scripts/check-sdd.ts` |
 
-The pre-commit hook runs these checks locally. The CI workflow in `.github/workflows/ci.yml` runs `pnpm lint` and `pnpm build` on every pull request and on `main`.
+The pre-commit hook runs these checks locally, except the tests. The CI workflow in `.github/workflows/ci.yml` runs `pnpm lint`, `pnpm test`, and `pnpm build` on every pull request and on `main`. On pull requests, `.github/workflows/pull-request.yml` also fails until the box under Testing is ticked in the description.
 
 ## Decisions
 

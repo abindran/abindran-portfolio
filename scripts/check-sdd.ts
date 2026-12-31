@@ -3,8 +3,10 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { lint } from '@google/design.md/linter';
 import { compile } from 'sass';
 import { parse } from 'yaml';
+import { checkSkillLinks } from '../SDD/_shared/scripts/skill-links.ts';
 import { titleFont } from '../src/styles/fonts.ts';
 import { paletteImporter } from '../src/styles/palettes.ts';
+import { checkSpecs } from './spec-check.ts';
 
 const rootDocument = 'SDD/AI_ROOT.md';
 const designDocument = 'SDD/design/DESIGN.md';
@@ -141,6 +143,8 @@ const checkFiles = (pattern: string, scripts: Set<string>, rootText: string): st
       return [...checkCommands(text, scripts), ...checkPaths(file, text), ...skillProblems].map((problem) => `${file}: ${problem}`);
     });
 
+const readFiles = (pattern: string): Map<string, string> => new Map(globSync(pattern).map((file) => [file.replaceAll('\\', '/'), readFileSync(file, 'utf8')]));
+
 const report = (title: string, problems: string[]): void => {
   if (problems.length > 0) {
     process.stderr.write(`${title}\n${problems.map((problem) => `  ${problem}`).join('\n')}\n`);
@@ -150,7 +154,7 @@ const report = (title: string, problems: string[]): void => {
 const run = (): void => {
   const scripts = readScripts();
   const rootText = readFileSync(rootDocument, 'utf8');
-  const errors = [...checkFiles('SDD/**/*.md', scripts, rootText), ...checkSkillFolders(), ...checkDesign()];
+  const errors = [...checkFiles('SDD/**/*.md', scripts, rootText), ...checkSkillFolders(), ...checkSkillLinks('.'), ...checkDesign(), ...checkSpecs(readFiles('SDD/specs/**/*.*'), readFiles('tests/**/*.test.ts'))];
   const warnings = [...checkFiles('wiki/*.md', scripts, rootText), ...checkSidebar()];
 
   report('Warning: the wiki is out of date:', warnings);

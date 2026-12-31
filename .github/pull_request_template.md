@@ -6,6 +6,11 @@
 (Provide a detailed description of *Why?* and *What?* is changed)
 
 
+#### [Testing]
+
+- [ ] I ran `pnpm test` on my machine with the latest changes, and all tests passed
+
+
 #### [To QA team: Use Cases]
 
 - Case 1
