@@ -32,5 +32,6 @@ Browser tests ALWAYS use the Page Object Model: a class describes each kind of p
 - `pnpm test:browser` runs all of them, and `pnpm test:browser -g "SHARED-8:"` those of one criterion.
 - On a new machine, or after an update of `@playwright/test`, run `pnpm exec playwright install --only-shell chromium` first.
 - When a test fails, open its trace from `node_modules/.playwright-results/` with `pnpm exec playwright show-trace <file>`.
+- In the CMS, keep the window tall enough for the whole form, as `CmsPage` does. The CMS draws a field only once it is on screen.
 
 The `playwright` MCP server lets an agent open and use a page in the installed Google Chrome. Use it to explore a page or find out why a test fails, never as a replacement for a test.
