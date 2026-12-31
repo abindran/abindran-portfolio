@@ -7,7 +7,8 @@ Entry point for AI agents working in this repository. All paths are relative to 
 - NEVER write code comments, except TSDoc, which is required on every export and allowed nowhere else. Tool directives such as `// @ts-check` are not comments.
 - NEVER wrap lines for readability, in code or Markdown. Break a line only where the syntax needs it.
 - ALWAYS use `pnpm`. NEVER use `npm`, `npx`, or `yarn`, or commit their lockfiles.
-- ALWAYS use typescript instead of JS.
+- ALWAYS write TypeScript. NEVER add JavaScript files; `astro.config.mjs` is the only exception.
+- NEVER silence a type error with `any`, `@ts-ignore`, `@ts-expect-error`, or a looser `tsconfig.json`. Fix the cause.
 
 ## Skills
 
