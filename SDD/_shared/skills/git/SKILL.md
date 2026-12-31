@@ -35,20 +35,20 @@ Examples: `feature__three_pane_new_ui`, `bugfix__modal_not_closed_on_transition`
 
 1. Confirm the current branch is a working branch whose pull request is not already merged. Otherwise, create a new branch.
 2. Write a clear message that names the change.
-3. Commit. The pre-commit hook runs `pnpm astro check` on the whole project and blocks the commit on a type error. If the hook does not run, activate it with `pnpm run prepare`.
+3. Commit. The pre-commit hook runs `pnpm lint` and `pnpm astro check` on the whole project and blocks the commit if either fails. If the hook does not run, activate it with `pnpm run prepare`.
 4. Push the working branch to the remote.
 
 ## Refresh from main
 
 1. Fetch the latest `main` and rebase the working branch onto it.
 2. Resolve conflicts on the working branch.
-3. Run `pnpm build`, because `main` may have changed what the branch depends on.
+3. Run `pnpm install`, `pnpm lint`, and `pnpm build`, because `main` may have changed what the branch depends on.
 4. Force-push only that branch, with `--force-with-lease`.
 
 ## Pull request
 
 1. Confirm the branch name is valid and the branch is pushed.
-2. Run `pnpm build`, plus the lint and test scripts if `package.json` has them. All MUST pass before the pull request opens.
+2. Run `pnpm lint` and `pnpm build`, plus the test script if `package.json` has one. All MUST pass before the pull request opens.
 3. Pick the template by branch prefix:
    - `bugfix`: `.github/PULL_REQUEST_TEMPLATE/bugfix.md`
    - Any other: `.github/pull_request_template.md`
