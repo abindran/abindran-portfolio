@@ -38,6 +38,11 @@ export class SitePage {
     return this.footerLinks.and(this.page.getByRole('link', { name }));
   }
 
+  /** Returns the address of every link on the page. */
+  async readLinks(): Promise<string[]> {
+    return this.page.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+  }
+
   themeOption(name: string): Locator {
     return this.header.getByRole('button', { name, exact: true });
   }

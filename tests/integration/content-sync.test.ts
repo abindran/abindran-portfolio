@@ -3,7 +3,9 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, sym
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
-import { expect, onTestFinished, test } from 'vitest';
+import { expect, test, type TestContext } from 'vitest';
+
+type OnTestFinished = TestContext['onTestFinished'];
 
 const run = promisify(execFile);
 const postFile = 'src/content/posts/en/first/index.md';
@@ -17,7 +19,7 @@ const validFiles: Record<string, string> = {
 
 const toMarkdown = (fields: string[]): string => `---\n${fields.join('\n')}\n---\n\nText.\n`;
 
-const createProject = (files: Record<string, string>): string => {
+const createProject = (onTestFinished: OnTestFinished, files: Record<string, string>): string => {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'content-sync-')));
 
   onTestFinished(() => {
@@ -37,23 +39,23 @@ const createProject = (files: Record<string, string>): string => {
   return root;
 };
 
-const sync = async (files: Record<string, string>): Promise<string> => {
-  const root = createProject(files);
+const sync = async (onTestFinished: OnTestFinished, files: Record<string, string>): Promise<string> => {
+  const root = createProject(onTestFinished, files);
 
   await run(resolve('node_modules/.bin/astro'), ['sync', '--root', root]);
 
   return readFileSync(join(root, 'cache/data-store.json'), 'utf8');
 };
 
-test.concurrent('BLOG-1: loads valid content', { timeout: 30_000 }, async () => {
-  const store = await sync({ [postFile]: toMarkdown(validPost) });
+test.concurrent('BLOG-1: loads valid content', { timeout: 30_000 }, async ({ onTestFinished }) => {
+  const store = await sync(onTestFinished, { [postFile]: toMarkdown(validPost) });
 
   expect(store).toContain('en/first');
   expect(store).toContain('en/guides');
   expect(store).toContain('en/basics');
 });
 
-test.concurrent.each([
+test.concurrent.for([
   { name: 'BLOG-2: rejects a missing category', fields: validPost.map((field) => field.replace('en/guides', 'en/nope')), message: 'src/content/categories/en/nope.yml does not exist' },
   { name: 'BLOG-2: rejects a missing series', fields: validPost.map((field) => field.replace('en/basics', 'en/nope')), message: 'src/content/series/en/nope.yml does not exist' },
   { name: 'BLOG-6: rejects a missing category field', fields: validPost.filter((field) => !field.startsWith('category')), message: 'category' },
@@ -61,10 +63,10 @@ test.concurrent.each([
   { name: 'BLOG-6: rejects an unknown field', fields: [...validPost, 'slug: other'], message: 'Unrecognized key: "slug"' },
   { name: 'BLOG-6: rejects an empty date', fields: [...validPost, 'updatedDate:'], message: 'updatedDate' },
   { name: 'BLOG-7: rejects a cover without alt text', fields: [...validPost, 'cover:', '  image: ./cover.png'], message: 'cover.alt' },
-])('$name', { timeout: 30_000 }, async ({ fields, message }) => {
-  await expect(sync({ [postFile]: toMarkdown(fields) })).rejects.toThrow(message);
+])('$name', { timeout: 30_000 }, async ({ fields, message }, { onTestFinished }) => {
+  await expect(sync(onTestFinished, { [postFile]: toMarkdown(fields) })).rejects.toThrow(message);
 });
 
-test.concurrent('BLOG-5: rejects a post outside a language folder', { timeout: 30_000 }, async () => {
-  await expect(sync({ [postFile]: toMarkdown(validPost), 'src/content/posts/loose.md': toMarkdown(validPost) })).rejects.toThrow('must be inside a language folder');
+test.concurrent('BLOG-5: rejects a post outside a language folder', { timeout: 30_000 }, async ({ onTestFinished }) => {
+  await expect(sync(onTestFinished, { [postFile]: toMarkdown(validPost), 'src/content/posts/loose.md': toMarkdown(validPost) })).rejects.toThrow('must be inside a language folder');
 });
