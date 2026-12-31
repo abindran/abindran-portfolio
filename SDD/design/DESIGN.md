@@ -12,11 +12,15 @@ colors:
     text-disabled: "#00000040"
     border: "#d9d9d9"
     divider: "#0505050f"
+    hover: "#0000000f"
+    pressed: "#00000026"
     primary: "#2f54eb"
     on-primary: "#fff"
     primary-text: "#1d39c4"
     primary-background: "#f0f5ff"
     primary-border: "#adc6ff"
+    primary-hover: "#1d39c4"
+    primary-pressed: "#10239e"
     success: "#52c41a"
     on-success: "#000"
     success-text: "#135200"
@@ -46,11 +50,15 @@ colors:
     text-disabled: "#ffffff40"
     border: "#424242"
     divider: "#fdfdfd1f"
+    hover: "#ffffff1f"
+    pressed: "#ffffff2e"
     primary: "#2b4acb"
     on-primary: "#fff"
     primary-text: "#a8c1f8"
     primary-background: "#131629"
     primary-border: "#1c2755"
+    primary-hover: "#263ea0"
+    primary-pressed: "#203175"
     success: "#49aa19"
     on-success: "#000"
     success-text: "#6abe39"
@@ -106,6 +114,11 @@ spacing:
   xxl: 4rem
   text-width: 34.5rem
   content-width: 56rem
+  control: 2.5rem
+  icon-sm: 2rem
+  icon-md: 3rem
+  icon-lg: 4rem
+  focus-outline: 0.1875rem
 rounded:
   sm: 4px
   md: 6px
@@ -156,6 +169,7 @@ Judge every design choice against these four values:
 | `background`, `surface`, `surface-raised` | The page, an area on it, and an element above it |
 | `text`, `text-secondary`, `text-disabled` | Body text and titles, supporting text, and disabled controls only |
 | `border`, `divider` | The outline of an element, and a line between content inside one |
+| `hover`, `pressed` | A see-through layer over a neutral element, such as a menu item, while it is hovered or pressed |
 | `primary` | Key actions, current state, and important highlights |
 | `success`, `warning`, `error`, `info` | Only these meanings, everywhere |
 
@@ -168,6 +182,8 @@ Judge every design choice against these four values:
 | `primary-background` | A soft background, with `primary-text` on it |
 | `primary-border` | A decorative border around that background |
 
+- `primary-hover` and `primary-pressed` replace `primary` while a filled button is hovered or pressed. `on-primary` stays readable on both.
+- On `hover` and `pressed`, use only `text` or `text-secondary`. `primary-text` is not readable enough there.
 - Build most of the interface from the neutral tokens. Use other colors to inform, guide, or give feedback, not to decorate. Illustrations and showcase areas may be freer.
 - Keep at least 7:1 contrast for body text and titles, and 4.5:1 for all other text except disabled controls.
 - NEVER show a state by color alone. Add a shape, icon, or text.
@@ -194,7 +210,7 @@ Titles use Source Serif 4, which the site hosts itself. All other text uses the 
 
 `src/styles/_tokens.scss` sets the spacing tokens above, with values from Ant Design's layout scale.
 
-- Use each token as a CSS variable, such as `gap: var(--spacing-md)`. NEVER write a space or a page width as a number.
+- Use each token as a CSS variable, such as `gap: var(--spacing-md)`. NEVER write a space, a size, or a page width as a number.
 - Let the parent space its children with `gap`. Text elements have no margin of their own.
 - Put everything that belongs together in one direct child of `<main>`, such as a `<section>`. The layout already spaces those children, centers the page, and keeps `lg` free at both sides of the screen.
 - **Proximity:** place related items closer together than unrelated ones. The space around a group is always larger than the space inside it.
@@ -205,14 +221,20 @@ Titles use Source Serif 4, which the site hosts itself. All other text uses the 
 
 | Token | Use |
 | --- | --- |
-| `xs` | Inside a small element only, such as between an icon and its label |
-| `sm` | Small step: parts of one item, such as a heading and its text |
+| `xs` | Inside a small element only, such as the padding of a tag |
+| `sm` | Small step: parts of one item, such as a heading and its text, or an icon and its label |
 | `md` | Middle step: items in a group, and between paragraphs |
 | `lg` | Large step: grid gutters, and the padding inside a card |
 | `xl` | Groups within a section |
 | `xxl` | Sections of a page |
 | `text-width` | The widest a paragraph may be |
 | `content-width` | The widest the page content may be |
+| `control` | The least height of a button, a field, or a menu item, and the least width of a button with only an icon |
+| `icon-sm`, `icon-md`, `icon-lg` | A larger icon that illustrates content |
+| `focus-outline` | The thickness of the focus outline |
+
+- Set `control` as a minimum, so the element can grow with its text.
+- `src/styles/global.scss` draws the focus outline of every element. NEVER remove it or draw another one.
 
 ## Elevation & Depth
 
@@ -262,12 +284,14 @@ Titles use Source Serif 4, which the site hosts itself. All other text uses the 
 - Use sentence case everywhere. NEVER write whole words in capitals, except abbreviations.
 - Write numbers as digits. Leave out the final period in standalone titles, labels, and tooltips.
 - Avoid exclamation marks and absolute claims, such as "best" or "never fails".
+- Write each kind of date the same way everywhere: month and year for projects and jobs, such as "Dec 2026", and the full date for articles. Give the most recent first.
+- Format dates, date ranges, and numbers with `Intl` and the locale of the page. NEVER write their format by hand.
 - NEVER mix "my" and "your" for the same person in one sentence.
 - In an error, say what happened and how to fix it, without blaming the visitor.
 
 ## Components
 
-No component is specified yet. Every component follows these principles:
+Every component follows these principles:
 
 - **Make it direct:** let visitors act on the thing itself, where it is.
 - **Stay on the page:** show small details in place instead of on a new page or in a dialog. Content worth sharing or finding in search still gets its own page.
@@ -275,6 +299,32 @@ No component is specified yet. Every component follows these principles:
 - **Provide an invitation:** show what is interactive and what will happen. NEVER reveal an action on hover only, because touch and keyboard users cannot find it.
 - **Use transition:** when the view changes, show what was added, removed, or moved.
 - **React immediately:** respond visibly to every action, and show progress when the result takes time.
+
+### Navigation
+
+- Keep the main menu at the top of the page, with 2 to 7 items of fewer than 15 characters each, ordered by importance.
+- Make the site name or logo link to the home page. Put the language and theme switches at the end of the row, away from the page links.
+- Mark the current page with `aria-current` and a visible sign besides color, such as a line.
+- Make every page show what it is and where it belongs, because visitors often arrive from a search. Keep the site at most two levels deep, so it needs no breadcrumbs.
+
+### Buttons
+
+| Level | Use |
+| --- | --- |
+| Primary | The main action, filled with `primary` |
+| Default | Any other action, with a `border` outline. Use it when unsure |
+| Text | A minor action, with no outline or fill until it is hovered |
+
+- Start the label with a verb that says what will happen, such as "Download résumé".
+- Place buttons in the order of importance, with `sm` between them.
+- Use at most one icon in a button. A button with only an icon needs an accessible name and a tooltip.
+- Use a link to open a page and a button to do something, even when they look the same.
+
+### Icons
+
+- Take every icon from one set, so that line thickness, corners, and detail match. Keep icons flat and simple.
+- Size an icon beside text at `1em`, so it follows the text, and give it the color of that text, unless it shows a status.
+- Hide an icon from screen readers when text beside it already says the same.
 
 ## Do's and Don'ts
 
