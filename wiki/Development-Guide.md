@@ -57,6 +57,19 @@ If text must stay as it is, such as a brand name, put `// No I18N` on the same l
 
 ## Add a blog post
 
+### In the editor
+
+This saves files on your computer and needs Chrome, Edge, or another Chromium browser.
+
+1. Run `pnpm dev` and open <http://localhost:4321/admin/>.
+2. Click **Work with Local Repository**, choose the project folder, and allow the browser to edit it.
+3. Click **New**, fill in the form, and click **Save**.
+4. See the post at <http://localhost:4321/blog/>, then commit the new files.
+
+Choose the post's address in the **Slug** panel before the first save. It cannot be changed there later, so links keep working.
+
+### By hand
+
 1. Create a folder in `src/content/posts/en/`. Its name becomes part of the post's address.
 2. Add an `index.md` file with the fields, and put the post's images in the same folder. `src/content/posts/en/sample-first-steps/index.md` uses every field.
 3. Set `category` to an existing file in `src/content/categories/`, such as `en/sample-guides`. To make the post part of a series, set `series` in the same way and give it an unused `order`.

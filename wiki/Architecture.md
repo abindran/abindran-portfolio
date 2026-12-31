@@ -15,7 +15,8 @@ flowchart LR
 
 - **Pages:** each `.astro` file in `src/pages/` becomes a route. `src/pages/[...locale]/index.astro` is the home page.
 - **Languages:** pages in `src/pages/[...locale]/` are built once per language, with text from `src/i18n/`. English has no URL prefix. Only the finished HTML reaches the browser, not the translation files.
-- **Blog content:** posts are Markdown files in `src/content/posts/`. Categories and series, which group them, are YAML files beside it. The build fails if a post names a group that does not exist. No page shows the posts yet.
+- **Blog content:** posts are Markdown files in `src/content/posts/`. Categories and series, which group them, are YAML files beside it. The build fails if a post names a group that does not exist.
+- **CMS:** the owner can write posts in a form at `/admin/`, which runs [Sveltia CMS](https://sveltiacms.app) in the browser and saves the same files. It is built from `cms/` and served from the site itself.
 - **Styles:** Astro compiles SCSS through Vite and limits component styles to their own component.
 - **Static files:** everything in `public/` is copied to the site unchanged.
 - **Deployment:** the repository does not contain a deployment setup yet.
@@ -30,6 +31,7 @@ flowchart LR
 | `src/i18n/`       | Languages and translated text                    |
 | `src/content/`    | Blog posts, categories, and series               |
 | `src/loaders/`    | Loading and checking of the blog content         |
+| `cms/`            | The content editor at `/admin/` and its forms    |
 | `src/styles/`     | Design tokens, such as colors, and global styles |
 | `public/`         | Files served as they are, such as icons          |
 | `scripts/`        | Project scripts and the custom ESLint rule       |
@@ -71,5 +73,6 @@ The pre-commit hook runs these checks locally, except the tests. The CI workflow
 | `eslint-plugin-jsx-a11y-x` instead of the original plugin | The original does not support ESLint 10                                              |
 | Disable comments have no effect in ESLint and Stylelint   | Exceptions belong in the configuration, where they get reviewed                      |
 | `No I18N` comments are allowed                            | They exclude one line from the translation check only, next to the text they explain |
+| The CMS is served from the site, not from a CDN           | The page will hold access to the repository, so it runs only checked code            |
 | No line length limit                                      | Lines break only where the code structure needs it                                   |
 | The wiki source lives in the repository                   | Documentation is reviewed and checked together with the code                         |
