@@ -27,10 +27,10 @@ ESLint checks a `<script>` in an `.astro` file without type information, so type
 
 - Put component styles in `<style lang="scss">`, global styles in `src/styles/*.scss`, and CSS modules in `*.module.scss`.
 - Keep shared variables and mixins in partials such as `src/styles/_theme.scss`, and load them with `@use`, never `@import`.
-- Take every color, text style, space, page width, corner radius, shadow, and motion from the CSS variables described in `SDD/design/DESIGN.md`. After changing a token, update the design file.
+- Take every color, text style, space, size, page width, corner radius, shadow, and motion from the CSS variables described in `SDD/design/DESIGN.md`. After changing a token, update the design file.
 - ALWAYS generate styles with SCSS features first: maps, `@each`, functions, mixins, and the built-in `sass:` modules. Use TypeScript only when SCSS cannot do the job, such as reading a JavaScript package, and then only for that part.
 - `src/styles/_colors.scss` and `src/styles/_tokens.scss` hold the tokens and write the variables. `src/styles/global.scss` includes both once for every page. NEVER include their `variables` mixins anywhere else, because that repeats every variable.
-- `src/styles/_reset.scss` evens out browser defaults, such as margins and form fonts, and `src/styles/global.scss` loads it before every other rule. Keep only resets there, never the site's own look, and do not repeat them in components. It keeps list bullets and focus outlines on purpose.
+- `src/styles/_reset.scss` evens out browser defaults, such as margins and form fonts, and `src/styles/global.scss` loads it before every other rule. Keep only resets there, never the site's own look, and do not repeat them in components. It keeps list bullets on purpose.
 - `src/styles/palettes.ts` only passes the palettes of `@ant-design/colors` to SCSS, as `theme:palettes`. That module exists only at build time, through `astro.config.mjs`.
 - The title font is set in `src/styles/fonts.ts` and comes from the `@fontsource/source-serif-4` package through `fonts` in `astro.config.mjs`, with Latin letters only. When a locale needs other letters, add that subset there.
 - NEVER write vendor prefixes or prefix mixins. The build adds the prefixes, and converts newer syntax such as `light-dark()`, for the oldest browsers listed in `build.cssTarget` in `astro.config.mjs`. Keep that setting, because Astro's default adds nothing. It cannot add a feature that a browser lacks, so check browser support before using a new one.
