@@ -28,6 +28,8 @@ $neutrals: (
     'text-disabled': '#00000040',
     'border': #d9d9d9,
     'divider': '#0505050f',
+    'hover': '#0000000f',
+    'pressed': '#00000026',
   ),
   'dark': (
     'background': #000,
@@ -38,6 +40,8 @@ $neutrals: (
     'text-disabled': '#ffffff40',
     'border': #424242,
     'divider': '#fdfdfd1f',
+    'hover': '#ffffff1f',
+    'pressed': '#ffffff2e',
   ),
 );
 
@@ -61,16 +65,22 @@ $neutrals: (
   @return math.div(math.max($luminances...) + 0.05, math.min($luminances...) + 0.05);
 }
 
-@function fill-and-label($palette) {
+@function fill-shade($palette) {
   @each $shade in 6, 7 {
-    $fill: list.nth($palette, $shade);
-
-    @if contrast($fill, #fff) >= $label-contrast {
-      @return $fill, #fff;
+    @if contrast(list.nth($palette, $shade), #fff) >= $label-contrast {
+      @return $shade;
     }
   }
 
-  @return list.nth($palette, 6), #000;
+  @return 6;
+}
+
+@function label-color($fill) {
+  @if contrast($fill, #fff) >= $label-contrast {
+    @return #fff;
+  }
+
+  @return #000;
 }
 
 @function is-readable($text, $backgrounds) {
@@ -98,9 +108,28 @@ $neutrals: (
 
 @function roles($role, $palette-name, $theme) {
   $palette: map.get($palettes, $theme, $palette-name);
-  $fill-and-label: fill-and-label($palette);
+  $fill: list.nth($palette, fill-shade($palette));
 
-  @return ('#{$role}': list.nth($fill-and-label, 1), 'on-#{$role}': list.nth($fill-and-label, 2), '#{$role}-text': text-shade($palette, $theme), '#{$role}-background': list.nth($palette, 1), '#{$role}-border': list.nth($palette, 3));
+  @return ('#{$role}': $fill, 'on-#{$role}': label-color($fill), '#{$role}-text': text-shade($palette, $theme), '#{$role}-background': list.nth($palette, 1), '#{$role}-border': list.nth($palette, 3));
+}
+
+@function state-step($label, $theme) {
+  $white-label: $label == #fff;
+  $light-theme: $theme == 'light';
+
+  @if $white-label == $light-theme {
+    @return 1;
+  }
+
+  @return -1;
+}
+
+@function states($role, $palette-name, $theme) {
+  $palette: map.get($palettes, $theme, $palette-name);
+  $shade: fill-shade($palette);
+  $step: state-step(label-color(list.nth($palette, $shade)), $theme);
+
+  @return ('#{$role}-hover': list.nth($palette, $shade + $step), '#{$role}-pressed': list.nth($palette, $shade + 2 * $step));
 }
 
 @mixin declare($light, $dark) {
@@ -113,10 +142,15 @@ $neutrals: (
   @include declare(roles($role, $palette-name, 'light'), roles($role, $palette-name, 'dark'));
 }
 
+@mixin declare-primary($palette-name) {
+  @include declare-roles('primary', $palette-name);
+  @include declare(states('primary', $palette-name, 'light'), states('primary', $palette-name, 'dark'));
+}
+
 @mixin variables {
   :root {
     @include declare(map.get($neutrals, 'light'), map.get($neutrals, 'dark'));
-    @include declare-roles('primary', $default-brand);
+    @include declare-primary($default-brand);
 
     @each $status, $palette-name in $statuses {
       @include declare-roles($status, $palette-name);
@@ -125,7 +159,7 @@ $neutrals: (
 
   @each $brand in $brands {
     [data-color='#{$brand}'] {
-      @include declare-roles('primary', $brand);
+      @include declare-primary($brand);
     }
   }
 }
