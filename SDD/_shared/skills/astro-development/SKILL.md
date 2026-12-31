@@ -1,33 +1,37 @@
 ---
 name: astro-development
-description: >-
-  Provides Astro dev server commands and official documentation guides for
-  this portfolio. ALWAYS use this skill before creating, editing, debugging,
-  or answering questions about Astro pages, components, routing, middleware,
-  content collections, styling, Tailwind, i18n, React/Vue/Svelte components,
-  astro.config, or files under src/, and before starting, stopping, or
-  inspecting the Astro dev server. Do not do these tasks directly first.
+description: Defines how to look up Astro documentation, run the dev server, and verify changes in this portfolio. ALWAYS load before creating, editing, debugging, or answering questions about Astro pages, layouts, components, routing, middleware, content collections, images, styling, Tailwind, i18n, React/Vue/Svelte components, astro.config, tsconfig, or files under src/, and before starting, stopping, or inspecting the Astro dev server.
 ---
 
-## Development
+## Workflow
 
-When starting the dev server, use background mode:
-
-```
-astro dev --background
-```
-
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+1. Look up the relevant Astro feature in the documentation. NEVER rely on memory for Astro APIs or config options.
+2. Make the change.
+3. Run `pnpm build`. It MUST pass before the task is done.
+4. For a visible change, check the affected page on the dev server.
 
 ## Documentation
 
-Full documentation: https://docs.astro.build
+Search with the `search_astro_docs` tool from the `astro-docs` MCP server. If it is unavailable, read the matching guide:
 
-Consult these guides before working on related tasks:
+- [Pages and dynamic routes](https://docs.astro.build/en/guides/routing/)
+- [Middleware](https://docs.astro.build/en/guides/middleware/)
+- [Astro components](https://docs.astro.build/en/basics/astro-components/)
+- [React, Vue, Svelte, and other framework components](https://docs.astro.build/en/guides/framework-components/)
+- [Content collections](https://docs.astro.build/en/guides/content-collections/)
+- [Images](https://docs.astro.build/en/guides/images/)
+- [Styles and Tailwind](https://docs.astro.build/en/guides/styling/)
+- [Multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- [`astro.config` options](https://docs.astro.build/en/reference/configuration-reference/)
+- [Anything else](https://docs.astro.build)
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+## Dev server
+
+ALWAYS run it in the background, so it does not block the session. Use `pnpm astro`, because `astro` is not installed globally.
+
+- Check for a running server first: `pnpm astro dev status`
+- Start: `pnpm astro dev --background`
+- Read logs: `pnpm astro dev logs`
+- Stop: `pnpm astro dev stop`
+
+Stop the server when the task is done, but only if you started it.
