@@ -21,7 +21,7 @@ Pick one. It sets both the branch prefix and the pull request title type.
 | `feature` | `FEATURE` | A new feature |
 | `bugfix` | `BUGFIX` | A bug fix |
 | `build` | `BUILD` | A dependency, build change, or third-party upgrade |
-| `enhancement` | `ENHANCEMENT` | An improvement to an existing feature |
+| `enhancement` | `ENHANCEMENT` | An improvement to an existing feature, or work that no other type fits, such as a refactor, tests, or CI |
 | `docs` | `DOCS` | Documentation-only work |
 
 ## Branch
@@ -43,17 +43,17 @@ Examples: `feature__three_pane_new_ui`, `bugfix__modal_not_closed_on_transition`
 
 1. Fetch the latest `main` and rebase the working branch onto it.
 2. Resolve conflicts on the working branch.
-3. Run `pnpm install`, `pnpm lint`, and `pnpm build`, because `main` may have changed what the branch depends on.
+3. Run `pnpm install`, `pnpm lint`, `pnpm test`, and `pnpm build`, because `main` may have changed what the branch depends on.
 4. Force-push only that branch, with `--force-with-lease`.
 
 ## Pull request
 
 1. Confirm the branch is pushed.
-2. Run `pnpm lint` and `pnpm build`, plus the test script if `package.json` has one. All MUST pass before the pull request opens.
+2. Run `pnpm lint`, `pnpm test`, and `pnpm build`. All MUST pass before the pull request opens.
 3. Pick the template by branch prefix:
    - `bugfix`: `.github/PULL_REQUEST_TEMPLATE/bugfix.md`
    - Any other: `.github/pull_request_template.md`
-4. Copy the template to a temporary file outside the repository and fill in every section from the actual diff, replacing all placeholder text. NEVER invent task ids, pull request ids, or root causes; ask the user when one is unknown.
+4. Copy the template to a temporary file outside the repository and fill in every section from the actual diff, replacing all placeholder text. NEVER invent task ids, pull request ids, or root causes; ask the user when one is unknown. Tick the box under Testing only if you ran `pnpm test` yourself, on the exact code being pushed, and every test passed. NEVER tick it based on an earlier run, on CI, or on what someone says. If a test fails, fix the cause before opening the pull request. After pushing more changes, run it again, and untick the box if it fails.
 5. Title it `[TITLE_TYPE] Short description`, with the title type that matches the branch prefix. Example: `[DOCS] Centralize git rules in one skill`.
 6. Open it with `gh pr create --base main --title "<title>" --body-file <filled-template>`. In a browser, add `?expand=1&template=bugfix.md` to the compare URL for a bugfix; the default template loads by itself.
-7. Wait for CI with `gh pr checks --watch`, and fix any failure on the same branch.
+7. Wait for CI with `gh pr checks --watch`, and fix any failure on the same branch. `.github/workflows/pull-request.yml` fails while the box under Testing is not ticked, and runs again when the description changes. NEVER tick the box only to make it pass. To change the wording of the box, change both templates and `scripts/pr-check.ts` together.

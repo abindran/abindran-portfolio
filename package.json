@@ -15,6 +15,10 @@
     "format": "prettier --write .",
     "lint": "astro sync && prettier --check . && eslint . --max-warnings 0 && stylelint \"**/*.{css,scss,astro}\" --max-warnings 0 && pnpm check:sdd",
     "lint:fix": "astro sync && prettier --write . && eslint . --fix --max-warnings 0 && stylelint \"**/*.{css,scss,astro}\" --fix --max-warnings 0 && pnpm check:sdd",
+    "test": "vitest run --coverage",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:watch": "vitest",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
@@ -29,6 +33,9 @@
     "@google/design.md": "0.5.0",
     "@types/node": "^26.6.12",
     "@typescript-eslint/utils": "^8.79.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/eslint-plugin": "^1.6.30",
+    "ajv": "^8.21.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",
@@ -46,6 +53,7 @@
     "stylelint-order": "^9.0.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2",
     "yaml": "^2.9.1"
   }
 }
