@@ -1,0 +1,62 @@
+@use 'colors';
+@use 'reset';
+@use 'tokens';
+@include colors.variables;
+@include tokens.variables;
+
+:root {
+  color-scheme: light dark;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  font: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxl);
+  width: min(100% - 2 * var(--spacing-lg), var(--spacing-content-width));
+  padding-block: var(--spacing-xxl);
+  margin-inline: auto;
+}
+
+h1 {
+  font: var(--font-title);
+}
+
+h2 {
+  font: var(--font-heading);
+}
+
+h3 {
+  font: var(--font-subheading);
+}
+
+p {
+  max-width: var(--spacing-text-width);
+}
+
+b,
+strong {
+  font-weight: 600;
+}
+
+small,
+figcaption {
+  font: var(--font-caption);
+}
+
+a {
+  color: var(--color-primary-text);
+}

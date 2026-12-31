@@ -21,17 +21,18 @@ flowchart LR
 
 ## Repository layout
 
-| Path           | Contents                                   |
-| -------------- | ------------------------------------------ |
-| `src/pages/`   | Site pages                                 |
-| `src/layouts/` | Shared page structure                      |
-| `src/i18n/`    | Languages and translated text              |
-| `public/`      | Files served as they are, such as icons    |
-| `scripts/`     | Project scripts and the custom ESLint rule |
-| `wiki/`        | Source of this wiki                        |
-| `SDD/`         | Rules for AI coding agents                 |
-| `.githooks/`   | Git hooks                                  |
-| `.github/`     | Pull request templates and workflows       |
+| Path           | Contents                                         |
+| -------------- | ------------------------------------------------ |
+| `src/pages/`   | Site pages                                       |
+| `src/layouts/` | Shared page structure                            |
+| `src/i18n/`    | Languages and translated text                    |
+| `src/styles/`  | Design tokens, such as colors, and global styles |
+| `public/`      | Files served as they are, such as icons          |
+| `scripts/`     | Project scripts and the custom ESLint rule       |
+| `wiki/`        | Source of this wiki                              |
+| `SDD/`         | Rules for AI coding agents                       |
+| `.githooks/`   | Git hooks                                        |
+| `.github/`     | Pull request templates and workflows             |
 
 ## Quality checks
 

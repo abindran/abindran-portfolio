@@ -1,0 +1,79 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
+
+$system-font: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+$title-font: 'var(--font-family-title)';
+$spacing: (
+  'xs': 4,
+  'sm': 8,
+  'md': 16,
+  'lg': 24,
+  'xl': 40,
+  'xxl': 64,
+  'text-width': 552,
+  'content-width': 896,
+);
+$typography: (
+  'title': 500 34 $title-font,
+  'heading': 500 22 $title-font,
+  'subheading': 500 18 $title-font,
+  'body': 400 16 $system-font,
+  'caption': 400 14 $system-font,
+);
+$rounded: (
+  'sm': 4px,
+  'md': 6px,
+  'lg': 8px,
+);
+$shadows: (
+  'raised': '0 1px 2px -2px #00000029, 0 3px 6px 0 #0000001f, 0 5px 12px 4px #00000017',
+  'floating': '0 6px 16px 0 #00000014, 0 3px 6px -4px #0000001f, 0 9px 28px 8px #0000000d',
+);
+$motions: (
+  'state-change': 200ms cubic-bezier(0.645, 0.045, 0.355, 1),
+  'surface-enter': 300ms cubic-bezier(0.08, 0.82, 0.17, 1),
+  'surface-exit': 200ms cubic-bezier(0.78, 0.14, 0.15, 0.86),
+);
+
+@function rem($pixels) {
+  @return math.div($pixels, 16) * 1rem;
+}
+
+@function line-height($pixels) {
+  @return math.div(math.round(math.div($pixels + 8, $pixels) * 10000), 10000);
+}
+
+@mixin variables {
+  :root {
+    @each $role, $style in $typography {
+      $size: list.nth($style, 2);
+
+      --font-#{$role}: #{list.nth($style, 1)} #{rem($size)} / #{line-height($size)} #{list.nth($style, 3)};
+    }
+
+    @each $name, $pixels in $spacing {
+      --spacing-#{$name}: #{rem($pixels)};
+    }
+
+    @each $name, $radius in $rounded {
+      --rounded-#{$name}: #{$radius};
+    }
+
+    @each $name, $shadow in $shadows {
+      --shadow-#{$name}: #{$shadow};
+    }
+
+    @each $name, $motion in $motions {
+      --motion-#{$name}: #{$motion};
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      @each $name in map.keys($motions) {
+        --motion-#{$name}: 0ms;
+      }
+    }
+  }
+}
