@@ -37,6 +37,40 @@ useCases:
       - id: CMS-8
         if: a post uses a category or series
         then: the CMS shall not delete that group, and shall name the posts that use it
+  - title: Save a draft
+    story:
+      asA: owner
+      iWant: to save a post without publishing it
+      soThat: I can finish it later, even on another computer
+    criteria:
+      - id: CMS-11
+        when: the owner saves a post, category, or series on GitHub
+        then: the CMS shall keep it as a draft and leave the site unchanged
+      - id: CMS-12
+        then: the CMS shall list all drafts in one place, where the owner can open or discard them
+      - id: CMS-13
+        when: the owner discards changes to a published post
+        then: the CMS shall keep the published version
+      - id: CMS-14
+        when: the owner works on the project folder on their computer
+        then: the CMS shall save straight to the files, without a draft
+  - title: Publish a post
+    story:
+      asA: owner
+      iWant: to publish a draft from the CMS
+      soThat: readers get it without me having to use GitHub
+    criteria:
+      - id: CMS-15
+        when: the owner publishes a draft and all checks pass
+        then: the CMS shall add it to the site's content
+      - id: CMS-16
+        if: a check fails
+        then: the CMS shall not publish the draft, and shall keep it
+      - id: CMS-17
+        when: the owner deletes a published post
+        then: the CMS shall keep it on the site until the owner confirms the deletion
+      - id: CMS-18
+        then: the pull request of a draft shall not need the Testing box to be ticked
   - title: Keep the CMS out of visitors' way
     story:
       asA: owner

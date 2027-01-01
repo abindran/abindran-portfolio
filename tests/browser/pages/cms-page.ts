@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
+import type { SimulatedGitHub } from '../github.ts';
 
 /** The kinds of content in the CMS, as its menu names them. */
 export type Collection = 'Categories' | 'Posts' | 'Series';
@@ -11,22 +12,28 @@ export class CmsPage {
   readonly page: Page;
   readonly deleteButton: Locator;
   readonly deleteDialog: Locator;
+  readonly deletions: Locator;
+  readonly drafts: Locator;
   readonly entries: Locator;
+  readonly message: Locator;
   readonly saveButton: Locator;
+  readonly saveDraftButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.deleteDialog = page.getByRole('alertdialog');
     this.deleteButton = this.deleteDialog.getByRole('button', { name: 'Delete', exact: true });
+    this.deletions = page.getByRole('list', { name: 'Pending Deletion' });
+    this.drafts = page.getByRole('list', { name: 'Drafts' });
     this.entries = page.getByRole('grid', { name: 'Entries' });
+    this.message = page.getByRole('alert');
     this.saveButton = page.getByRole('button', { name: 'Save', exact: true });
+    this.saveDraftButton = page.getByRole('button', { name: 'Save Draft' });
   }
 
-  /** Opens the CMS and lets it work on a project folder with these files. Blocks every other website. The window is tall enough for the whole form, because the CMS draws a field only once it is on screen. */
+  /** Opens the CMS and lets it work on a project folder with these files. */
   async open(files: Record<string, string>): Promise<void> {
-    await this.page.setViewportSize(wholeForm);
-    await this.page.route(/^https?:\/\/(?!127\.0\.0\.1)/, async (route) => route.abort());
-    await this.page.goto('/admin/');
+    await this.goto();
     await this.page.evaluate(
       async ({ folder, project }) => {
         const root = await navigator.storage.getDirectory();
@@ -52,6 +59,14 @@ export class CmsPage {
       { folder: projectFolder, project: { '.git/HEAD': 'ref: refs/heads/main\n', ...files } },
     );
     await this.page.getByRole('button', { name: 'Work with Local Repository' }).click();
+  }
+
+  /** Opens the CMS and signs in to a simulated GitHub with a token that only the test knows. */
+  async signIn(github: SimulatedGitHub): Promise<void> {
+    await this.goto(github);
+    await this.page.getByRole('button', { name: 'Sign In Using Access Token' }).click();
+    await this.page.getByRole('textbox', { name: 'Personal Access Token' }).fill('test-token');
+    await this.page.getByRole('button', { name: 'Sign In', exact: true }).click();
   }
 
   /** Reads every content file in the project folder. */
@@ -110,6 +125,11 @@ export class CmsPage {
     await this.page.getByRole('button', { name: 'Create New Entry' }).click();
   }
 
+  async startEntryFromDrafts(collection: Collection): Promise<void> {
+    await this.page.getByRole('radio', { name: 'Contents' }).click();
+    await this.startEntry(collection);
+  }
+
   async openEntry(collection: Collection, title: string): Promise<void> {
     await this.openCollection(collection);
     await this.entries.getByRole('gridcell', { name: title, exact: true }).click();
@@ -159,5 +179,64 @@ export class CmsPage {
 
   async confirmDelete(): Promise<void> {
     await this.deleteButton.click();
+  }
+
+  /** The switch to the page with the drafts. It is missing when the CMS saves straight to files. */
+  draftsTab(): Locator {
+    return this.page.getByRole('radio', { name: 'Drafts' });
+  }
+
+  draftItems(): Locator {
+    return this.drafts.getByRole('listitem');
+  }
+
+  fieldInput(label: string): Locator {
+    return this.field(label).getByRole('textbox');
+  }
+
+  async openDrafts(): Promise<void> {
+    await this.draftsTab().click();
+  }
+
+  async openDraft(title: string): Promise<void> {
+    await this.drafts.getByRole('button', { name: title, exact: true }).click();
+  }
+
+  /** Discards the changes to a published entry. */
+  async discardDraft(title: string): Promise<void> {
+    await this.pick(this.drafts, title, 'Discard Changes');
+    await this.confirm('Discard');
+  }
+
+  /** Discards an entry that was never published, which the CMS calls deleting it. */
+  async discardNewDraft(title: string): Promise<void> {
+    await this.pick(this.drafts, title, 'Delete Entry');
+    await this.confirmDelete();
+  }
+
+  async publishDraft(title: string): Promise<void> {
+    await this.pick(this.drafts, title, 'Publish Entry');
+    await this.confirm('Publish');
+  }
+
+  async publishDeletion(title: string): Promise<void> {
+    await this.pick(this.deletions, title, 'Delete Entry');
+    await this.confirmDelete();
+  }
+
+  /** Opens the CMS. Blocks every website except the simulated GitHub. The window is tall enough for the whole form, because the CMS draws a field only once it is on screen. */
+  private async goto(github?: SimulatedGitHub): Promise<void> {
+    await this.page.setViewportSize(wholeForm);
+    await this.page.route(/^https?:\/\/(?!127\.0\.0\.1)/, async (route) => route.abort());
+    await github?.connect(this.page);
+    await this.page.goto('/admin/');
+  }
+
+  private async pick(list: Locator, title: string, action: string): Promise<void> {
+    await list.getByRole('listitem').filter({ hasText: title }).getByRole('button', { name: action }).click();
+  }
+
+  private async confirm(action: string): Promise<void> {
+    await this.page.getByRole('alertdialog').getByRole('button', { name: action, exact: true }).click();
   }
 }

@@ -24,6 +24,8 @@ Pick one. It sets both the branch prefix and the pull request title type.
 | `enhancement` | `ENHANCEMENT` | An improvement to an existing feature, or work that no other type fits, such as a refactor, tests, or CI |
 | `docs` | `DOCS` | Documentation-only work |
 
+The CMS creates its own branches, named `cms/<collection>/<entry>`, with their commits and pull requests. They hold only content, and the rules below do not apply to them. NEVER change, merge, or close one unless the owner asks.
+
 ## Branch
 
 1. Name it `<prefix>__<short_description>`, using only lowercase letters, digits, and single underscores in the description.
