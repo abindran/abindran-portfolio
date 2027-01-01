@@ -15,6 +15,20 @@ The CMS is [Sveltia CMS](https://sveltiacms.app/docs), with its documentation fo
 - The forms save to the folders of the default locale. Adding a locale needs a change here.
 - The CMS cannot see that two posts have the same position in a series. The build reports it.
 
+## Drafts and publishing
+
+The owner works in one of two ways. **Work with Local Repository** saves straight to the files on their computer. Signing in to GitHub saves drafts instead, through `publish_mode: preview`:
+
+- A draft is a pull request from a branch named `cms/<collection>/<entry>`. Publishing squash-merges it into `main` and deletes the branch.
+- Publishing relies on two settings of the GitHub repository: `main` requires both checks to pass, and pull requests may merge automatically, so that the CMS can publish while the checks still run. Without the first, GitHub would merge a draft that breaks the build.
+- CI runs only the build for a draft, and a draft needs no Testing box, because lint and the tests check nothing in a post. `isCmsDraft` in `scripts/pr-check.ts` decides what a draft is: a `cms/` branch of this repository that changes only files in `src/content/`. Keep every part of that rule, or code could skip the tests. NEVER skip the build, which catches what the CMS cannot.
+- Skip steps inside the job, never the whole job or workflow. GitHub would wait forever for a required check from a workflow that never runs.
+- Prettier ignores `src/content/`, because the owner's posts need no fixed formatting, and a failure there would block publishing. NEVER start the name of another branch with `cms/`.
+- Keep `allow_incomplete_drafts` off. A draft with an empty required field fails the build.
+- Drafts are public, because the repository is.
+- The CMS refuses to publish SVG images, which can contain scripts. Keep it that way.
+- The owner signs in with a fine-grained access token that they create themselves, and that stays in their browser. NEVER ask for it, enter it, or store it. `auth_methods` hides the other sign-in button, which needs a server that does not exist yet.
+
 Restart the dev server after changing a file in `cms/`.
 
 Update `@sveltia/cms` regularly, because it does not update itself, and run the browser tests after each update. They depend on the names of its buttons.
@@ -22,3 +36,5 @@ Update `@sveltia/cms` regularly, because it does not update itself, and run the 
 ## Testing
 
 `tests/browser/cms.test.ts` uses the real configuration on a project folder that exists only in the browser, through `tests/browser/pages/cms-page.ts`, which also blocks every other website. It runs only at the size of a desktop, because editing local files needs a desktop browser.
+
+`tests/browser/cms-drafts.test.ts` tests drafts on `tests/browser/github.ts`, a simulated GitHub that keeps branches and pull requests in memory and refuses commits to `main`. NEVER let a test reach the real GitHub. The simulation answers only the requests that the CMS makes today, and lists the others in `unknownRequests`. It cannot prove that the real GitHub accepts them, so after an update of `@sveltia/cms`, ask the owner to save, publish, and discard a draft by hand.

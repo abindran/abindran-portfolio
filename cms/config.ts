@@ -42,7 +42,8 @@ const createCollection = (name: string, label: string, singular: string): Omit<E
 export const config: CmsConfig = {
   load_config_file: false,
   app_title: 'Content editor',
-  backend: { name: 'github', repo: 'abindran/abindran-portfolio', branch: 'main' },
+  backend: { name: 'github', repo: 'abindran/abindran-portfolio', branch: 'main', auth_methods: ['token'], squash_merges: true },
+  publish_mode: { type: 'preview', allow_incomplete_drafts: false },
   media_folder: 'public',
   public_folder: '/',
   media_libraries: {

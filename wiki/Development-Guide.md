@@ -57,7 +57,7 @@ If text must stay as it is, such as a brand name, put `// No I18N` on the same l
 
 ## Add a blog post
 
-### In the editor
+### In the editor, on your computer
 
 This saves files on your computer and needs Chrome, Edge, or another Chromium browser.
 
@@ -68,6 +68,17 @@ This saves files on your computer and needs Chrome, Edge, or another Chromium br
 5. See the post at <http://localhost:4321/blog/>, then commit the new files.
 
 Choose the post's address in the **Slug** panel before the first save. It cannot be changed there later, so links keep working.
+
+### As a draft on GitHub
+
+This works on any computer that runs the site. Drafts are public, like everything in the repository.
+
+1. Open <http://localhost:4321/admin/> and click **Sign In Using Access Token**. Follow the link to GitHub, and create a token for this repository only, with read and write access to **Contents** and **Pull requests**. Set an expiry date, and treat it like a password.
+2. Write the post and click **Save Draft**. It is now on the **Drafts** page, where you can open it again.
+3. Click **Publish**. GitHub builds the site with the post first, so keep the page open until it is published.
+4. Run `git pull` to get the post on your computer.
+
+If publishing fails, open the draft's pull request on GitHub to see what the build reports. Use PNG, JPEG, or WebP images, because the CMS does not publish SVG files.
 
 ### By hand
 

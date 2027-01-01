@@ -15,7 +15,7 @@ export default defineConfig({
   use: { baseURL: url, trace: 'retain-on-failure' },
   projects: [
     { name: 'desktop', use: devices['Desktop Chrome'] },
-    { name: 'phone', testIgnore: 'cms.test.ts', use: devices['Pixel 7'] },
+    { name: 'phone', testIgnore: 'cms*.test.ts', use: devices['Pixel 7'] },
   ],
   webServer: { command: 'node tests/browser/serve.ts', url, gracefulShutdown: { signal: 'SIGTERM', timeout: 5000 } },
 });

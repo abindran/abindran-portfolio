@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { hasConfirmedTests } from '../../scripts/pr-check';
+import { hasConfirmedTests, isCmsDraft } from '../../scripts/pr-check';
 
 describe.each(['.github/pull_request_template.md', '.github/PULL_REQUEST_TEMPLATE/bugfix.md'])('%s', (file) => {
   const template = readFileSync(file, 'utf8');
@@ -20,4 +20,25 @@ describe.each(['.github/pull_request_template.md', '.github/PULL_REQUEST_TEMPLAT
 
 test.each(['', 'I ran `pnpm test` on my machine', '- [x] Another box\n- [ ] I ran `pnpm test` on my machine'])('rejects %j', (description) => {
   expect(hasConfirmedTests(description)).toBe(false);
+});
+
+describe('isCmsDraft', () => {
+  const draft = { branch: 'cms/posts/my-post', files: ['src/content/posts/en/my-post/index.md', 'src/content/posts/en/my-post/cover.png'], repository: 'owner/site', source: 'owner/site' };
+
+  test('CMS-18: accepts a draft', () => {
+    expect(isCmsDraft(draft)).toBe(true);
+  });
+
+  test.each([
+    { name: 'another branch', change: { branch: 'feature__cms_admin' } },
+    { name: 'a branch with cms/ inside its name', change: { branch: 'feature/cms/posts' } },
+    { name: 'no branch', change: { branch: '' } },
+    { name: 'a copy of the repository', change: { source: 'someone-else/site' } },
+    { name: 'an unknown repository', change: { source: '' } },
+    { name: 'a change outside the content', change: { files: [...draft.files, 'src/blog.ts'] } },
+    { name: 'a similar folder', change: { files: ['src/content.config.ts'] } },
+    { name: 'no changed files', change: { files: [] } },
+  ])('rejects $name', ({ change }) => {
+    expect(isCmsDraft({ ...draft, ...change })).toBe(false);
+  });
 });
