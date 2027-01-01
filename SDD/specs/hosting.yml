@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../_shared/skills/sdd-feature-spec/assets/spec.schema.json
+feature: Hosting
+description: How the site is put online at abindran.com, and how posts and new versions reach it.
+outOfScope:
+  - previews of drafts on their real page
+  - visitor statistics
+  - email at abindran.com
+useCases:
+  - title: Read the site
+    story:
+      asA: visitor
+      iWant: to open the site at a simple address
+      soThat: I can find it again and share it
+    criteria:
+      - id: HOSTING-1
+        then: the site shall be online at https://abindran.com
+        status: planned
+      - id: HOSTING-2
+        when: a visitor uses www.abindran.com or an http address
+        then: the site shall send them to the same page on https://abindran.com
+        status: planned
+      - id: HOSTING-3
+        then: the site shall tell search engines the address of each page on abindran.com
+  - title: Publish content
+    story:
+      asA: owner
+      iWant: published posts to go online by themselves
+      soThat: writing never involves a release
+    criteria:
+      - id: HOSTING-4
+        when: a post, category, or series reaches the main branch
+        then: the site shall show it without a new version
+      - id: HOSTING-5
+        if: a build fails
+        then: the site shall keep showing the last working version
+        status: manual
+      - id: HOSTING-6
+        then: the site shall not show drafts
+  - title: Release code
+    story:
+      asA: owner
+      iWant: code changes to go online only when I release a version
+      soThat: I decide when the site changes and know what is live
+    criteria:
+      - id: HOSTING-7
+        when: a code change reaches the main branch
+        then: the site shall stay the same until the next version
+      - id: HOSTING-8
+        when: the owner releases a patch, minor, or major version
+        then: the site shall use that code, and the code shall get the next version number as a Git tag
+      - id: HOSTING-9
+        if: no code has changed since the last version
+        then: the release shall be refused
+      - id: HOSTING-10
+        if: the checks fail
+        then: the release shall not create a version

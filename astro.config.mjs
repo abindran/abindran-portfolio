@@ -7,6 +7,7 @@ import { paletteImporter } from './src/styles/palettes.ts';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://abindran.com',
   integrations: [cms()],
   i18n: {
     defaultLocale,

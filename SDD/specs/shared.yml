@@ -24,6 +24,12 @@ useCases:
       - id: SHARED-5
         if: JavaScript is off or fails to load
         then: the header and footer shall still show all their links
+      - id: SHARED-13
+        if: a visitor opens an address that does not exist
+        then: the site shall show a "Page not found" page with the header, the footer, and a link to the home page
+      - id: SHARED-14
+        if: an address does not exist
+        then: the site shall tell search engines so, and they shall not list it
   - title: Choose a theme
     story:
       asA: visitor

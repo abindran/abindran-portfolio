@@ -1,0 +1,51 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/content/**']
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      CLOUDFLARE_ACCOUNT_ID:
+        required: true
+      CLOUDFLARE_API_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Publish the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Combine the latest version with the newest content
+        id: site
+        run: node scripts/prepare-site.ts site
+      - run: pnpm install --frozen-lockfile
+        if: steps.site.outputs.version != ''
+        working-directory: site
+      - run: pnpm build
+        if: steps.site.outputs.version != ''
+        working-directory: site
+      - name: Send the finished site to Cloudflare
+        if: steps.site.outputs.version != ''
+        run: pnpm exec wrangler deploy --message "$VERSION"
+        working-directory: site
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          VERSION: ${{ steps.site.outputs.version }}

@@ -71,12 +71,14 @@ Choose the post's address in the **Slug** panel before the first save. It cannot
 
 ### As a draft on GitHub
 
-This works on any computer that runs the site. Drafts are public, like everything in the repository.
+This works in any browser. Drafts are public, like everything in the repository.
 
-1. Open <http://localhost:4321/admin/> and click **Sign In Using Access Token**. Follow the link to GitHub, and create a token for this repository only, with read and write access to **Contents** and **Pull requests**. Set an expiry date, and treat it like a password.
+1. Open <https://abindran.com/admin/> and click **Sign In with GitHub**.
 2. Write the post and click **Save Draft**. It is now on the **Drafts** page, where you can open it again.
-3. Click **Publish**. GitHub builds the site with the post first, so keep the page open until it is published.
+3. Click **Publish**. GitHub builds the site with the post first, so keep the page open until it is published. The post is online a few minutes later.
 4. Run `git pull` to get the post on your computer.
+
+To sign in on your computer, or if the sign-in with GitHub fails, click **Sign In Using Access Token**. Follow the link to GitHub, and create a token for this repository only, with read and write access to **Contents** and **Pull requests**. Set an expiry date, and treat it like a password.
 
 If publishing fails, open the draft's pull request on GitHub to see what the build reports. Use PNG, JPEG, or WebP images, because the CMS does not publish SVG files.
 
@@ -87,6 +89,16 @@ If publishing fails, open the draft's pull request on GitHub to see what the bui
 3. Set `category` to an existing file in `src/content/categories/`, such as `en/guides`. To make the post part of a series, set `series` in the same way and give it an unused `order`.
 
 To add a category or series, create a `.yml` file in `src/content/categories/en/` or `src/content/series/en/`. `pnpm build` reports a missing field or group.
+
+## Release a version
+
+Merged code is not online until you release it. Posts need no release.
+
+1. On GitHub, open **Actions**, choose **Release**, and click **Run workflow**.
+2. Choose **patch** for a fix, **minor** for a new feature or an improvement, or **major** for a big change, such as a redesign.
+3. Wait for the workflow to finish. It runs all checks, creates the tag, such as `v1.2.0`, and publishes the site.
+
+If only the last step fails, the version already exists. Fix the cause, then run the **Deploy** workflow.
 
 ## Add an environment variable
 

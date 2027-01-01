@@ -169,6 +169,12 @@ test.describe('the forms', () => {
   });
 });
 
+test('CMS-22: offers the access token besides the sign-in with GitHub', async ({ cmsPage }) => {
+  await cmsPage.goto();
+  await expect(cmsPage.signInButton).toBeVisible();
+  await expect(cmsPage.tokenButton).toBeVisible();
+});
+
 test('CMS-9: leaves out links to the CMS', async ({ sitePage }) => {
   for (const path of ['/', '/blog/', '/blog/first-page/', '/blog/categories/guides/', '/blog/series/build-a-site/']) {
     await sitePage.open(path);

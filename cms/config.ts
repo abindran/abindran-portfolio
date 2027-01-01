@@ -38,11 +38,11 @@ const createCollection = (name: string, label: string, singular: string): Omit<E
   slug: { template: '{{title}}', editable: ['create'] },
 });
 
-/** The CMS configuration, whose forms match the collections in `src/content.config.ts`. */
-export const config: CmsConfig = {
+/** Creates the CMS configuration, whose forms match the collections in `src/content.config.ts`. Only the live site can use the sign-in service, so the CMS offers it only there. */
+export const createConfig = (isLive: boolean): CmsConfig => ({
   load_config_file: false,
   app_title: 'Content editor',
-  backend: { name: 'github', repo: 'abindran/abindran-portfolio', branch: 'main', auth_methods: ['token'], squash_merges: true },
+  backend: { name: 'github', repo: 'abindran/abindran-portfolio', branch: 'main', base_url: 'https://abindran.com', auth_methods: isLive ? ['oauth', 'token'] : ['token'], squash_merges: true },
   publish_mode: { type: 'preview', allow_incomplete_drafts: false },
   media_folder: 'public',
   public_folder: '/',
@@ -61,4 +61,4 @@ export const config: CmsConfig = {
     { ...createCollection('categories', 'Categories', 'Category'), extension: 'yml', format: 'yaml', fields: [title, description, order] },
     { ...createCollection('series', 'Series', 'Series'), extension: 'yml', format: 'yaml', fields: [title, description, cover] },
   ],
-};
+});

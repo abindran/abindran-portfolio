@@ -49,7 +49,7 @@ A bug fix that restores the approved behavior starts at stage 3, with a test tha
 
 ## Skills
 
-- `SDD/_shared/skills/astro-development/SKILL.md`: any Astro work, files under `src/`, `cms/`, `scripts/`, or `SDD/_shared/scripts/`, dependencies, the Astro, TypeScript, ESLint, Stylelint, or Prettier config, or the dev server.
+- `SDD/_shared/skills/astro-development/SKILL.md`: any Astro work, files under `src/`, `cms/`, `worker/`, `scripts/`, or `SDD/_shared/scripts/`, dependencies, the Astro, TypeScript, ESLint, Stylelint, or Prettier config, hosting, or the dev server.
 - `SDD/_shared/skills/git/SKILL.md`: any branch, commit, rebase, push, pull request, tag, or release work.
 - `SDD/_shared/skills/sdd-feature-spec/SKILL.md`: planning or building a new feature or page, changing how one behaves, or any change to a use case or acceptance criterion. The user can also start it with `/sdd-feature-spec <feature>`.
 - `SDD/_shared/skills/sdd-page-design/SKILL.md`: designing, redesigning, or planning the layout of a page or a shared part, such as the header, or building a page that has no page file. The user can also start it with `/sdd-page-design <page>`.

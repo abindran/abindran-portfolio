@@ -1,0 +1,66 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import MapIllustration from '../assets/illustrations/map.svg';
+import PageIntro from '../components/PageIntro.astro';
+import { dictionaries } from '../i18n';
+import { defaultLocale as locale } from '../i18n/locales';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const t = dictionaries[locale];
+---
+
+<BaseLayout {locale} title={t['notFound.title']} isListed={false}>
+  <div class="not-found">
+    <div class="message">
+      <PageIntro title={t['notFound.title']} description={t['notFound.reason']} />
+      <a class="home-link" href={getRelativeLocaleUrl(locale)}>
+        {t['notFound.home']}
+      </a>
+    </div>
+    <MapIllustration class="illustration" aria-hidden="true" />
+  </div>
+</BaseLayout>
+
+<style lang="scss">
+  @use '../styles/patterns';
+
+  .not-found {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xxl);
+    align-items: center;
+  }
+
+  .message {
+    display: flex;
+    flex: 1 1 calc(var(--spacing-text-width) / 2);
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    align-items: start;
+  }
+
+  .home-link {
+    @include patterns.tap-target;
+
+    padding-inline: var(--spacing-md);
+    color: var(--color-on-primary);
+    text-decoration: none;
+    background-color: var(--color-primary);
+    border-radius: var(--rounded-md);
+    transition: background-color var(--motion-state-change);
+
+    &:hover {
+      background-color: var(--color-primary-hover);
+    }
+
+    &:active {
+      background-color: var(--color-primary-pressed);
+    }
+  }
+
+  .illustration {
+    width: min(100%, var(--spacing-text-width) / 2);
+    height: auto;
+    margin-inline: auto;
+  }
+</style>
