@@ -66,6 +66,30 @@ test('HOSTING-3: tells search engines the address of each page', async ({ sitePa
   }
 });
 
+test('names the owner in the browser tab and heading of the home page', async ({ page, sitePage }) => {
+  await sitePage.open('/');
+  await expect(page).toHaveTitle('Abindran');
+  await expect(sitePage.heading).toHaveText('Abindran');
+});
+
+test('offers an icon for browser tabs, older browsers, and iPhones', async ({ page, sitePage }) => {
+  const types = { '/favicon.svg': 'image/svg+xml', '/favicon.ico': 'image/', '/apple-touch-icon.png': 'image/png' };
+
+  await sitePage.open('/');
+  expect(await sitePage.readIcons()).toEqual([
+    { address: '/favicon.ico', use: 'icon' },
+    { address: '/favicon.svg', use: 'icon' },
+    { address: '/apple-touch-icon.png', use: 'apple-touch-icon' },
+  ]);
+
+  for (const [address, type] of Object.entries(types)) {
+    const response = await page.request.get(address);
+
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain(type);
+  }
+});
+
 test('SHARED-12: links the footer to the profiles of the owner', async ({ sitePage }) => {
   await sitePage.open('/');
   await expect(sitePage.footerLink('GitHub')).toHaveAttribute('href', 'https://github.com/abindran');

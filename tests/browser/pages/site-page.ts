@@ -48,6 +48,11 @@ export class SitePage {
     return this.root.evaluate((root) => ({ address: root.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? undefined, robots: root.querySelector('meta[name="robots"]')?.getAttribute('content') ?? undefined }));
   }
 
+  /** Returns the address of each icon that the page offers to browsers, phones, and search engines. */
+  async readIcons(): Promise<{ address: string; use: string }[]> {
+    return this.root.evaluate((root) => Array.from(root.querySelectorAll('link[rel$="icon"]'), (link) => ({ address: link.getAttribute('href') ?? '', use: link.getAttribute('rel') ?? '' })));
+  }
+
   themeOption(name: string): Locator {
     return this.header.getByRole('button', { name, exact: true });
   }
