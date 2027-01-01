@@ -339,6 +339,15 @@ Every icon comes from the outlined set of `@ant-design/icons-svg`, so that line 
 - NEVER let an icon carry meaning alone. Put text beside it, or give its button or link an accessible name.
 - When the set has no fitting icon, use text, or ask the user before adding a drawing in the same style. NEVER use the filled or two-tone icons or another set.
 
+### Site icon
+
+The site icon is a white peak with a yellow dot on a tile in the light theme's `primary` color. The peak also reads as an "A". Browsers show it in tabs, phones on the home screen, and Google beside search results.
+
+- `public/favicon.svg` is the original, and the same in both themes. The other two files are made from it, so ALWAYS change all three together.
+- `public/favicon.ico` holds it at 16, 32, 48, and 96 pixels, for older browsers and Google.
+- `public/apple-touch-icon.png` is 180 pixels, with square corners, no see-through parts, and the drawing at 90% of its size, because iPhones round the corners themselves.
+- NEVER add details to it that disappear at 16 pixels.
+
 ### Illustrations
 
 When a page needs an illustration, ALWAYS take it from [HiTu](https://ant.design/docs/spec/illustration), the illustration set of Ant Design. It has people, objects, and background shapes. NEVER draw or generate one, or use another set. When HiTu has no fitting drawing, leave it out or ask the user.

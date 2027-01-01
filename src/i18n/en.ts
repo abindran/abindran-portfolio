@@ -6,7 +6,7 @@ const postCount: PluralText = { one: '{count} post', other: '{count} posts' };
 export const en = {
   'site.name': 'Abindran',
   'site.skipLink': 'Skip to content',
-  'home.title': 'Astro',
+  'home.title': 'Abindran',
   'notFound.title': 'Page not found',
   'notFound.reason': 'The link may be old or mistyped.',
   'notFound.home': 'Go to the home page',
