@@ -1,0 +1,61 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: What kind of change is it?
+        type: choice
+        required: true
+        options: [patch, minor, major]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  version:
+    name: Find the next version
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - id: next
+        run: node scripts/find-next-version.ts "$STEP"
+        env:
+          STEP: ${{ inputs.step }}
+
+  check:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+
+  tag:
+    name: Create the version
+    needs: [version, check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: git tag "$VERSION" && git push origin "refs/tags/$VERSION"
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+
+  deploy:
+    needs: tag
+    uses: ./.github/workflows/deploy.yml
+    secrets:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

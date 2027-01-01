@@ -43,6 +43,11 @@ export class SitePage {
     return this.page.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
   }
 
+  /** Returns what the page tells search engines: its address, and whether to list it. */
+  async readSearchDetails(): Promise<{ address: string | undefined; robots: string | undefined }> {
+    return this.root.evaluate((root) => ({ address: root.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? undefined, robots: root.querySelector('meta[name="robots"]')?.getAttribute('content') ?? undefined }));
+  }
+
   themeOption(name: string): Locator {
     return this.header.getByRole('button', { name, exact: true });
   }

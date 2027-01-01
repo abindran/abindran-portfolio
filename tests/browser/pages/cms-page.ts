@@ -18,6 +18,8 @@ export class CmsPage {
   readonly message: Locator;
   readonly saveButton: Locator;
   readonly saveDraftButton: Locator;
+  readonly signInButton: Locator;
+  readonly tokenButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -29,6 +31,8 @@ export class CmsPage {
     this.message = page.getByRole('alert');
     this.saveButton = page.getByRole('button', { name: 'Save', exact: true });
     this.saveDraftButton = page.getByRole('button', { name: 'Save Draft' });
+    this.signInButton = page.getByRole('button', { name: /^Sign In with .*GitHub/ });
+    this.tokenButton = page.getByRole('button', { name: 'Sign In Using Access Token' });
   }
 
   /** Opens the CMS and lets it work on a project folder with these files. */
@@ -225,7 +229,7 @@ export class CmsPage {
   }
 
   /** Opens the CMS. Blocks every website except the simulated GitHub. The window is tall enough for the whole form, because the CMS draws a field only once it is on screen. */
-  private async goto(github?: SimulatedGitHub): Promise<void> {
+  async goto(github?: SimulatedGitHub): Promise<void> {
     await this.page.setViewportSize(wholeForm);
     await this.page.route(/^https?:\/\/(?!127\.0\.0\.1)/, async (route) => route.abort());
     await github?.connect(this.page);

@@ -43,6 +43,29 @@ test('SHARED-4: offers a link that skips the header', async ({ blogPage, page })
   await expect(blogPage.categoryLinks.first()).toBeFocused();
 });
 
+test('SHARED-13: helps a visitor who opens an address that does not exist', async ({ notFoundPage, page }) => {
+  await notFoundPage.goto();
+  await expect(notFoundPage.heading).toHaveText('Page not found');
+  await expect(notFoundPage.siteName).toBeVisible();
+  await expect(notFoundPage.footerLink('GitHub')).toBeVisible();
+  await notFoundPage.homeLink.click();
+  await expect(page).toHaveURL('/');
+});
+
+test('SHARED-14: tells search engines that an address does not exist', async ({ notFoundPage }) => {
+  const response = await notFoundPage.goto();
+
+  expect(response?.status()).toBe(404);
+  expect(await notFoundPage.readSearchDetails()).toEqual({ address: undefined, robots: 'noindex' });
+});
+
+test('HOSTING-3: tells search engines the address of each page', async ({ sitePage }) => {
+  for (const path of paths) {
+    await sitePage.open(path);
+    expect(await sitePage.readSearchDetails()).toEqual({ address: `https://abindran.com${path}`, robots: undefined });
+  }
+});
+
 test('SHARED-12: links the footer to the profiles of the owner', async ({ sitePage }) => {
   await sitePage.open('/');
   await expect(sitePage.footerLink('GitHub')).toHaveAttribute('href', 'https://github.com/abindran');

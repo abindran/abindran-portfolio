@@ -7,11 +7,12 @@ import { base, findFile } from './files.ts';
 
 type Files = Map<string, string | Uint8Array>;
 
-const buildFiles = async (): Promise<Files> => {
+const buildFiles = async (isLive: boolean): Promise<Files> => {
   const result = await build({
     root: fileURLToPath(new URL('.', import.meta.url)),
     base,
     configFile: false,
+    define: { 'import.meta.env.PROD': String(isLive) },
     logLevel: 'error',
     build: { write: false, chunkSizeWarningLimit: 4000 },
   });
@@ -34,7 +35,7 @@ export const cms = (): AstroIntegration => ({
           return;
         }
 
-        files ??= buildFiles();
+        files ??= buildFiles(false);
         files
           .then((built) => {
             const file = findFile(built, request.url ?? '');
@@ -50,7 +51,7 @@ export const cms = (): AstroIntegration => ({
       });
     },
     'astro:build:done': async ({ dir }): Promise<void> => {
-      for (const [name, content] of await buildFiles()) {
+      for (const [name, content] of await buildFiles(true)) {
         const path = fileURLToPath(new URL(`.${base}${name}`, dir));
 
         mkdirSync(dirname(path), { recursive: true });

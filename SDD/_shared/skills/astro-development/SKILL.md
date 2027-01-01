@@ -1,6 +1,6 @@
 ---
 name: astro-development
-description: Defines how to look up Astro documentation, write code that passes the strict type and lint checks, run the dev server, and verify changes in this portfolio. ALWAYS load before creating, editing, debugging, or answering questions about Astro pages, layouts, components, routing, middleware, content collections, images, styling, SCSS, Tailwind, i18n, React/Vue/Svelte components, environment variables, type or lint errors, the Astro, TypeScript, ESLint, Stylelint, or Prettier config, dependencies, or files under src/, cms/, scripts/, or SDD/_shared/scripts/, and before starting, stopping, or inspecting the Astro dev server.
+description: Defines how to look up Astro documentation, write code that passes the strict type and lint checks, run the dev server, and verify changes in this portfolio. ALWAYS load before creating, editing, debugging, or answering questions about Astro pages, layouts, components, routing, middleware, content collections, images, styling, SCSS, Tailwind, i18n, React/Vue/Svelte components, environment variables, type or lint errors, the Astro, TypeScript, ESLint, Stylelint, or Prettier config, dependencies, or hosting, Cloudflare, or files under src/, cms/, worker/, scripts/, or SDD/_shared/scripts/, and before starting, stopping, or inspecting the Astro dev server.
 ---
 
 ## Workflow
@@ -53,7 +53,7 @@ Before adding an illustration, read [references/illustrations.md](references/ill
 
 Before adding or changing a page route, text that visitors see, a locale, or the `i18n-check` rule, read [references/translations.md](references/translations.md). These rules always apply:
 
-- Put every page for visitors under `src/pages/[...locale]/` and wrap it in `src/layouts/BaseLayout.astro`, which sets `lang` and the search engine links. NEVER copy a page per locale.
+- Put every page for visitors under `src/pages/[...locale]/` and wrap it in `src/layouts/BaseLayout.astro`, which sets `lang` and the search engine links. NEVER copy a page per locale. The only page elsewhere is `src/pages/404.astro`, because the dev server finds it only there.
 - Build internal links with `getRelativeLocaleUrl` from `astro:i18n`.
 - NEVER import a dictionary in a browser script, because that sends it to every visitor. Pass the needed strings through `data-` attributes.
 - Format dates, date ranges, numbers, and plurals with `Intl` and the locale of the page. NEVER write their format by hand.
@@ -66,6 +66,10 @@ Before adding or changing posts, categories, or series, their fields, or code th
 
 Before changing a file in `cms/`, or a field of the blog content, read [references/cms.md](references/cms.md).
 
+## Hosting
+
+Before changing a file in `worker/`, `wrangler.json`, the deploy or release workflow, or how versions work, read [references/hosting.md](references/hosting.md).
+
 ## Tests
 
 Before writing or changing a test, read [references/tests.md](references/tests.md). For a browser test, also read [references/browser-tests.md](references/browser-tests.md), which requires the Page Object Model.
@@ -77,6 +81,7 @@ Before writing or changing a test, read [references/tests.md](references/tests.m
 
 ## Dependencies
 
+- Keep `sveltia-cms-auth` on an exact commit. [Hosting](references/hosting.md#the-worker) says why.
 - Keep `sass` on 1.x until the installed Vite lists 2.x in its peer dependencies.
 - Keep `@google/design.md` pinned to an exact version, because its format is still alpha and can change in any release. `scripts/check-sdd.ts` runs it on `SDD/design/DESIGN.md` and fails on its warnings too.
 - Keep `@typescript-eslint/utils` on the same version as `typescript-eslint`.

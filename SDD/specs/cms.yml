@@ -71,6 +71,25 @@ useCases:
         then: the CMS shall keep it on the site until the owner confirms the deletion
       - id: CMS-18
         then: the pull request of a draft shall not need the Testing box to be ticked
+  - title: Sign in to the CMS
+    story:
+      asA: owner
+      iWant: to sign in with my GitHub account
+      soThat: I can write from any computer without handling a token
+    criteria:
+      - id: CMS-19
+        when: the owner signs in with GitHub on the live site
+        then: the CMS shall open with their content
+        status: manual
+      - id: CMS-20
+        if: someone without write access to the repository signs in
+        then: the CMS shall not let them change anything
+        status: manual
+      - id: CMS-21
+        if: another website tries to use the sign-in service
+        then: the service shall refuse
+      - id: CMS-22
+        then: the CMS shall still offer the access token, so that the owner can get in if the sign-in service fails
   - title: Keep the CMS out of visitors' way
     story:
       asA: owner

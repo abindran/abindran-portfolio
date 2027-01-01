@@ -7,7 +7,7 @@ The CMS is [Sveltia CMS](https://sveltiacms.app/docs), with its documentation fo
 - `cms/config.ts` owns the forms. After changing a field in `src/content.config.ts`, change its form in the same change, and extend the CMS-2 tests to cover it.
 - `cms/index.html` and `cms/main.ts` are the page. `cms/integration.ts` builds it with Vite, for the dev server at the first visit and for the site after each build. `cms/files.ts` finds a built file for an address.
 - NEVER move the page to `src/pages/`. The dev server reloads those pages whenever a file changes, which can interrupt a save and lose text.
-- NEVER load the CMS or its parts from a CDN. The page will hold access to the repository, so it runs only code from the lockfile.
+- NEVER load the CMS or its parts from a CDN. The page holds access to the repository, so it runs only code from the lockfile.
 - NEVER put a secret in `cms/`. Everything there is public.
 - Keep addresses stable: an entry's address can be chosen only before its first save.
 - Images are saved beside their post. Keep the other sources of cover images turned off, because the build cannot use an image from another website as a cover.
@@ -27,7 +27,7 @@ The owner works in one of two ways. **Work with Local Repository** saves straigh
 - Keep `allow_incomplete_drafts` off. A draft with an empty required field fails the build.
 - Drafts are public, because the repository is.
 - The CMS refuses to publish SVG images, which can contain scripts. Keep it that way.
-- The owner signs in with a fine-grained access token that they create themselves, and that stays in their browser. NEVER ask for it, enter it, or store it. `auth_methods` hides the other sign-in button, which needs a server that does not exist yet.
+- On the live site, the owner signs in with GitHub through a GitHub App and the [worker](hosting.md#the-worker). A fine-grained access token also works, as a backup and on the owner's computer, where `createConfig` hides the other button because the worker accepts only the live site. NEVER ask for the token, enter it, or store it.
 
 Restart the dev server after changing a file in `cms/`.
 

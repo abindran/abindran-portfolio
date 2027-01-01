@@ -2,6 +2,7 @@ import { test as base } from '@playwright/test';
 import { BlogPage } from './pages/blog-page.ts';
 import { CmsPage } from './pages/cms-page.ts';
 import { GroupPage } from './pages/group-page.ts';
+import { NotFoundPage } from './pages/not-found-page.ts';
 import { PostPage } from './pages/post-page.ts';
 import { SitePage } from './pages/site-page.ts';
 
@@ -9,6 +10,7 @@ interface Pages {
   blogPage: BlogPage;
   cmsPage: CmsPage;
   groupPage: GroupPage;
+  notFoundPage: NotFoundPage;
   postPage: PostPage;
   sitePage: SitePage;
 }
@@ -23,6 +25,9 @@ export const test = base.extend<Pages>({
   },
   groupPage: async ({ page }, use) => {
     await use(new GroupPage(page));
+  },
+  notFoundPage: async ({ page }, use) => {
+    await use(new NotFoundPage(page));
   },
   postPage: async ({ page }, use) => {
     await use(new PostPage(page));

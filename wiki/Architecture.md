@@ -19,7 +19,7 @@ flowchart LR
 - **CMS:** the owner can write posts in a form at `/admin/`, which runs [Sveltia CMS](https://sveltiacms.app) in the browser and saves the same files. When the owner is signed in to GitHub, it saves each change as a draft, which is a pull request, and publishing merges it once the checks pass. It is built from `cms/` and served from the site itself.
 - **Styles:** Astro compiles SCSS through Vite and limits component styles to their own component.
 - **Static files:** everything in `public/` is copied to the site unchanged.
-- **Deployment:** the repository does not contain a deployment setup yet.
+- **Hosting:** GitHub Actions builds the site and sends the finished files to Cloudflare. See [Publishing](#publishing).
 
 ## Repository layout
 
@@ -32,6 +32,7 @@ flowchart LR
 | `src/content/`    | Blog posts, categories, and series               |
 | `src/loaders/`    | Loading and checking of the blog content         |
 | `cms/`            | The content editor at `/admin/` and its forms    |
+| `worker/`         | The code on Cloudflare, which signs the owner in |
 | `src/styles/`     | Design tokens, such as colors, and global styles |
 | `public/`         | Files served as they are, such as icons          |
 | `scripts/`        | Project scripts and the custom ESLint rule       |
@@ -40,6 +41,19 @@ flowchart LR
 | `SDD/`            | Rules for AI coding agents                       |
 | `.githooks/`      | Git hooks                                        |
 | `.github/`        | Pull request templates and workflows             |
+
+## Publishing
+
+```mermaid
+flowchart LR
+  post["Post is published"] --> combine["Latest version + newest posts"]
+  release["Owner releases a version"] --> checks["All checks"] --> tag["Git tag"] --> combine
+  combine --> build["pnpm build"] --> cloudflare["Cloudflare"]
+```
+
+Posts go online by themselves. Code waits on `main` until the owner releases a version, so publishing a post never publishes unfinished code. If a build fails, the site stays as it was.
+
+The Cloudflare Worker serves the files. Its only code signs the owner in to the CMS with GitHub, because that step needs a secret that a web page cannot keep.
 
 ## Quality checks
 

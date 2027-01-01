@@ -10,12 +10,13 @@ interface Props {
   locale: Locale;
   title: string;
   description?: string | undefined;
+  isListed?: boolean;
 }
 
-const { description, locale, title } = Astro.props;
+const { description, isListed = true, locale, title } = Astro.props;
 const { site } = Astro;
 const t = dictionaries[locale];
-const alternates = site === undefined ? [] : getLocaleLinks(Astro.url.pathname).map((link) => ({ href: new URL(link.href, site).href, locale: link.locale }));
+const alternates = site === undefined || !isListed ? [] : getLocaleLinks(Astro.url.pathname).map((link) => ({ href: new URL(link.href, site).href, locale: link.locale }));
 const canonical = alternates.find((alternate) => isSameLocale(alternate.locale, locale));
 const fallback = alternates.find((alternate) => isSameLocale(alternate.locale, defaultLocale));
 ---
@@ -28,6 +29,7 @@ const fallback = alternates.find((alternate) => isSameLocale(alternate.locale, d
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <Font cssVariable="--font-family-title" preload />
+    {!isListed && <meta name="robots" content="noindex" />}
     {canonical !== undefined && <link rel="canonical" href={canonical.href} />}
     {alternates.length > 1 && alternates.map((alternate) => <link rel="alternate" hreflang={alternate.locale} href={alternate.href} />)}
     {alternates.length > 1 && fallback !== undefined && <link rel="alternate" hreflang="x-default" href={fallback.href} />}
