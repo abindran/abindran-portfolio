@@ -6,7 +6,7 @@
 
 - The live site is the code of the latest version tag plus the newest `src/content/` of `main`. `scripts/prepare-site.ts` combines them, so that publishing a post never publishes unreleased code.
 - `.github/workflows/deploy.yml` publishes after every change to the content on `main`, and after a release. The owner can also start it by hand to repeat a failed upload. Before the first version, it does nothing.
-- `.github/workflows/release.yml` is started by the owner, who chooses patch, minor, or major. It runs all checks, creates the tag, and calls the deploy workflow, because a tag that a workflow creates starts no other workflow. NEVER start it yourself, or create a version tag, unless the owner asks.
+- `.github/workflows/release.yml` is started by the owner, who chooses patch, minor, or major. It runs all checks, creates the tag, creates the GitHub Release with notes generated from the pull requests since the last version, and calls the deploy workflow, because a tag that a workflow creates starts no other workflow. If the GitHub Release cannot be created, the workflow fails and does not publish. NEVER start it yourself, create a version tag, or create a GitHub Release, unless the owner asks.
 - `scripts/versions.ts` owns the numbering. Tags look like `v1.2.3` and are the only version number, so NEVER add a version to `package.json`.
 - `scripts/find-next-version.ts` refuses a version if nothing changed besides content, documentation, tests, and workflows.
 - A post that needs unreleased code fails its build, and the site stays as it was until the next version.
