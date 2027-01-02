@@ -47,10 +47,13 @@ useCases:
         then: the site shall stay the same until the next version
       - id: HOSTING-8
         when: the owner releases a patch, minor, or major version
-        then: the site shall use that code, and the code shall get the next version number as a Git tag
+        then: the site shall use that code, the code shall get the next version number as a Git tag, and GitHub shall get a release for that tag with notes generated from the pull requests since the last version
       - id: HOSTING-9
         if: no code has changed since the last version
         then: the release shall be refused
       - id: HOSTING-10
         if: the checks fail
         then: the release shall not create a version
+      - id: HOSTING-11
+        if: the GitHub Release cannot be created
+        then: the release shall fail, and the site shall keep showing the last working version

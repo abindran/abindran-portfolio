@@ -173,8 +173,17 @@ describe('workflows', () => {
     expect(read('release')).not.toHaveProperty('on.push');
   });
 
+  test('HOSTING-8: creates a GitHub Release with generated notes for the new tag', () => {
+    expect(read('release')).toMatchObject({ jobs: { github: { needs: ['version', 'tag'], steps: [{ run: 'gh release create "$VERSION" --verify-tag --generate-notes --title "$VERSION"' }] } } });
+  });
+
   test('HOSTING-10: creates a version only after the checks pass', () => {
-    expect(read('release')).toMatchObject({ jobs: { check: { needs: 'version', uses: './.github/workflows/ci.yml' }, tag: { needs: ['version', 'check'] }, deploy: { needs: 'tag', uses: './.github/workflows/deploy.yml' } } });
+    expect(read('release')).toMatchObject({ jobs: { check: { needs: 'version', uses: './.github/workflows/ci.yml' }, tag: { needs: ['version', 'check'] } } });
     expect(read('release')).not.toHaveProperty('jobs.tag.if');
+  });
+
+  test('HOSTING-11: publishes the site only after the GitHub Release exists', () => {
+    expect(read('release')).toMatchObject({ jobs: { deploy: { needs: 'github', uses: './.github/workflows/deploy.yml' } } });
+    expect(read('release')).not.toHaveProperty('jobs.deploy.if');
   });
 });

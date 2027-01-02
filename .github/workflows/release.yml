@@ -53,8 +53,22 @@ jobs:
         env:
           VERSION: ${{ needs.version.outputs.version }}
 
+  github:
+    name: Create the GitHub Release
+    needs: [version, tag]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - run: gh release create "$VERSION" --verify-tag --generate-notes --title "$VERSION"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.version.outputs.version }}
+
   deploy:
-    needs: tag
+    needs: github
     uses: ./.github/workflows/deploy.yml
     secrets:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

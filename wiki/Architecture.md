@@ -47,7 +47,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   post["Post is published"] --> combine["Latest version + newest posts"]
-  release["Owner releases a version"] --> checks["All checks"] --> tag["Git tag"] --> combine
+  release["Owner releases a version"] --> checks["All checks"] --> tag["Git tag"] --> notes["GitHub Release"] --> combine
   combine --> build["pnpm build"] --> cloudflare["Cloudflare"]
 ```
 

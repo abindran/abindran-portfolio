@@ -96,9 +96,9 @@ Merged code is not online until you release it. Posts need no release.
 
 1. On GitHub, open **Actions**, choose **Release**, and click **Run workflow**.
 2. Choose **patch** for a fix, **minor** for a new feature or an improvement, or **major** for a big change, such as a redesign.
-3. Wait for the workflow to finish. It runs all checks, creates the tag, such as `v1.2.0`, and publishes the site.
+3. Wait for the workflow to finish. It runs all checks, creates the tag, such as `v1.2.0`, creates the GitHub Release with notes from the pull requests since the last version, and publishes the site.
 
-If only the last step fails, the version already exists. Fix the cause, then run the **Deploy** workflow.
+If the GitHub Release or the publish step fails, the version tag already exists and the live site stays as it was. Fix the cause. If the GitHub Release is missing, create it for that tag, then run the **Deploy** workflow. If the GitHub Release already exists, run the **Deploy** workflow.
 
 ## Add an environment variable
 
